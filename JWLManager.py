@@ -26,7 +26,7 @@
 """
 
 APP = 'JWLManager'
-VERSION = 'v12.10.0'
+VERSION = 'v12.11.0'
 BETA = False
 
 
@@ -3565,14 +3565,6 @@ class Window(QMainWindow, Ui_MainWindow):
 
             def update_db(playlist, files):
 
-                def check_name(file_name):
-                    name = file_name
-                    ext = 0
-                    while name in current_files:
-                        ext += 1
-                        name = f'{file_name}_{ext}'
-                    return name
-
                 def check_label(label):
                     name = label
                     ext = 0
@@ -3594,29 +3586,27 @@ class Window(QMainWindow, Ui_MainWindow):
                     current_labels  = [x[0] for x in rows]
 
                 rows = con.execute('SELECT * FROM IndependentMedia;').fetchall()
-                current_files = [x[2] for x in rows]
                 current_hashes = [x[4] for x in rows]
 
                 result = 0
                 for fl in files:
                     f = fl[0]
                     mime = fl[1]
-                    ext = fl[2]
                     name = Path(f).name
                     hash256 = sha256hash(f)
                     if hash256 not in current_hashes:
                         current_hashes.append(hash256)
-                        new_name = check_name(name)
-                        current_files.append(new_name)
-                        shutil.copy2(f, f'{TMP_PATH}/{new_name}')
-                        media_id = con.execute('INSERT INTO IndependentMedia (OriginalFileName, FilePath, MimeType, Hash) VALUES (?, ?, ?, ?);', (name, new_name, mime, hash256)).lastrowid
 
-                        unique_id = str(uuid.uuid1())
-                        thumb_name = f'{unique_id}.{ext}'
+                        file_name = str(uuid.uuid4())
+                        shutil.copy2(f, f'{TMP_PATH}/{file_name}')
+                        media_id = con.execute('INSERT INTO IndependentMedia (OriginalFileName, FilePath, MimeType, Hash) VALUES (?, ?, ?, ?);', (name, file_name, mime, hash256)).lastrowid
+
+                        thumb_name = str(uuid.uuid4())
                         shutil.copy2(f, f'{TMP_PATH}/{thumb_name}')
                         i = Image.open(f'{TMP_PATH}/{thumb_name}')
+                        img_format = i.format
                         i.thumbnail((250, 250))
-                        i.save(f'{TMP_PATH}/{thumb_name}')
+                        i.save(f'{TMP_PATH}/{thumb_name}', format=img_format)
                         thash = sha256hash(f'{TMP_PATH}/{thumb_name}')
                         con.execute('INSERT INTO IndependentMedia (OriginalFileName, FilePath, MimeType, Hash) VALUES (?, ?, ?, ?);', (name, thumb_name, mime, thash))
 
