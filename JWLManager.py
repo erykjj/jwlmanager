@@ -3565,19 +3565,22 @@ class Window(QMainWindow, Ui_MainWindow):
 
             def update_db(playlist, files):
 
-                def check_label(label):
-                    name = label
-                    ext = 0
-                    while name in current_labels:
-                        ext += 1
-                        name = f'{label} ({ext})'
-                    return name
-
                 def strip_suffix(name):
                     suffix = Path(name).suffix
                     if suffix.lower() in ('.bmp', '.gif', '.heic', '.jpg', '.jpeg', '.png'):
                         return name[:-len(suffix)]
                     return name
+
+                def make_thumbnail(f, name, mime):
+                    thumb_name = str(uuid.uuid4())
+                    shutil.copy2(f, f'{TMP_PATH}/{thumb_name}')
+                    i = Image.open(f'{TMP_PATH}/{thumb_name}')
+                    img_format = i.format
+                    i.thumbnail((250, 250))
+                    i.save(f'{TMP_PATH}/{thumb_name}', format=img_format)
+                    thash = sha256hash(f'{TMP_PATH}/{thumb_name}')
+                    con.execute('INSERT INTO IndependentMedia (OriginalFileName, FilePath, MimeType, Hash) VALUES (?, ?, ?, ?);', (name, thumb_name, mime, thash))
+                    return thumb_name
 
                 def add_tag():
                     position = con.execute('SELECT ifnull(max(Position), -1) FROM TagMap WHERE TagId = ?;', (tag_id,)).fetchone()[0] + 1
@@ -3585,11 +3588,8 @@ class Window(QMainWindow, Ui_MainWindow):
 
                 try:
                     tag_id = con.execute('INSERT INTO Tag (Type, Name) VALUES (2, ?);', (playlist,)).lastrowid
-                    current_labels = []
                 except:
                     tag_id = con.execute('SELECT TagId FROM Tag WHERE Name = ? AND Type = 2;', (playlist,)).fetchone()[0]
-                    rows = con.execute('SELECT Label FROM PlaylistItem LEFT JOIN TagMap USING (PlaylistItemId) WHERE TagId = ?;', (tag_id,)).fetchall()
-                    current_labels  = [x[0] for x in rows]
 
                 rows = con.execute('SELECT * FROM IndependentMedia;').fetchall()
                 current_hashes = [x[4] for x in rows]
@@ -3607,22 +3607,15 @@ class Window(QMainWindow, Ui_MainWindow):
                         file_name = str(uuid.uuid4())
                         shutil.copy2(f, f'{TMP_PATH}/{file_name}')
                         media_id = con.execute('INSERT INTO IndependentMedia (OriginalFileName, FilePath, MimeType, Hash) VALUES (?, ?, ?, ?);', (name, file_name, mime, hash256)).lastrowid
+                        thumb_name = make_thumbnail(f, name, mime)
 
-                        thumb_name = str(uuid.uuid4())
-                        shutil.copy2(f, f'{TMP_PATH}/{thumb_name}')
-                        i = Image.open(f'{TMP_PATH}/{thumb_name}')
-                        img_format = i.format
-                        i.thumbnail((250, 250))
-                        i.save(f'{TMP_PATH}/{thumb_name}', format=img_format)
-                        thash = sha256hash(f'{TMP_PATH}/{thumb_name}')
-                        con.execute('INSERT INTO IndependentMedia (OriginalFileName, FilePath, MimeType, Hash) VALUES (?, ?, ?, ?);', (name, thumb_name, mime, thash))
-
-                    else: # file alread in archive, use its name
-                        media_id, thumb_name = con.execute('SELECT IndependentMediaId, FilePath FROM IndependentMedia WHERE Hash = ?;', (hash256,)).fetchone()
+                    else: # file already in archive: reuse its thumbnail (or make one if none is linked)
+                        media_id = con.execute('SELECT IndependentMediaId FROM IndependentMedia WHERE Hash = ?;', (hash256,)).fetchone()[0]
+                        row = con.execute('SELECT p.ThumbnailFilePath FROM PlaylistItem p JOIN PlaylistItemIndependentMediaMap m USING (PlaylistItemId) WHERE m.IndependentMediaId = ? AND p.ThumbnailFilePath IS NOT NULL LIMIT 1;', (media_id,)).fetchone()
+                        thumb_name = row[0] if row else make_thumbnail(f, name, mime)
 
                     result += 1
-                    item_id = con.execute('INSERT INTO PlaylistItem (Label, Accuracy, EndAction, ThumbnailFilePath) VALUES (?, ?, ?, ?);', (check_label(label), 1, 1, thumb_name)).lastrowid
-                    current_labels.append(label)
+                    item_id = con.execute('INSERT INTO PlaylistItem (Label, Accuracy, EndAction, ThumbnailFilePath) VALUES (?, ?, ?, ?);', (label, 1, 1, thumb_name)).lastrowid
                     con.execute('INSERT INTO PlaylistItemIndependentMediaMap (PlaylistItemId, IndependentMediaId, DurationTicks) VALUES (?, ?, ?);', (item_id, media_id, 40000000))
 
                     add_tag()
