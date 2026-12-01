@@ -2551,9 +2551,9 @@ class Window(QMainWindow, Ui_MainWindow):
                         con.execute('INSERT INTO TagMap (PlaylistItemId, TagId, Position) SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM TagMap WHERE PlaylistItemId = ? AND TagId = ? AND Position = ?);', (pi_pii, t_ti, position, pi_pii, t_ti, position))
 
                 def add_markers():
-                    if not pim_stt:
+                    if pim_stt is None:
                         return
-                    existing_id = con.execute('SELECT PlaylistItemMarkerId FROM PlaylistItemMarker WHERE PlaylistItemId = ?;', (pi_pii,)).fetchone()
+                    existing_id = con.execute('SELECT PlaylistItemMarkerId FROM PlaylistItemMarker WHERE PlaylistItemId = ? AND StartTimeTicks = ?;', (pi_pii, pim_stt)).fetchone()
                     if existing_id:
                         pim_pimi = existing_id[0]
                     else:
@@ -2596,10 +2596,20 @@ class Window(QMainWindow, Ui_MainWindow):
                     tags[row[1]] = row[0]
                 sql = 'SELECT * FROM PlaylistItem p LEFT JOIN PlaylistItemLocationMap USING (PlaylistItemId) LEFT JOIN Location USING (LocationId) LEFT JOIN PlaylistItemAccuracy a ON p.Accuracy = a.PlaylistItemAccuracyId LEFT JOIN TagMap USING (PlaylistItemId) LEFT JOIN Tag USING (TagId) JOIN IndependentMedia i ON i.FilePath = p.ThumbnailFilePath LEFT JOIN PlaylistItemMarker USING (PlaylistItemId) LEFT JOIN PlaylistItemMarkerBibleVerseMap USING (PlaylistItemMarkerId) LEFT JOIN PlaylistItemMarkerParagraphMap USING (PlaylistItemMarkerId)'
                 count = 0
+                imported = {}
+                skipped = set()
                 for row in impcon.execute(sql).fetchall():
                     pi_pii, pi_l, pi_stot, pi_etot, _, pi_ea, _, pilm_li, pilm_mmt, pilm_bdt, l_bn, l_cn, l_di, l_tr, l_itn, l_ks, l_ml, l_tp, l_t, l_sp, l_ed, _, pia_d, _, _, _, _, _, _, t_n, im_imi, im_of, im_fp, im_mt, im_h, _, pim_l, pim_stt, pim_dt, pim_etdt, pimbvm_vi, pimpm_mdi, pimpm_pi, pimpm_miwp = row
                     playlist = playlist_name if playlist_name else t_n
+                    key = (pi_pii, playlist)
+                    if key in skipped:
+                        continue
+                    if key in imported:
+                        pi_pii = imported[key]
+                        add_markers()
+                        continue
                     if con.execute('SELECT * FROM PlaylistItem pi LEFT JOIN IndependentMedia im ON (pi.ThumbnailFilePath = im.FilePath) LEFT JOIN TagMap USING (PlaylistItemId) LEFT JOIN Tag USING (TagId) WHERE Name = ? AND Hash = ? AND Tag.Name = ?;', (playlist, im_h, playlist)).fetchone():
+                        skipped.add(key)
                         continue
                     count += 1
                     if im_h in hashes:
@@ -2608,6 +2618,7 @@ class Window(QMainWindow, Ui_MainWindow):
                         im_imi = add_media(im_imi, im_of, im_fp, im_mt, im_h)
                     original_pii = pi_pii
                     pi_pii = add_item()
+                    imported[key] = pi_pii
                     add_thumbnails(original_pii, pi_pii)
                     add_markers()
                     add_tag()
