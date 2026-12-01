@@ -9,7 +9,7 @@
 ### Fixed
 
 - Fixed adding items to playlists
-- Othem minor fixes
+- Other minor playlist import/merge fixes
 
 ### Removed
 
