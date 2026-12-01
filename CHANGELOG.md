@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Fixed adding items to playlists
+
 ### Removed
 
 ____
