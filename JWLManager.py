@@ -3573,6 +3573,12 @@ class Window(QMainWindow, Ui_MainWindow):
                         name = f'{label} ({ext})'
                     return name
 
+                def strip_suffix(name):
+                    suffix = Path(name).suffix
+                    if suffix.lower() in ('.bmp', '.gif', '.heic', '.jpg', '.jpeg', '.png'):
+                        return name[:-len(suffix)]
+                    return name
+
                 def add_tag():
                     position = con.execute('SELECT ifnull(max(Position), -1) FROM TagMap WHERE TagId = ?;', (tag_id,)).fetchone()[0] + 1
                     con.execute('INSERT Into TagMap (PlaylistItemId, TagId, Position) VALUES (?, ?, ?);', (item_id, tag_id, position))
@@ -3593,6 +3599,7 @@ class Window(QMainWindow, Ui_MainWindow):
                     f = fl[0]
                     mime = fl[1]
                     name = Path(f).name
+                    label = strip_suffix(name)
                     hash256 = sha256hash(f)
                     if hash256 not in current_hashes:
                         current_hashes.append(hash256)
@@ -3614,8 +3621,8 @@ class Window(QMainWindow, Ui_MainWindow):
                         media_id, thumb_name = con.execute('SELECT IndependentMediaId, FilePath FROM IndependentMedia WHERE Hash = ?;', (hash256,)).fetchone()
 
                     result += 1
-                    item_id = con.execute('INSERT INTO PlaylistItem (Label, Accuracy, EndAction, ThumbnailFilePath) VALUES (?, ?, ?, ?);', (check_label(name), 1, 1, thumb_name)).lastrowid
-                    current_labels.append(name)
+                    item_id = con.execute('INSERT INTO PlaylistItem (Label, Accuracy, EndAction, ThumbnailFilePath) VALUES (?, ?, ?, ?);', (check_label(label), 1, 1, thumb_name)).lastrowid
+                    current_labels.append(label)
                     con.execute('INSERT INTO PlaylistItemIndependentMediaMap (PlaylistItemId, IndependentMediaId, DurationTicks) VALUES (?, ?, ?);', (item_id, media_id, 40000000))
 
                     add_tag()
