@@ -3564,10 +3564,10 @@ class Window(QMainWindow, Ui_MainWindow):
                 layout.addWidget(buttons, 3, 2)
                 dialog.exec()
                 files = []
-                for f in selected_files.files: # filter out unique image files
+                for f in selected_files.files:
                     try:
                         file_type = regex.search(r"mime_type='(image/.*?(\w+))'", str(puremagic.magic_file(f)[0]))
-                        ext = Path(f).suffix.lstrip('.')
+                        ext = Path(f).suffix.lstrip('.').lower()
                         if not ext:
                             ext = file_type.group(2)
                         if ext in ['bmp', 'gif', 'heic', 'jpg', 'jpeg', 'png'] and f not in files:
