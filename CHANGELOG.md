@@ -10,6 +10,7 @@
 
 - Fixed adding items to playlists
 - Other minor playlist import/merge fixes
+- Minor fixed with statusbar messages
 
 ### Removed
 
