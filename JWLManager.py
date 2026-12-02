@@ -3562,7 +3562,8 @@ class Window(QMainWindow, Ui_MainWindow):
                 layout.addWidget(clear_files, 3, 1)
                 layout.addWidget(selected_files, 2, 0, 1, 0)
                 layout.addWidget(buttons, 3, 2)
-                dialog.exec()
+                if not dialog.exec():
+                    return '', [], 0
                 files = []
                 for f in selected_files.files:
                     try:
