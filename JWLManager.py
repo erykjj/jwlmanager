@@ -3480,7 +3480,7 @@ class Window(QMainWindow, Ui_MainWindow):
                 if dialog.exec():
                     return publication.currentText(), language.currentText()
                 else:
-                    return ' ', ' '
+                    return None, None
 
             def tag_positions():
                 con.execute("INSERT INTO Tag (Type, Name) SELECT 0, 'Favorite' WHERE NOT EXISTS (SELECT 1 FROM Tag WHERE Type = 0 AND Name = 'Favorite');")
@@ -3497,6 +3497,8 @@ class Window(QMainWindow, Ui_MainWindow):
                 return result[0]
 
             pub, lng = add_dialog()
+            if pub is None:
+                return False, ' '
             if pub == ' ' or lng == ' ':
                 return False, ' '+_('Nothing added!')
             filtered = favorites.filter((pl.col('Short') == pub) & (pl.col('Lang') == lng))
@@ -3662,7 +3664,7 @@ class Window(QMainWindow, Ui_MainWindow):
             self.statusBar.showMessage(message, 4000)
             self.regroup(True, message)
             self.archive_modified()
-        elif category == _('Playlists') and message.strip():
+        elif message.strip():
             self.statusBar.showMessage(message, 4000)
 
     def delete_items(self):
