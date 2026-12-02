@@ -3574,7 +3574,7 @@ class Window(QMainWindow, Ui_MainWindow):
                             files.append((f, file_type.group(1), ext))
                     except:
                         pass
-                return playlist.currentText() or 'playlist', files
+                return playlist.currentText() or 'playlist', files, len(selected_files.files)
 
             def update_db(playlist, files):
 
@@ -3622,7 +3622,7 @@ class Window(QMainWindow, Ui_MainWindow):
                         media_id = con.execute('INSERT INTO IndependentMedia (OriginalFileName, FilePath, MimeType, Hash) VALUES (?, ?, ?, ?);', (name, file_name, mime, hash256)).lastrowid
                         thumb_name = make_thumbnail(f, name, mime)
 
-                    else: # file already in archive: reuse its thumbnail (or make one if none is linked)
+                    else:
                         media_id = con.execute('SELECT IndependentMediaId FROM IndependentMedia WHERE Hash = ?;', (hash256,)).fetchone()[0]
                         row = con.execute('SELECT p.ThumbnailFilePath FROM PlaylistItem p JOIN PlaylistItemIndependentMediaMap m USING (PlaylistItemId) WHERE m.IndependentMediaId = ? AND p.ThumbnailFilePath IS NOT NULL LIMIT 1;', (media_id,)).fetchone()
                         thumb_name = row[0] if row else make_thumbnail(f, name, mime)
@@ -3634,10 +3634,12 @@ class Window(QMainWindow, Ui_MainWindow):
                     add_tag()
                 return result
 
-            playlist, files = add_dialog()
-            if len(files) == 0:
+            playlist, files, selected = add_dialog()
+            if selected == 0:
                 return 0, ' '
-            result = update_db(playlist, files)
+            result = update_db(playlist, files) if files else 0
+            if result < selected:
+                return result, f' {result}/{selected} '+_('items added')
             return result, f' {result} '+_('items added')
 
         category = self.combo_category.currentText()
@@ -3659,6 +3661,8 @@ class Window(QMainWindow, Ui_MainWindow):
             self.statusBar.showMessage(message, 4000)
             self.regroup(True, message)
             self.archive_modified()
+        elif category == _('Playlists') and message.strip():
+            self.statusBar.showMessage(message, 4000)
 
     def delete_items(self):
 
