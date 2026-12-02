@@ -2534,16 +2534,18 @@ class Window(QMainWindow, Ui_MainWindow):
 
                 def add_tag():
                     if playlist not in tags:
-                        if available_ids.get('Tag'):
+                        existing_tag = con.execute('SELECT TagId FROM Tag WHERE Type = 2 AND Name = ?;', (playlist,)).fetchone()
+                        if existing_tag:
+                            t_ti = existing_tag[0]
+                        elif available_ids.get('Tag'):
                             t_ti = available_ids['Tag'].pop()
                             con.execute('INSERT INTO Tag (TagId, Type, Name) VALUES (?, 2, ?);', (t_ti, playlist))
                         else:
                             t_ti = con.execute('INSERT INTO Tag (Type, Name) VALUES (2, ?);', (playlist,)).lastrowid
                         tags[playlist] = t_ti
-                        position = 0
                     else:
                         t_ti = tags.get(playlist)
-                        position = con.execute('SELECT ifnull(max(Position), -1) FROM TagMap WHERE TagId = ?;', (t_ti,)).fetchone()[0] + 1
+                    position = con.execute('SELECT ifnull(max(Position), -1) FROM TagMap WHERE TagId = ?;', (t_ti,)).fetchone()[0] + 1
                     if available_ids.get('TagMap'):
                         tagmap_id = available_ids['TagMap'].pop()
                         con.execute('INSERT INTO TagMap (TagMapId, PlaylistItemId, TagId, Position) SELECT ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM TagMap WHERE TagMapId = ? AND PlaylistItemId = ? AND TagId = ? AND Position = ?);', (tagmap_id, pi_pii, t_ti, position, tagmap_id, pi_pii, t_ti, position))
