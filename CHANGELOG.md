@@ -8,13 +8,16 @@
 
 ### Fixed
 
+### Removed
+
+____
+## [12.11.0] - 2026-12-02
+### Fixed
+
 - Fixed adding items to playlists
 - Other minor playlist import/merge fixes
 - Minor fixed with statusbar messages
 
-### Removed
-
-____
 ## [12.10.0] - 2026-11-24
 ### Changed
 
@@ -1295,6 +1298,7 @@ ____
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
+[12.11.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.0
 [12.10.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.10.0
 [12.9.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.9.0
 [12.8.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.8.0
