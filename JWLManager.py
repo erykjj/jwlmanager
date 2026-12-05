@@ -26,7 +26,7 @@
 """
 
 APP = 'JWLManager'
-VERSION = 'v12.11.0'
+VERSION = 'v12.11.1'
 BETA = False
 
 
@@ -1800,9 +1800,6 @@ class Window(QMainWindow, Ui_MainWindow):
 
                 rows = con.execute(f'SELECT * FROM PlaylistItemIndependentMediaMap WHERE PlaylistItemId IN {items};').fetchall()
                 expcon.executemany('INSERT INTO PlaylistItemIndependentMediaMap VALUES (?, ?, ?);', rows)
-
-                rows = con.execute('SELECT * FROM PlaylistItemAccuracy;').fetchall()
-                expcon.executemany('INSERT INTO PlaylistItemAccuracy VALUES (?, ?);', rows)
 
                 rows = expcon.execute('SELECT ThumbnailFilePath FROM PlaylistItem WHERE ThumbnailFilePath IS NOT NULL;').fetchall()
                 fp = '(' + str([row[0] for row in rows]).strip('][') + ')'
