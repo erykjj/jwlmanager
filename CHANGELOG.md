@@ -6,6 +6,10 @@
 
 ### Changed
 
+- Updated jwlCore libs to v1.2.0
+  - Replace overlapped highlights
+  - Various fixes and improvements
+
 ### Fixed
 
 ### Removed
@@ -1304,6 +1308,7 @@ ____
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
 [12.11.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.1
+
 [12.11.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.0
 [12.10.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.10.0
 [12.9.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.9.0
