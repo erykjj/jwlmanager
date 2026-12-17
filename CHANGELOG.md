@@ -9,6 +9,7 @@
 ### Fixed
 
 - Fixed potential cancelled save issues
+- Fixed reusing previous filename
 
 ### Removed
 
