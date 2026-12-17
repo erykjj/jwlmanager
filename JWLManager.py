@@ -993,15 +993,20 @@ class Window(QMainWindow, Ui_MainWindow):
 
 
     def check_save(self):
-        reply = QMessageBox.question(self, _('Save'), _('Save current archive?'), 
-            QMessageBox.Yes | QMessageBox.No | QMessageBox.Cancel, 
-            QMessageBox.Yes)
+        reply = QMessageBox.question(
+            self, _('Save'), _('Save current archive?'),
+            QMessageBox.Yes | QMessageBox.No | QMessageBox.Cancel,
+            QMessageBox.Yes
+        )
         if reply == QMessageBox.Yes:
-            self.save_file()
+            return self.save_file() is True
+        elif reply == QMessageBox.No:
+            return True
+        return False
 
     def new_file(self):
-        if self.modified:
-            self.check_save()
+        if self.modified and not self.check_save():
+            return False
         self.status_label.setText('* '+_('NEW ARCHIVE')+' *  ')
         self.modified = False
         self.save_filename = ''
@@ -1025,8 +1030,9 @@ class Window(QMainWindow, Ui_MainWindow):
                 'hash': '',
                 'schemaVersion': 16 } }
         with open(f'{TMP_PATH}/manifest.json', 'w') as json_file:
-                json.dump(self.manifest, json_file, indent=None, separators=(',', ':'))
+            json.dump(self.manifest, json_file, indent=None, separators=(',', ':'))
         self.file_loaded(False)
+        return True
 
     def check_validity(self, archive):
         file = Path(archive).name
@@ -1112,8 +1118,8 @@ class Window(QMainWindow, Ui_MainWindow):
             con.close()
 
     def load_file(self, archive=''):
-        if self.modified:
-            self.check_save()
+        if self.modified and not self.check_save():
+            return False
         if not archive:
             fname = QFileDialog.getOpenFileName(self, _('Open archive'), str(self.working_dir), _('JW Library archives')+' (*.jwlibrary)')
             if not fname[0]:
@@ -1158,8 +1164,8 @@ class Window(QMainWindow, Ui_MainWindow):
     def save_file(self):
         if not self.save_filename:
             return self.save_as_file()
-        else:
-            self.zip_file()
+        self.zip_file()
+        return True
 
     def save_as_file(self):
         suggested = self.save_filename if self.save_filename else f"{self.working_dir}/MODIFIED_{datetime.now().strftime('%Y-%m-%d')}.jwlibrary"
@@ -1185,6 +1191,7 @@ class Window(QMainWindow, Ui_MainWindow):
         self.current_archive = self.save_filename
         self.status_label.setText(f'{Path(fname).stem}  ')
         self.zip_file()
+        return True
 
     def zip_file(self):
 
