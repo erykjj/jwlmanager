@@ -8,12 +8,21 @@
 
 ### Fixed
 
-- Fixed potential cancelled save issues
-- Fixed reusing previous filename
-
 ### Removed
 
 ____
+## [12.12.1-beta] - 2026-12-17
+### Changed
+
+- Updated jwlCore libs to v1.2.1
+  - Replace overlapped highlights
+  - Various fixes and improvements
+
+### Fixed
+
+- Fixed potential cancelled save issues
+- Fixed reusing previous filename
+
 ## [12.12.0-beta] - 2026-12-12
 ### Changed
 
