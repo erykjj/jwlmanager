@@ -1144,6 +1144,7 @@ class Window(QMainWindow, Ui_MainWindow):
             with open(f'{TMP_PATH}/manifest.json', 'r') as json_file:
                 self.manifest = json.load(json_file)
             self.file_loaded()
+            self.save_filename = ''
             return True
         except:
             return None
