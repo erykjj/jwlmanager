@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Fixed potential cancelled save issues
+
 ### Removed
 
 ____
