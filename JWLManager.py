@@ -1296,14 +1296,20 @@ class Window(QMainWindow, Ui_MainWindow):
         else:
             self.upgrade_schema(f'{TMP_PATH}/{DB_NAME}')
         update_manifest()
+        tmp_archive = f'{self.save_filename}.tmp'
         try:
-            with ZipFile(self.save_filename, 'w', compression=ZIP_DEFLATED) as newzip:
+            with ZipFile(tmp_archive, 'w', compression=ZIP_DEFLATED) as newzip:
                 files = os.listdir(TMP_PATH)
                 for f in files:
                     if f == 'userData_backup.db':
                         continue
                     newzip.write(f'{TMP_PATH}/{f}', f)
+            os.replace(tmp_archive, self.save_filename)
         except Exception as ex:
+            try:
+                os.remove(tmp_archive)
+            except OSError:
+                pass
             self.crash_box(ex)
             self.clean_up()
             sys.exit()
