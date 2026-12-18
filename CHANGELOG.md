@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Fixed failed zip creation (thank you, @carloselxabi-jpg)
+
 ### Removed
 
 ____
@@ -16,12 +18,17 @@ ____
 
 - Updated jwlCore libs to v1.2.1
   - Replace overlapped highlights
-  - Various fixes and improvements
+  - Insert every incoming BlockRange
+  - Merge tagged empty notes
+  - Check for missing media
+  - Fix schema downgrade
+  - Improve media merging
+  - Fix trim
 
 ### Fixed
 
-- Fixed potential cancelled save issues
-- Fixed reusing previous filename
+- Fixed potential cancelled save issues (thank you, @carloselxabi-jpg)
+- Fixed reusing previous filename (thank you, @carloselxabi-jpg)
 
 ## [12.11.1] - 2026-12-04
 ### Changed
