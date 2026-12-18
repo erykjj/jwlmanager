@@ -110,7 +110,7 @@ jobs:
               - NOTE: This is unpacked to a directory called `.__JWLManager__` next to the executable
             - Zipped folder: [JWLManager_${{ github.ref_name }}-amd64.zip](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/JWLManager_${{ github.ref_name }}-amd64.zip)
           - Windows 10/11 compatibility build (for ARM devices or older Intel CPUs that don't work with the above):
-            - Note: if you're on a Windows ARM device (Snapdragon, etc.), you can also try the `amd64` version above first; download this compatibility build only if the `amd64` version fails to launch or has performance issues, or if you're on an older Intel CPU that doesn't support the instruction sets required by the `amd64` version
+            - NOTE: if you're on a Windows ARM device (Snapdragon, etc.), you can also try the `amd64` version above first; download this compatibility build only if the `amd64` version fails to launch or has performance issues, or if you're on an older Intel CPU that doesn't support the instruction sets required by the `amd64` version
             - Stand-alone: [JWLManager_${{ github.ref_name }}-arm64.exe](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/JWLManager_${{ github.ref_name }}-arm64.exe)
             - Zipped folder: [JWLManager_${{ github.ref_name }}-arm64.zip](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/JWLManager_${{ github.ref_name }}-arm64.zip)
           - macOS:
