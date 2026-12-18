@@ -122,7 +122,7 @@ jobs:
           python -m pip install nuitka
           Copy-Item -Path libs\jwlCore-amd64.dll -Destination . -Force
           Copy-Item -Path libs\sqlite3_64.dll -Destination . -Force
-                    Copy-Item .github\workflows\jwlCore.config .
+          Copy-Item .github\workflows\jwlCore.config .
 
       - name: Build EXE
         run: |
