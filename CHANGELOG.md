@@ -8,12 +8,10 @@
 
 ### Fixed
 
-- Fixed failed zip creation (thank you, @carloselxabi-jpg)
-
 ### Removed
 
 ____
-## [12.12.1-beta] - 2026-12-17
+## [12.12.2] - 2026-12-18
 ### Changed
 
 - Updated jwlCore libs to v1.2.1
@@ -29,6 +27,8 @@ ____
 
 - Fixed potential cancelled save issues (thank you, @carloselxabi-jpg)
 - Fixed reusing previous filename (thank you, @carloselxabi-jpg)
+- Fixed failed zip creation (thank you, @carloselxabi-jpg)
+- Fixed cancelled Open/Merge dialog repeating previous action (thank you, @carloselxabi-jpg)
 
 ## [12.11.1] - 2026-12-04
 ### Changed
@@ -1322,7 +1322,7 @@ ____
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
-[12.12.1-beta]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.1-beta
+[12.12.2]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.2
 [12.11.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.1
 [12.11.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.0
 [12.10.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.10.0
