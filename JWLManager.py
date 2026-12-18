@@ -218,11 +218,11 @@ class Window(QMainWindow, Ui_MainWindow):
             self.merge_window.label.setText(_('Open archive or merge with current?'))
             self.merge_window.open_button.setText(_('Open'))
             self.merge_window.merge_button.setText(_('Merge'))
-            self.merge_window.exec()
-            if self.merge_window.choice == 'open':
-                self.load_file(file)
-            else:
-                self.merge_items(file)
+            if self.merge_window.exec():
+                if self.merge_window.choice == 'open':
+                    self.load_file(file)
+                else:
+                    self.merge_items(file)
         self.timer.start(1000)
 
     def check_lockfile(self):
