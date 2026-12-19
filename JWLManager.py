@@ -1680,6 +1680,9 @@ class Window(QMainWindow, Ui_MainWindow):
                     item_list.append(item)
                 return item_list
 
+            def yaml_escape(text):
+                return str(text).replace('\\', '\\\\').replace('"', '\\"')
+
             if not fname:
                 return get_notes(True)
             item_list = get_notes()
@@ -1745,7 +1748,7 @@ class Window(QMainWindow, Ui_MainWindow):
                             fname += str(item['BLOCK']).zfill(3) + '_'
                     fname += shorten_title(item['TITLE']) + '_' + item['GUID'][:8] + '.md'
                     Path(fname).parent.mkdir(parents=True, exist_ok=True)
-                    txt = f'---\ntitle: "' + item['TITLE'] + '"\n'
+                    txt = f'---\ntitle: "' + yaml_escape(item['TITLE']) + '"\n'
                     txt += f"created: {item['CREATED'][:19].replace('T', ' ')}\n"
                     txt += f"modified: {item['MODIFIED'][:19].replace('T', ' ')}\n"
                     if pub:
@@ -1759,7 +1762,7 @@ class Window(QMainWindow, Ui_MainWindow):
                     elif item.get('Reference'):
                         txt += f'document: "[[' + item['Reference'] + ']]"\n'
                     if item.get('HEADING'):
-                        txt += f'heading: "' + item['HEADING'] + '"\n'
+                        txt += f'heading: "' + yaml_escape(item['HEADING']) + '"\n'
                     if item.get('Link'):
                         txt += f"link: {item['Link']}\n"
                     if group == _('Color'):
@@ -1769,7 +1772,7 @@ class Window(QMainWindow, Ui_MainWindow):
                     if item.get('TAGS'):
                         txt += 'tags:\n'
                         for t in item['TAGS'].split(' | '):
-                            txt += f'  - "{t}"\n'
+                            txt += f'  - "{yaml_escape(t)}"\n'
                     txt += f"guid: {item['GUID']}"
                     txt += f"\n---\n# {item['TITLE']}\n\n{item['NOTE'].strip()}\n"
                     save_file(fname)
