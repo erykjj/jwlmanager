@@ -9,6 +9,7 @@
 ### Fixed
 
 - Added escape guard to Markdown exports
+- Fixed empty filename when save cancelled
 
 ### Removed
 
