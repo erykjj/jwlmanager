@@ -102,7 +102,6 @@ class Window(QMainWindow, Ui_MainWindow):
             self.actionNew.triggered.connect(self.new_file)
             self.actionOpen.triggered.connect(self.load_file)
             self.actionMerge.triggered.connect(self.merge_file)
-            self.actionQuit.triggered.connect(self.clean_up)
             self.actionSave.triggered.connect(self.save_file)
             self.actionSave_As.triggered.connect(self.save_as_file)
             self.actionClean.triggered.connect(self.clean_items)
