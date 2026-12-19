@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Added escape guard to Markdown exports
+
 ### Removed
 
 ____
