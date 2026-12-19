@@ -1172,6 +1172,8 @@ class Window(QMainWindow, Ui_MainWindow):
         suggested = self.save_filename if self.save_filename else f"{self.working_dir}/MODIFIED_{datetime.now().strftime('%Y-%m-%d')}.jwlibrary"
         dialog = QFileDialog(self, _('Save archive'), suggested, _('JW Library archives')+' (*.jwlibrary)')
         dialog.setOption(QFileDialog.DontUseNativeDialog, True)
+        dialog.setAcceptMode(QFileDialog.AcceptSave)
+        dialog.setDefaultSuffix('jwlibrary')
         checkbox = QCheckBox('Schema v14')
         checkbox.setChecked(False)
         checkbox.setStyleSheet('QCheckBox::indicator {border: 1px solid #d97917; background-color: transparent;} QCheckBox::indicator:checked {background-color: #d97917;}')
@@ -1183,10 +1185,6 @@ class Window(QMainWindow, Ui_MainWindow):
         if Path(fname).suffix != '.jwlibrary':
             fname += '.jwlibrary'
         self.older_schema = checkbox.isChecked()
-        if Path(fname) == self.current_archive:
-            reply = QMessageBox.critical(self, _('Save'), _("It's recommended to save under another name.\nAre you absolutely sure you want to replace the original?"), QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
-            if reply == QMessageBox.No:
-                return self.save_file()
         self.save_filename = fname
         self.working_dir = Path(fname).parent
         self.current_archive = self.save_filename
