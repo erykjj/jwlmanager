@@ -1374,19 +1374,19 @@ class Window(QMainWindow, Ui_MainWindow):
                 return QFileDialog.getSaveFileName(self, _('Export file'), f'{self.working_dir}/JWL_{category}_{now}.txt', _('Text files')+' (*.txt)')[0]
             elif category == _('Playlists'):
                 fname = QFileDialog.getSaveFileName(self, _('Export file'), f'{self.working_dir}/JWL_{category}_{now}.jwlplaylist', _('JW Library playlists')+' (*.jwlplaylist)')[0]
-                if Path(fname).suffix != '.jwlplaylist':
+                if fname and Path(fname).suffix != '.jwlplaylist':
                     fname += '.jwlplaylist'
                 return fname
             else:
                 if form == 'xlsx':
                     fname = QFileDialog.getSaveFileName(self, _('Export file'), f'{self.working_dir}/JWL_{category}_{now}.xlsx', _('MS Excel files')+' (*.xlsx)')[0]
-                    if Path(fname).suffix != '.xlsx':
+                    if fname and Path(fname).suffix != '.xlsx':
                         fname += '.xlsx'
                     self.format = 'xlsx'
                     return fname
                 elif form == 'txt':
                     fname = QFileDialog.getSaveFileName(self, _('Export file'), f'{self.working_dir}/JWL_{category}_{now}.txt', _('Text files')+' (*.txt)')[0]
-                    if Path(fname).suffix != '.txt':
+                    if fname and Path(fname).suffix != '.txt':
                         fname += '.txt'
                     self.format = 'txt'
                     return fname
