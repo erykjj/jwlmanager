@@ -10,6 +10,7 @@
 
 - Added escape guard to Markdown exports
 - Fixed empty filename when save cancelled
+- Fixed potential over-write of existing file
 
 ### Removed
 
