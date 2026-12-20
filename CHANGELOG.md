@@ -6,6 +6,9 @@
 
 ### Changed
 
+- Updated jwlCore libs to v1.3.0
+  - Better results reporting
+
 ### Fixed
 
 - Added escape guard to Markdown exports
