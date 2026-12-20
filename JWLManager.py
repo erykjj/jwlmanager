@@ -3761,20 +3761,21 @@ class Window(QMainWindow, Ui_MainWindow):
         def clean(txt):
             txt = regex.sub(spaces, ' ', txt)
             txt = regex.sub(joiners, '', txt)
-            return txt.replace('\r', '\n')
+            return txt.replace('\r\n', '\n').replace('\r', '\n')
 
         def clean_annotations():
             count = 0
-            for value, item in con.execute('SELECT Value, TextTag FROM InputField;').fetchall():
-                if regex.search(combined, value or ''):
+            for value, location_id, item in con.execute('SELECT Value, LocationId, TextTag FROM InputField;').fetchall():
+                if regex.search(combined, value or '') or '\r' in (value or ''):
                     count += 1
-                    con.execute('UPDATE InputField SET Value = ? WHERE TextTag = ?;', (clean(value), item))
+                    con.execute('UPDATE InputField SET Value = ? WHERE LocationId = ? AND TextTag = ?;', (clean(value), location_id, item))
             return count
 
         def clean_notes():
             count = 0
             for title, content, item in con.execute('SELECT Title, Content, NoteId FROM Note;').fetchall():
-                if regex.search(combined, (title or '') + (content or '')):
+                text = (title or '') + (content or '')
+                if regex.search(combined, text) or '\r' in text:
                     count += 1
                     if title:
                         title = clean(title)
