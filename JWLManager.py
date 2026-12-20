@@ -2214,19 +2214,9 @@ class Window(QMainWindow, Ui_MainWindow):
                         con.execute(f"INSERT INTO UserMark (UserMarkId, ColorIndex, LocationId, StyleIndex, UserMarkGuid, Version) VALUES (?, ?, ?, 0, '{unique_id}', ?);", (usermark_id, attribs[4], location_id, attribs[5]))
                     else:
                         usermark_id = con.execute(f"INSERT INTO UserMark (ColorIndex, LocationId, StyleIndex, UserMarkGuid, Version) VALUES (?, ?, 0, '{unique_id}', ?);", (attribs[4], location_id, attribs[5])).lastrowid
-                    rows = con.execute('SELECT * FROM BlockRange JOIN UserMark USING (UserMarkId) WHERE Identifier = ? AND LocationId = ?;', (attribs[1], location_id)).fetchall()
                     ns = int(attribs[2])
                     ne = int(attribs[3])
-                    blocks = []
-                    for row in rows:
-                        cs = row[3]
-                        ce = row[4]
-                        if ce >= ns and ne >= cs:
-                            ns = min(cs, ns)
-                            ne = max(ce, ne)
-                            blocks.append(row[0])
-                    block = str(blocks).replace('[', '(').replace(']', ')')
-                    con.execute(f'DELETE FROM BlockRange WHERE BlockRangeId IN {block};')
+                    con.execute('DELETE FROM BlockRange WHERE BlockRangeId IN (SELECT BlockRangeId FROM BlockRange JOIN UserMark USING (UserMarkId) WHERE Identifier = ? AND LocationId = ? AND StartToken <= ? AND EndToken >= ?);', (attribs[1], location_id, ne, ns))
                     if available_ids.get('BlockRange'):
                         b_id = available_ids['BlockRange'].pop()
                         con.execute('INSERT INTO BlockRange (BlockRangeId, BlockType, Identifier, StartToken, EndToken, UserMarkId) VALUES (?, ?, ?, ?, ?, ?);', (b_id, attribs[0], attribs[1], ns, ne, usermark_id))
@@ -2364,14 +2354,7 @@ class Window(QMainWindow, Ui_MainWindow):
                         else:
                             r = rng
                         ns, ne = map(int, r.split('-'))
-                        min_st = [ns]
-                        max_et = [ne]
-                        for row in con.execute('SELECT BlockRangeId, StartToken, EndToken FROM BlockRange JOIN UserMark USING (UserMarkId) WHERE LocationId = ? AND Identifier = ? AND StartToken <= ? AND EndToken >= ?', (location_id, identifier, ne, ns)).fetchall():
-                            min_st.append(row[1])
-                            max_et.append(row[2])
-                            con.execute('DELETE FROM BlockRange WHERE BlockRangeId = ?;', (row[0],))
-                        ns = min(min_st)
-                        ne = max(max_et)
+                        con.execute('DELETE FROM BlockRange WHERE BlockRangeId IN (SELECT BlockRangeId FROM BlockRange JOIN UserMark USING (UserMarkId) WHERE LocationId = ? AND Identifier = ? AND StartToken <= ? AND EndToken >= ?);', (location_id, identifier, ne, ns))
                         if available_ids.get('BlockRange'):
                             blockrange_id = available_ids['BlockRange'].pop()
                             con.execute('INSERT INTO BlockRange (BlockRangeId, BlockType, Identifier, StartToken, EndToken, UserMarkId) VALUES (?, ?, ?, ?, ?, ?);', (blockrange_id, block_type, identifier, ns, ne, usermark_id))
