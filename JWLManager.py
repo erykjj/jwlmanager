@@ -3836,10 +3836,10 @@ class Window(QMainWindow, Ui_MainWindow):
                     con.execute('UPDATE Location SET Title = ? WHERE LocationId = ?;', (title, item))
 
         def obscure_annotations():
-            for content, item in con.execute('SELECT Value, TextTag FROM InputField;').fetchall():
+            for content, location_id, item in con.execute('SELECT Value, LocationId, TextTag FROM InputField;').fetchall():
                 if content:
                     content = obscure_text(content)
-                    con.execute('UPDATE InputField SET Value = ? WHERE TextTag = ?;', (content, item))
+                    con.execute('UPDATE InputField SET Value = ? WHERE LocationId = ? AND TextTag = ?;', (content, location_id, item))
 
         def obscure_bookmarks():
             for title, content, item  in con.execute('SELECT Title, Snippet, BookmarkId FROM Bookmark;').fetchall():
