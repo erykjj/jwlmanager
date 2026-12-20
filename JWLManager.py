@@ -2399,20 +2399,22 @@ class Window(QMainWindow, Ui_MainWindow):
                             position = con.execute('SELECT ifnull(max(Position), -1) FROM TagMap WHERE TagId = ?;', (tag_id,)).fetchone()[0] + 1
                             con.execute('INSERT Into TagMap (NoteId, TagId, Position) VALUES (?, ?, ?);', (note_id, tag_id, position))
 
-                    if attribs.get('TITLE'):
-                        sql = 'TRIM(Title) = ?'
-                        attrib = attribs['TITLE'].strip()
-                    else:
-                        sql = '(Title = "" OR Title IS NULL) AND TRIM(Content) = ?'
-                        attrib = attribs['NOTE'].strip()
                     if location_id:
+                        if attribs.get('TITLE'):
+                            sql = 'TRIM(Title) = ?'
+                            attrib = attribs['TITLE'].strip()
+                        else:
+                            sql = '(Title = "" OR Title IS NULL) AND TRIM(Content) = ?'
+                            attrib = attribs['NOTE'].strip()
                         if attribs['BLOCK'] is not None:
                             blk = f"BlockIdentifier = {attribs['BLOCK']}"
                         else:
                             blk = 'BlockIdentifier IS NULL'
                         result = con.execute(f'SELECT NoteId, LastModified, Created FROM Note WHERE LocationId = ? AND {sql} AND {blk} AND BlockType = ?;', (location_id, attrib, block_type)).fetchone()
                     else:
-                        result = con.execute(f'SELECT NoteId, LastModified, Created FROM Note WHERE {sql} AND BlockType = 0;', (attrib,)).fetchone()
+                        title = (attribs.get('TITLE') or '').strip(' \t\r\n')
+                        content = (attribs.get('NOTE') or '').strip(' \t\r\n')
+                        result = con.execute("SELECT NoteId, LastModified, Created FROM Note WHERE LocationId IS NULL AND TRIM(IFNULL(Title, ''), char(32, 9, 10, 13)) = ? AND TRIM(IFNULL(Content, ''), char(32, 9, 10, 13)) = ? AND BlockType = 0;", (title, content)).fetchone()
                     if result:
                         note_id = result[0]
                         modified = attribs['MODIFIED'] if attribs['MODIFIED'] is not None else result[1]
