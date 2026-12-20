@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: JWLManager v4\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-20 08:23-0500\n"
-"PO-Revision-Date: 2025-09-21 13:01+0000\n"
-"Last-Translator: \"Eryk J.\" <infiniti@inventati.org>\n"
+"PO-Revision-Date: 2026-12-20 13:49+0000\n"
+"Last-Translator: \"Eryk J.\" <erykjj@users.noreply.hosted.weblate.org>\n"
 "Language: uk\n"
 "Language-Team: uk <LL@li.org>\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
@@ -18,6 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: JWLManager.py:163 JWLManager.py:552 JWLManager.py:562 JWLManager.py:566
 #: JWLManager.py:888 JWLManager.py:895 JWLManager.py:904 JWLManager.py:912
@@ -177,7 +178,7 @@ msgstr "Редагування Даних"
 
 #: JWLManager.py:467
 msgid "Download as text"
-msgstr ""
+msgstr "Завантажити текст"
 
 #: JWLManager.py:468
 msgid "Discard changes and close"
@@ -189,11 +190,11 @@ msgstr "Підтвердити зміни і закрити"
 
 #: JWLManager.py:470
 msgid "Return"
-msgstr ""
+msgstr "Повернутися"
 
 #: JWLManager.py:471
 msgid "Accept"
-msgstr ""
+msgstr "Прийняти"
 
 #: JWLManager.py:472
 msgid "Filter"
@@ -382,9 +383,8 @@ msgid "UNTITLED"
 msgstr "БЕЗ_НАЗВИ"
 
 #: JWLManager.py:1829
-#, fuzzy
 msgid "Warning!"
-msgstr "Увага"
+msgstr "Увага!"
 
 #: JWLManager.py:1873
 msgid "NOT exported!"
@@ -506,7 +506,7 @@ msgstr "НЕ об'єднано!"
 
 #: JWLManager.py:2735
 msgid "Merge completed"
-msgstr ""
+msgstr "Об’єднання завершено"
 
 #: JWLManager.py:2737
 msgid "items merged"
@@ -692,4 +692,3 @@ msgstr "Нотатки переорганізовані"
 #~ msgstr ""
 #~ "Радимо вибрати інше ім'я.\n"
 #~ "Ви абсолютно впевнені, що хочете замістити оригінал?"
-
