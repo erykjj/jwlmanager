@@ -2734,8 +2734,6 @@ class Window(QMainWindow, Ui_MainWindow):
             with ZipFile(file, 'r') as zipped:
                 zipped.extractall(f'{TMP_PATH}/merge')
             res = merge_databases(f'{TMP_PATH}', f'{TMP_PATH}/merge', False)
-            if res != 0:
-                count = 0
             shutil.rmtree(f'{TMP_PATH}/merge', ignore_errors=True)
         except Exception as ex:
             res = ''
@@ -2747,15 +2745,16 @@ class Window(QMainWindow, Ui_MainWindow):
             self.progress_dialog.close()
             self.clean_up()
             sys.exit()
-        if count == 0:
+        if res != 0:
             self.statusBar.showMessage(' ' + _('NOT merged!') + ' ' + get_last_result(), 8000)
             return
+        if count == 0:
+            message = ' ' + _('Merge completed')
         else:
             message = f' {count:,} '+_('items merged')
-            self.statusBar.showMessage(message, 4000)
-        if count > 0:
-            self.regroup(True, message)
-            self.archive_modified()
+        self.statusBar.showMessage(message, 4000)
+        self.regroup(True, message)
+        self.archive_modified()
 
 
     def data_viewer(self):
