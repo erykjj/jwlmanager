@@ -12,6 +12,7 @@
 - Fixed empty filename when save cancelled
 - Fixed potential over-write of existing file
 - Fixed unwanted clean-up on cancelled quit
+- Fixed importing independent note with same title
 
 ### Removed
 
