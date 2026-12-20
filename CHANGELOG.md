@@ -7,7 +7,7 @@
 ### Changed
 
 - Updated jwlCore libs to v1.3.0
-  - Better results reporting
+  - More accurate counts
 - Highlight import behavior now mirrors the full merge: an existing highlight that overlaps an imported one is replaced entirely by it, even where it extends beyond it (instead of being combined)
 
 ### Fixed
