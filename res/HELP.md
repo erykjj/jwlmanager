@@ -76,7 +76,7 @@ Exporting of **Bookmarks** and **Highlights** is also possible — not so much w
 ######
 **Playlists** are imported from `.jwlplaylist` archives (containing a single list; the name of the archive defines the playlist name) *and* `.jwlibrary` archives (using the `Import` button only; drag-and-drop will open the archive instead of importing all the playlists it contains).
 ######
-You can work with the exported MS Excel file (reusing the column headings) or use a special **UTF-8 encoded** text file. These special CSV text files must start with a header on the first line: `{ANNOTATIONS}`, `{BOOKMARKS}`, `{FAVORITES}` or `{HIGHLIGHTS}`. You can simply **drag-and-drop the import text files** into the app as long as they have the correct header line. Editing or manually creating a **Bookmarks** or **Highlights** import file is *not* recommended. Exported Bookmarks and Highlights can be merged into another archive. Any conflicting/duplicate entries will be replaced and *overlapping highlights will be combined and the color changed to the one being imported* (this can affect the final number).
+You can work with the exported MS Excel file (reusing the column headings) or use a special **UTF-8 encoded** text file. These special CSV text files must start with a header on the first line: `{ANNOTATIONS}`, `{BOOKMARKS}`, `{FAVORITES}` or `{HIGHLIGHTS}`. You can simply **drag-and-drop the import text files** into the app as long as they have the correct header line. Editing or manually creating a **Bookmarks** or **Highlights** import file is *not* recommended. Exported Bookmarks and Highlights can be merged into another archive. Any conflicting/duplicate/overlapping entries will be replaced (this can affect the final number).
 ######
 #### Importing Notes
 ######
