@@ -27,7 +27,7 @@
 
 APP = 'JWLManager'
 VERSION = 'v12.13.0'
-BETA = False
+BETA = True
 
 
 from res.ui_main_window import Ui_MainWindow
