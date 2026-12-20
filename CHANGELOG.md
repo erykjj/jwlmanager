@@ -6,6 +6,14 @@
 
 ### Changed
 
+### Fixed
+
+### Removed
+
+____
+## [12.13.0] - 2026-12-20
+### Changed
+
 - Updated jwlCore libs to v1.3.0
   - More accurate counts
 - Highlight import behavior now mirrors the full merge: an existing highlight that overlaps an imported one is replaced entirely by it, even where it extends beyond it (instead of being combined)
@@ -14,6 +22,7 @@
 
 ### Fixed
 
+Thank you, @carloselxabi-jpg, for reporting these:
 - Added escape guard to Markdown exports
 - Fixed empty filename when save cancelled
 - Fixed potential over-write of existing file
@@ -22,9 +31,6 @@
 - Fix clean items
 - Fix masking annotations
 
-### Removed
-
-____
 ## [12.12.2] - 2026-12-18
 ### Changed
 
@@ -1336,6 +1342,7 @@ ____
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
+[12.13.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.13.0-beta
 [12.12.2]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.2
 [12.11.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.1
 [12.11.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.0
