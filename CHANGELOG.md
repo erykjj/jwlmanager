@@ -14,6 +14,7 @@
 - Fixed unwanted clean-up on cancelled quit
 - Fixed importing independent note with same title
 - Fix clean items
+- Fix masking annotations
 
 ### Removed
 
