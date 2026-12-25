@@ -2779,9 +2779,10 @@ class Window(QMainWindow, Ui_MainWindow):
             else:  # Notes
                 self.note_item.title = self.viewer_window.title.toPlainText().strip()
                 self.note_item.body = self.viewer_window.body.toPlainText().rstrip()
-                color = self.viewer_window.title.property('note')
-                self.note_item.color = self.colors[color]
-                self.note_item.change_color()
+                if not self.note_item.indep:
+                    color = self.viewer_window.title.property('note')
+                    self.note_item.color = self.colors[color]
+                    self.note_item.change_color()
             self.note_item.update_note()
             self.modified_list.append(self.note_item)
             self.viewer_window.show_buttons()
