@@ -1178,12 +1178,19 @@ class Window(QMainWindow, Ui_MainWindow):
         checkbox.setChecked(False)
         checkbox.setStyleSheet('QCheckBox::indicator {border: 1px solid #d97917; background-color: transparent;} QCheckBox::indicator:checked {background-color: #d97917;}')
         dialog.layout().addWidget(checkbox)
-        if not dialog.exec():
-            self.statusBar.showMessage(' '+_('NOT saved!'), 4000)
-            return False
-        fname = dialog.selectedFiles()[0]
-        if Path(fname).suffix != '.jwlibrary':
-            fname += '.jwlibrary'
+        while True:
+            if not dialog.exec():
+                self.statusBar.showMessage(' '+_('NOT saved!'), 4000)
+                return False
+            fname = dialog.selectedFiles()[0]
+            if Path(fname).suffix != '.jwlibrary':
+                fname += '.jwlibrary'
+                if os.path.exists(fname):
+                    reply = QMessageBox.warning(self, _('Save'), _('{} already exists. Do you want to replace it?').format(Path(fname).name), QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+                    if reply == QMessageBox.No:
+                        dialog.selectFile(fname)
+                        continue
+            break
         self.older_schema = checkbox.isChecked()
         self.save_filename = fname
         self.working_dir = Path(fname).parent
