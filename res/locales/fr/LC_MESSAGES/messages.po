@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: JWLManager v3\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 08:23-0500\n"
+"POT-Creation-Date: 2026-12-25 17:45-0500\n"
 "PO-Revision-Date: 2026-12-20 13:49+0000\n"
 "Last-Translator: \"Eryk J.\" <erykjj@users.noreply.hosted.weblate.org>\n"
 "Language: fr\n"
@@ -16,19 +16,18 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
-"X-Generator: Weblate 2027.1.0.dev0\n"
 
-#: JWLManager.py:163 JWLManager.py:552 JWLManager.py:562 JWLManager.py:566
-#: JWLManager.py:888 JWLManager.py:895 JWLManager.py:904 JWLManager.py:912
-#: JWLManager.py:921 JWLManager.py:989
+#: JWLManager.py:164 JWLManager.py:553 JWLManager.py:563 JWLManager.py:567
+#: JWLManager.py:889 JWLManager.py:896 JWLManager.py:905 JWLManager.py:913
+#: JWLManager.py:922 JWLManager.py:990
 msgid "Type"
 msgstr "Type"
 
-#: JWLManager.py:193
+#: JWLManager.py:194
 msgid "Help"
 msgstr "Aide"
 
-#: JWLManager.py:205
+#: JWLManager.py:206
 msgid ""
 "This is a pre-release.\n"
 "Thank you for testing.\n"
@@ -38,255 +37,255 @@ msgstr ""
 "Merci de la tester.\n"
 "Soyez prudent."
 
-#: JWLManager.py:215
+#: JWLManager.py:216
 msgid "Open or Merge"
 msgstr "Ouvrir ou Fusionner"
 
-#: JWLManager.py:217
+#: JWLManager.py:218
 msgid "Open archive or merge with current?"
 msgstr "Ouvrir l'archive ou fusionner avec le courant ?"
 
-#: JWLManager.py:218
+#: JWLManager.py:219
 msgid "Open"
 msgstr "Ouvrir"
 
-#: JWLManager.py:219
+#: JWLManager.py:220
 msgid "Merge"
 msgstr "Fusionner"
 
-#: JWLManager.py:243
+#: JWLManager.py:244
 msgid "Exit"
 msgstr "Sortir"
 
-#: JWLManager.py:243
+#: JWLManager.py:244
 msgid "Save before quitting?"
 msgstr "Sauver avant de sortir ?"
 
-#: JWLManager.py:266 JWLManager.py:283 JWLManager.py:294 JWLManager.py:296
+#: JWLManager.py:267 JWLManager.py:284 JWLManager.py:295 JWLManager.py:297
 msgid "Error"
 msgstr "Erreur"
 
-#: JWLManager.py:266
+#: JWLManager.py:267
 msgid "No archive has been opened!"
 msgstr "Aucune archive n'a été ouverte !"
 
-#: JWLManager.py:268 JWLManager.py:574 JWLManager.py:598 JWLManager.py:900
-#: JWLManager.py:1372 JWLManager.py:1895 JWLManager.py:2641 JWLManager.py:2669
-#: JWLManager.py:3649 JWLManager.py:3713
+#: JWLManager.py:269 JWLManager.py:575 JWLManager.py:599 JWLManager.py:901
+#: JWLManager.py:1380 JWLManager.py:1901 JWLManager.py:2647 JWLManager.py:2675
+#: JWLManager.py:3657 JWLManager.py:3721
 msgid "Playlists"
 msgstr "Listes de lectures"
 
-#: JWLManager.py:273 JWLManager.py:290 JWLManager.py:530 JWLManager.py:570
-#: JWLManager.py:596 JWLManager.py:919 JWLManager.py:1335 JWLManager.py:1891
-#: JWLManager.py:1950 JWLManager.py:1982 JWLManager.py:2659 JWLManager.py:3711
+#: JWLManager.py:274 JWLManager.py:291 JWLManager.py:531 JWLManager.py:571
+#: JWLManager.py:597 JWLManager.py:920 JWLManager.py:1343 JWLManager.py:1897
+#: JWLManager.py:1956 JWLManager.py:1988 JWLManager.py:2665 JWLManager.py:3719
 msgid "Annotations"
 msgstr "Commentaires"
 
-#: JWLManager.py:275 JWLManager.py:568 JWLManager.py:588 JWLManager.py:886
-#: JWLManager.py:1370 JWLManager.py:1893 JWLManager.py:2080 JWLManager.py:2639
-#: JWLManager.py:2661 JWLManager.py:3702
+#: JWLManager.py:276 JWLManager.py:569 JWLManager.py:589 JWLManager.py:887
+#: JWLManager.py:1378 JWLManager.py:1899 JWLManager.py:2086 JWLManager.py:2645
+#: JWLManager.py:2667 JWLManager.py:3710
 msgid "Bookmarks"
 msgstr "Marque-pages"
 
-#: JWLManager.py:277 JWLManager.py:572 JWLManager.py:590 JWLManager.py:893
-#: JWLManager.py:1370 JWLManager.py:1887 JWLManager.py:2160 JWLManager.py:2639
-#: JWLManager.py:2663 JWLManager.py:3647 JWLManager.py:3704
+#: JWLManager.py:278 JWLManager.py:573 JWLManager.py:591 JWLManager.py:894
+#: JWLManager.py:1378 JWLManager.py:1893 JWLManager.py:2166 JWLManager.py:2645
+#: JWLManager.py:2669 JWLManager.py:3655 JWLManager.py:3712
 msgid "Favorites"
 msgstr "Favoris"
 
-#: JWLManager.py:279 JWLManager.py:531 JWLManager.py:564 JWLManager.py:592
-#: JWLManager.py:902 JWLManager.py:1370 JWLManager.py:1885 JWLManager.py:2238
-#: JWLManager.py:2639 JWLManager.py:2665 JWLManager.py:3286 JWLManager.py:3301
-#: JWLManager.py:3706
+#: JWLManager.py:280 JWLManager.py:532 JWLManager.py:565 JWLManager.py:593
+#: JWLManager.py:903 JWLManager.py:1378 JWLManager.py:1891 JWLManager.py:2244
+#: JWLManager.py:2645 JWLManager.py:2671 JWLManager.py:3294 JWLManager.py:3309
+#: JWLManager.py:3714
 msgid "Highlights"
 msgstr "Surlignages"
 
-#: JWLManager.py:281 JWLManager.py:292 JWLManager.py:462 JWLManager.py:530
-#: JWLManager.py:531 JWLManager.py:532 JWLManager.py:560 JWLManager.py:594
-#: JWLManager.py:910 JWLManager.py:1335 JWLManager.py:1889 JWLManager.py:2298
-#: JWLManager.py:2453 JWLManager.py:2667 JWLManager.py:2906 JWLManager.py:2944
-#: JWLManager.py:3251 JWLManager.py:3414 JWLManager.py:3708
+#: JWLManager.py:282 JWLManager.py:293 JWLManager.py:463 JWLManager.py:531
+#: JWLManager.py:532 JWLManager.py:533 JWLManager.py:561 JWLManager.py:595
+#: JWLManager.py:911 JWLManager.py:1343 JWLManager.py:1895 JWLManager.py:2304
+#: JWLManager.py:2459 JWLManager.py:2673 JWLManager.py:2914 JWLManager.py:2952
+#: JWLManager.py:3259 JWLManager.py:3422 JWLManager.py:3716
 msgid "Notes"
 msgstr "Notes"
 
-#: JWLManager.py:283 JWLManager.py:294 JWLManager.py:296
+#: JWLManager.py:284 JWLManager.py:295 JWLManager.py:297
 #, python-brace-format
 msgid "File \"{}\" not recognized!"
 msgstr "Fichier « {} » non reconnu !"
 
-#: JWLManager.py:331
+#: JWLManager.py:332
 msgid "update available!"
 msgstr "mise à jour disponible !"
 
-#: JWLManager.py:333
+#: JWLManager.py:334
 msgid "Latest version"
 msgstr "Dernière version"
 
-#: JWLManager.py:335
+#: JWLManager.py:336
 msgid "Error while checking for updates!"
 msgstr "Erreur tout en vérifiant les mises à jour !"
 
-#: JWLManager.py:343 JWLManager.py:389
+#: JWLManager.py:344 JWLManager.py:390
 msgid "Send crash report"
 msgstr "Envoyer rapport d'erreur"
 
-#: JWLManager.py:345
+#: JWLManager.py:346
 msgid "Add details (what were you doing?)"
 msgstr "Ajouter des détails (que faisiez-vous ?)"
 
-#: JWLManager.py:385 JWLManager.py:1928 JWLManager.py:1950 JWLManager.py:1982
-#: JWLManager.py:2003 JWLManager.py:2015 JWLManager.py:2080 JWLManager.py:2101
-#: JWLManager.py:2160 JWLManager.py:2181 JWLManager.py:2238 JWLManager.py:2271
-#: JWLManager.py:2298 JWLManager.py:2453 JWLManager.py:2474
+#: JWLManager.py:386 JWLManager.py:1934 JWLManager.py:1956 JWLManager.py:1988
+#: JWLManager.py:2009 JWLManager.py:2021 JWLManager.py:2086 JWLManager.py:2107
+#: JWLManager.py:2166 JWLManager.py:2187 JWLManager.py:2244 JWLManager.py:2277
+#: JWLManager.py:2304 JWLManager.py:2459 JWLManager.py:2480
 msgid "Error!"
 msgstr "Erreur !"
 
-#: JWLManager.py:387
+#: JWLManager.py:388
 msgid "Oops! Something went wrong…"
 msgstr "Oups ! Quelque chose s'est mal passé…"
 
-#: JWLManager.py:387
+#: JWLManager.py:388
 msgid "Take note of what you were doing and"
 msgstr "Notez ce que vous faisiez et"
 
-#: JWLManager.py:387
+#: JWLManager.py:388
 msgid "inform the developer"
 msgstr "informez le développeur"
 
-#: JWLManager.py:397 JWLManager.py:1009 JWLManager.py:1879
+#: JWLManager.py:398 JWLManager.py:1010 JWLManager.py:1885
 msgid "NEW ARCHIVE"
 msgstr "NOUVELLE ARCHIVE"
 
-#: JWLManager.py:414
+#: JWLManager.py:415
 msgid "The app will terminate."
 msgstr "L'application se terminera."
 
-#: JWLManager.py:462 JWLManager.py:464 JWLManager.py:2830 JWLManager.py:3085
-#: JWLManager.py:3169
+#: JWLManager.py:463 JWLManager.py:465 JWLManager.py:2837 JWLManager.py:3093
+#: JWLManager.py:3177
 msgid "Data Viewer"
 msgstr "Visualisateur de données"
 
-#: JWLManager.py:464 JWLManager.py:954 JWLManager.py:3085 JWLManager.py:3169
+#: JWLManager.py:465 JWLManager.py:955 JWLManager.py:3093 JWLManager.py:3177
 msgid "Processing…"
 msgstr "Traitement…"
 
-#: JWLManager.py:466 JWLManager.py:2809
+#: JWLManager.py:467 JWLManager.py:2816
 msgid "Data Editor"
 msgstr "Editeur de données"
 
-#: JWLManager.py:467
+#: JWLManager.py:468
 msgid "Download as text"
 msgstr "Télécharger comme texte"
 
-#: JWLManager.py:468
+#: JWLManager.py:469
 msgid "Discard changes and close"
 msgstr "Rejeter les modifications et fermer"
 
-#: JWLManager.py:469
+#: JWLManager.py:470
 msgid "Confirm changes and close"
 msgstr "Confirmer les modifications et fermer"
 
-#: JWLManager.py:470
+#: JWLManager.py:471
 msgid "Return"
 msgstr "Retour"
 
-#: JWLManager.py:471
+#: JWLManager.py:472
 msgid "Accept"
 msgstr "Accepte"
 
-#: JWLManager.py:472
+#: JWLManager.py:473
 msgid "Filter"
 msgstr "Filtre"
 
-#: JWLManager.py:575 JWLManager.py:889 JWLManager.py:896 JWLManager.py:901
-#: JWLManager.py:905 JWLManager.py:913 JWLManager.py:922 JWLManager.py:963
+#: JWLManager.py:576 JWLManager.py:890 JWLManager.py:897 JWLManager.py:902
+#: JWLManager.py:906 JWLManager.py:914 JWLManager.py:923 JWLManager.py:964
 msgid "Title"
 msgstr "Titre"
 
-#: JWLManager.py:628 JWLManager.py:3266
+#: JWLManager.py:629 JWLManager.py:3274
 msgid "Grey"
 msgstr "Gris"
 
-#: JWLManager.py:628 JWLManager.py:3267
+#: JWLManager.py:629 JWLManager.py:3275
 msgid "Yellow"
 msgstr "Jaune"
 
-#: JWLManager.py:628 JWLManager.py:3268
+#: JWLManager.py:629 JWLManager.py:3276
 msgid "Green"
 msgstr "Vert"
 
-#: JWLManager.py:628 JWLManager.py:3269
+#: JWLManager.py:629 JWLManager.py:3277
 msgid "Blue"
 msgstr "Bleu"
 
-#: JWLManager.py:628 JWLManager.py:3270
+#: JWLManager.py:629 JWLManager.py:3278
 msgid "Red"
 msgstr "Rouge"
 
-#: JWLManager.py:628 JWLManager.py:3271
+#: JWLManager.py:629 JWLManager.py:3279
 msgid "Orange"
 msgstr "Orange"
 
-#: JWLManager.py:628 JWLManager.py:3272
+#: JWLManager.py:629 JWLManager.py:3280
 msgid "Purple"
 msgstr "Violet"
 
-#: JWLManager.py:632 JWLManager.py:690 JWLManager.py:703 JWLManager.py:730
-#: JWLManager.py:786 JWLManager.py:800
+#: JWLManager.py:633 JWLManager.py:691 JWLManager.py:704 JWLManager.py:731
+#: JWLManager.py:787 JWLManager.py:801
 msgid "* OTHER *"
 msgstr "* AUTRES *"
 
-#: JWLManager.py:649
+#: JWLManager.py:650
 msgid "Chap."
 msgstr "Chap."
 
-#: JWLManager.py:664
+#: JWLManager.py:665
 msgid "Other"
 msgstr "Autre"
 
-#: JWLManager.py:665
+#: JWLManager.py:666
 msgid "* NO YEAR *"
 msgstr "* AUCUNE ANNÉE *"
 
-#: JWLManager.py:673 JWLManager.py:730
+#: JWLManager.py:674 JWLManager.py:731
 msgid "* NO LANGUAGE *"
 msgstr "* PAS DE LANGUE *"
 
-#: JWLManager.py:730 JWLManager.py:786
+#: JWLManager.py:731 JWLManager.py:787
 msgid "* NO TAG *"
 msgstr "* AUCUNE ÉTIQUETTE *"
 
-#: JWLManager.py:730 JWLManager.py:1733
+#: JWLManager.py:731 JWLManager.py:1745
 msgid "* INDEPENDENT *"
 msgstr "* INDÉPENDANT *"
 
-#: JWLManager.py:890 JWLManager.py:897 JWLManager.py:906 JWLManager.py:914
-#: JWLManager.py:1752 JWLManager.py:3470
+#: JWLManager.py:891 JWLManager.py:898 JWLManager.py:907 JWLManager.py:915
+#: JWLManager.py:3478
 msgid "Language"
 msgstr "Langue"
 
-#: JWLManager.py:891 JWLManager.py:898 JWLManager.py:907 JWLManager.py:915
-#: JWLManager.py:923
+#: JWLManager.py:892 JWLManager.py:899 JWLManager.py:908 JWLManager.py:916
+#: JWLManager.py:924
 msgid "Year"
 msgstr "Année"
 
-#: JWLManager.py:908 JWLManager.py:917 JWLManager.py:1765 JWLManager.py:3303
+#: JWLManager.py:909 JWLManager.py:918 JWLManager.py:3311
 msgid "Color"
 msgstr "Couleur"
 
-#: JWLManager.py:916 JWLManager.py:3414
+#: JWLManager.py:917 JWLManager.py:3422
 msgid "Tag"
 msgstr "Étiquette"
 
-#: JWLManager.py:996 JWLManager.py:2935
+#: JWLManager.py:997 JWLManager.py:1189 JWLManager.py:2943
 msgid "Save"
 msgstr "Enregistrer"
 
-#: JWLManager.py:996
+#: JWLManager.py:997
 msgid "Save current archive?"
 msgstr "Enregistrer l'archive actuelle ?"
 
-#: JWLManager.py:1047
+#: JWLManager.py:1048
 msgid ""
 "cannot handle this old archive format.\n"
 "You can convert it using JW Library."
@@ -294,80 +293,85 @@ msgstr ""
 "ne peut pas gérer ce vieux format d'archive.\n"
 "Vous pouvez le convertir en utilisant JW Library."
 
-#: JWLManager.py:1049
+#: JWLManager.py:1050
 msgid "This is not a valid JW Library backup archive."
 msgstr "Ce n'est pas une archive de sauvegarde JW Library valide."
 
-#: JWLManager.py:1053 JWLManager.py:1123
+#: JWLManager.py:1054 JWLManager.py:1124
 msgid "Open archive"
 msgstr "Archives ouvertes"
 
-#: JWLManager.py:1053 JWLManager.py:1123 JWLManager.py:1172
+#: JWLManager.py:1054 JWLManager.py:1124 JWLManager.py:1173
 msgid "JW Library archives"
 msgstr "Archives de la JW Library"
 
-#: JWLManager.py:1172
+#: JWLManager.py:1173
 msgid "Save archive"
 msgstr "Enregistrer l'archive"
 
-#: JWLManager.py:1181 JWLManager.py:2937
+#: JWLManager.py:1183 JWLManager.py:2945
 msgid "NOT saved!"
 msgstr "PAS sauvé !"
 
-#: JWLManager.py:1331 JWLManager.py:2950
+#: JWLManager.py:1189
+#, python-brace-format
+msgid "{} already exists. Do you want to replace it?"
+msgstr ""
+
+#: JWLManager.py:1339 JWLManager.py:2958
 msgid "Saved"
 msgstr "Enregistré"
 
-#: JWLManager.py:1339
+#: JWLManager.py:1347
 msgid "MS Excel file"
 msgstr "Fichier MS Excel"
 
-#: JWLManager.py:1341
+#: JWLManager.py:1349
 msgid "Custom text file"
 msgstr "Fichier texte"
 
-#: JWLManager.py:1343
+#: JWLManager.py:1351
 msgid "Markdown files"
 msgstr "Fichiers markdown"
 
-#: JWLManager.py:1371 JWLManager.py:1373 JWLManager.py:1379 JWLManager.py:1385
+#: JWLManager.py:1379 JWLManager.py:1381 JWLManager.py:1387 JWLManager.py:1393
 msgid "Export file"
 msgstr "Exporter le fichier"
 
-#: JWLManager.py:1371 JWLManager.py:1385 JWLManager.py:2640 JWLManager.py:2645
-#: JWLManager.py:2647 JWLManager.py:2935
+#: JWLManager.py:1379 JWLManager.py:1393 JWLManager.py:2646 JWLManager.py:2651
+#: JWLManager.py:2653 JWLManager.py:2943
 msgid "Text files"
 msgstr "Fichiers texte"
 
-#: JWLManager.py:1373 JWLManager.py:2642
+#: JWLManager.py:1381 JWLManager.py:2648
 msgid "JW Library playlists"
 msgstr "Archives des listesde la JW Library"
 
-#: JWLManager.py:1379 JWLManager.py:2645 JWLManager.py:2647
+#: JWLManager.py:1387 JWLManager.py:2651 JWLManager.py:2653
 msgid "MS Excel files"
 msgstr "Fichiers MS Excel"
 
-#: JWLManager.py:1391
+#: JWLManager.py:1399
 msgid "Export directory"
 msgstr "Répertoire d'exportation"
 
-#: JWLManager.py:1396 JWLManager.py:1417
+#: JWLManager.py:1404 JWLManager.py:1425
 msgid "Exported from"
 msgstr "Exporté de"
 
-#: JWLManager.py:1396 JWLManager.py:1417
+#: JWLManager.py:1404 JWLManager.py:1425
 msgid "by"
 msgstr "par"
 
-#: JWLManager.py:1396 JWLManager.py:1417
+#: JWLManager.py:1404 JWLManager.py:1425
 msgid "on"
 msgstr "sur"
 
-#: JWLManager.py:1412 JWLManager.py:2260 JWLManager.py:3215
+#: JWLManager.py:1420 JWLManager.py:2266 JWLManager.py:3223
 msgid "Warning"
 msgstr "Avertissement"
 
-#: JWLManager.py:1412
+#: JWLManager.py:1420
 #, python-brace-format
 msgid ""
 "Is the file {}\n"
@@ -376,27 +380,27 @@ msgstr ""
 "Est le fichier {}\n"
 "en service ? Fermez-la et réessayez."
 
-#: JWLManager.py:1546
+#: JWLManager.py:1559
 msgid "UNTITLED"
 msgstr "SANS_TITRE"
 
-#: JWLManager.py:1829
+#: JWLManager.py:1835
 msgid "Warning!"
 msgstr "Attention !"
 
-#: JWLManager.py:1873
+#: JWLManager.py:1879
 msgid "NOT exported!"
 msgstr "PAS exporté !"
 
-#: JWLManager.py:1880
+#: JWLManager.py:1886
 msgid "Exporting. Please wait…"
 msgstr "Exportation. Être patient…"
 
-#: JWLManager.py:1902
+#: JWLManager.py:1908
 msgid "items exported"
 msgstr "éléments exportés"
 
-#: JWLManager.py:1928
+#: JWLManager.py:1934
 #, python-brace-format
 msgid ""
 "Wrong import file format:\n"
@@ -405,8 +409,8 @@ msgstr ""
 "Format de fichier d’importation incorrect :\n"
 "Slogan {ANNOTATIONS} manquant"
 
-#: JWLManager.py:1950 JWLManager.py:1982 JWLManager.py:2080 JWLManager.py:2160
-#: JWLManager.py:2238 JWLManager.py:2298 JWLManager.py:2453
+#: JWLManager.py:1956 JWLManager.py:1988 JWLManager.py:2086 JWLManager.py:2166
+#: JWLManager.py:2244 JWLManager.py:2304 JWLManager.py:2459
 msgid ""
 "Error on import!\n"
 "\n"
@@ -416,11 +420,11 @@ msgstr ""
 "\n"
 "Entrée défectueuse"
 
-#: JWLManager.py:2003 JWLManager.py:2474
+#: JWLManager.py:2009 JWLManager.py:2480
 msgid "Required columns"
 msgstr "Colonnes requises"
 
-#: JWLManager.py:2015
+#: JWLManager.py:2021
 #, python-brace-format
 msgid ""
 "Wrong import file format:\n"
@@ -429,7 +433,7 @@ msgstr ""
 "Format de fichier d’importation incorrect :\n"
 "Slogan {BOOKMARKS} manquant"
 
-#: JWLManager.py:2101
+#: JWLManager.py:2107
 #, python-brace-format
 msgid ""
 "Wrong import file format:\n"
@@ -438,7 +442,7 @@ msgstr ""
 "Format de fichier d’importation incorrect :\n"
 "Slogan {FAVORITES} manquant"
 
-#: JWLManager.py:2181
+#: JWLManager.py:2187
 #, python-brace-format
 msgid ""
 "Wrong import file format:\n"
@@ -447,11 +451,11 @@ msgstr ""
 "Format de fichier d’importation incorrect :\n"
 "Slogan {HIGHLIGHTS} manquant"
 
-#: JWLManager.py:2260
+#: JWLManager.py:2266
 msgid "notes starting with"
 msgstr "notes commençant par"
 
-#: JWLManager.py:2260
+#: JWLManager.py:2266
 msgid ""
 "WILL BE DELETED before importing.\n"
 "\n"
@@ -461,7 +465,7 @@ msgstr ""
 "\n"
 "Procéder à la suppression ? (NON pour passer)"
 
-#: JWLManager.py:2271
+#: JWLManager.py:2277
 #, python-brace-format
 msgid ""
 "Wrong import file format:\n"
@@ -470,51 +474,51 @@ msgstr ""
 "Format de fichier d’importation incorrect :\n"
 "Ligne d’attribut {NOTES=} manquante ou mal formée"
 
-#: JWLManager.py:2648
+#: JWLManager.py:2654
 msgid "Import file"
 msgstr "Importer un fichier"
 
-#: JWLManager.py:2650 JWLManager.py:2683
+#: JWLManager.py:2656 JWLManager.py:2689
 msgid "NOT imported!"
 msgstr "PAS importé !"
 
-#: JWLManager.py:2653
+#: JWLManager.py:2659
 msgid "Importing. Please wait…"
 msgstr "Importation. Être patient…"
 
-#: JWLManager.py:2686
+#: JWLManager.py:2692
 msgid "items imported/updated"
 msgstr "éléments importés/mises à jour"
 
-#: JWLManager.py:2695
+#: JWLManager.py:2701
 msgid "Please wait…"
 msgstr "Veuillez patienter…"
 
-#: JWLManager.py:2697
+#: JWLManager.py:2703
 msgid "Merging"
 msgstr "Fusionner"
 
-#: JWLManager.py:2710
+#: JWLManager.py:2716
 msgid "Merging. Please wait…"
 msgstr "Fusion. Être patient…"
 
-#: JWLManager.py:2732
+#: JWLManager.py:2738
 msgid "NOT merged!"
 msgstr "Pas fusionné !"
 
-#: JWLManager.py:2735
+#: JWLManager.py:2741
 msgid "Merge completed"
 msgstr "Fusion achevée"
 
-#: JWLManager.py:2737
+#: JWLManager.py:2743
 msgid "items merged"
 msgstr "éléments fusionnés"
 
-#: JWLManager.py:2919 JWLManager.py:3735
+#: JWLManager.py:2927 JWLManager.py:3743
 msgid "items deleted"
 msgstr "éléments supprimés"
 
-#: JWLManager.py:3215
+#: JWLManager.py:3223
 #, python-brace-format
 msgid ""
 "You are trying to preview {:,} items.\n"
@@ -523,7 +527,7 @@ msgstr ""
 "Vous essayez de prévisualiser {:,} articles.\n"
 "Veuillez sélectionner un sous-ensemble plus petit."
 
-#: JWLManager.py:3303
+#: JWLManager.py:3311
 #, python-brace-format
 msgid ""
 "Are you sure you want to change\n"
@@ -532,61 +536,61 @@ msgstr ""
 "Êtes-vous sûr·e de vouloir changer\n"
 "la COULEUR de ces {:,} éléments ?"
 
-#: JWLManager.py:3306
+#: JWLManager.py:3314
 msgid "Modifying. Please wait…"
 msgstr "Modifiant. Être patient…"
 
-#: JWLManager.py:3320 JWLManager.py:3428
+#: JWLManager.py:3328 JWLManager.py:3436
 msgid "items modified"
 msgstr "éléments modifiés"
 
-#: JWLManager.py:3448
+#: JWLManager.py:3456
 msgid "Add Favorite"
 msgstr "Ajouter un Favori"
 
-#: JWLManager.py:3450
+#: JWLManager.py:3458
 msgid "Select the language and Bible edition to add:"
 msgstr "Sélectionnez la langue et l’édition de la Bible à ajoute :"
 
-#: JWLManager.py:3471
+#: JWLManager.py:3479
 msgid "Edition"
 msgstr "Édition"
 
-#: JWLManager.py:3498
+#: JWLManager.py:3506
 msgid "Nothing added!"
 msgstr "Rien d'ajouté !"
 
-#: JWLManager.py:3505
+#: JWLManager.py:3513
 #, python-brace-format
 msgid "Favorite for \"{}\" in {} already exists."
 msgstr "Le favori pour « {} » dans {} existe déjà."
 
-#: JWLManager.py:3508
+#: JWLManager.py:3516
 #, python-brace-format
 msgid "Added \"{}\" in {}"
 msgstr "Ajouté « {} » dans {}"
 
-#: JWLManager.py:3516
+#: JWLManager.py:3524
 msgid "Select images"
 msgstr "Sélectionnez images"
 
-#: JWLManager.py:3528
+#: JWLManager.py:3536
 msgid "Add Images"
 msgstr "Ajouter Images"
 
-#: JWLManager.py:3531
+#: JWLManager.py:3539
 msgid "Select existing playlist or type name of new one:"
 msgstr "Sélectionnez liste de lecture existante ou tapez nouveau nom :"
 
-#: JWLManager.py:3640 JWLManager.py:3641
+#: JWLManager.py:3648 JWLManager.py:3649
 msgid "items added"
 msgstr "éléments ajoutés"
 
-#: JWLManager.py:3716
+#: JWLManager.py:3724
 msgid "Delete"
 msgstr "Supprimer"
 
-#: JWLManager.py:3716
+#: JWLManager.py:3724
 #, python-brace-format
 msgid ""
 "Are you sure you want to\n"
@@ -595,15 +599,15 @@ msgstr ""
 "Êtes-vous sûr·e de vouloir\n"
 "SUPPRIMER ces {:,} éléments ?"
 
-#: JWLManager.py:3719
+#: JWLManager.py:3727
 msgid "Deleting. Please wait…"
 msgstr "Suppression. Être patient…"
 
-#: JWLManager.py:3769
+#: JWLManager.py:3777
 msgid "Clean"
 msgstr "Nettoyer"
 
-#: JWLManager.py:3769
+#: JWLManager.py:3777
 msgid ""
 "Are you sure you want to\n"
 "CLEAN the text fields?"
@@ -611,19 +615,19 @@ msgstr ""
 "Êtes-vous sûr de vouloir\n"
 "NETTOYER les champs de texte ?"
 
-#: JWLManager.py:3772
+#: JWLManager.py:3780
 msgid "Cleaning. Please wait…"
 msgstr "Nettoyage. Être patient…"
 
-#: JWLManager.py:3788
+#: JWLManager.py:3796
 msgid "items cleaned"
 msgstr "éléments nettoyés"
 
-#: JWLManager.py:3844
+#: JWLManager.py:3852
 msgid "Mask"
 msgstr "Masquer"
 
-#: JWLManager.py:3844
+#: JWLManager.py:3852
 msgid ""
 "Are you sure you want to\n"
 "MASK all text fields?"
@@ -631,19 +635,19 @@ msgstr ""
 "Êtes-vous sûr de vouloir\n"
 "MASQUER tous les champs de texte ?"
 
-#: JWLManager.py:3847
+#: JWLManager.py:3855
 msgid "Masking. Please wait…"
 msgstr "Masquer. Être patient…"
 
-#: JWLManager.py:3864
+#: JWLManager.py:3872
 msgid "Data masked"
 msgstr "Données masquées"
 
-#: JWLManager.py:3881
+#: JWLManager.py:3889
 msgid "Reorder"
 msgstr "Trier"
 
-#: JWLManager.py:3881
+#: JWLManager.py:3889
 msgid ""
 "All notes will be REORDERED.\n"
 "Proceed?"
@@ -651,11 +655,11 @@ msgstr ""
 "Toutes les notes seront TRIÉES.\n"
 "Procéder ?"
 
-#: JWLManager.py:3884
+#: JWLManager.py:3892
 msgid "Reordering. Please wait…"
 msgstr "Tri. Être patient…"
 
-#: JWLManager.py:3896
+#: JWLManager.py:3904
 msgid "Notes reordered"
 msgstr "Notes triées"
 
@@ -884,3 +888,4 @@ msgstr "Notes triées"
 #~ msgstr ""
 #~ "Il est recommandé d'enregistrer sous un autre nom.\n"
 #~ "Êtes-vous absolument sûr de vouloir remplacer l'original ?"
+
