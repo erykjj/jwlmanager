@@ -8,6 +8,9 @@
 
 ### Fixed
 
+- Fixed Excel export column formats
+- Fixed Markdown export
+
 ### Removed
 
 ____
