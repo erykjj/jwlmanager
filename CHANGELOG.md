@@ -22,16 +22,6 @@ Thank you, @carloselxabi-jpg, for reporting these:
 - Fixed unescaped HTML in Data Viewer
 - Fixed cancelling save of existing file
 
-## [12.14.0] - 2026-12-25
-### Fixed
-
-Thank you, @carloselxabi-jpg, for reporting these:
-- Fixed Excel export column formats
-- Fixed Markdown export
-- Fixed Data Viewer showing correct count after a delete
-- Fixed saving edited independent notes
-- Fixed unescaped HTML in Data Viewer
-
 ## [12.13.0] - 2026-12-20
 ### Changed
 
@@ -1364,7 +1354,6 @@ Thank you, @carloselxabi-jpg, for reporting these:
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
 [12.14.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.14.1-beta
-[12.14.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.14.0-beta
 [12.13.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.13.0-beta
 [12.12.2]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.2
 [12.11.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.1
