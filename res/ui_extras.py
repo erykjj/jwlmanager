@@ -24,9 +24,10 @@
   SOFTWARE.
 """
 
-from os import path
-from glob import glob
 from datetime import datetime
+from glob import glob
+from html import escape
+from os import path
 
 from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtGui import QAction, QActionGroup, QColor, QIcon, QKeySequence, QPainter, QPixmap, QShortcut
@@ -618,7 +619,7 @@ class ViewerItem(QWidget):
             layout.addWidget(button_frame, 2, 0)
 
     def update_note(self):
-        txt = '<h3><b>' + self.title + '</b></h3>' + self.body
+        txt = '<h3><b>' + escape(self.title, quote=False) + '</b></h3>' + escape(self.body, quote=False)
         self.text_box.setText(txt.replace('\n', '<br>'))
 
     def change_color(self):

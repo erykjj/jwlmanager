@@ -42,6 +42,7 @@ from datetime import datetime, timezone
 from functools import partial
 from glob import glob
 from hashlib import sha256
+from html import escape
 from pathlib import Path
 from PIL import Image
 from platform import platform
@@ -3104,14 +3105,14 @@ class Window(QMainWindow, Ui_MainWindow):
                 if item['TAGS'] or item['PUB'] or item['Link']:
                     meta += f"<small><strong><tt>{item['MODIFIED']}"
                     if item['TAGS']:
-                        meta += ' — {' + item['TAGS'] + '}'
+                        meta += ' — {' + escape(item['TAGS'], quote=False) + '}'
                     if item['PUB']:
                         meta += f"<br><i>{item['PUB']}</i>-{item['LANG']} {item['ISSUE']}".strip()
                     if item['HEADING']:
-                        meta += f" — {item['HEADING']}"
+                        meta += f" — {escape(item['HEADING'], quote=False)}"
                     if item['Link']:
                         lnk = item['Link']
-                        meta += f"<br>{lnk}"
+                        meta += f"<br>{escape(lnk, quote=False)}"
                     meta += '</tt></strong></small>'
                 note_box = ViewerItem(self, item['ID'], item['COLOR'], clean_text(item['TITLE']), clean_text(item['NOTE']), meta, metadata, indep)
                 note_box.edit_button.clicked.connect(partial(data_editor, counter))
