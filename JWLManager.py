@@ -1998,7 +1998,7 @@ class Window(QMainWindow, Ui_MainWindow):
                 self.format = 'xlsx'
                 required_columns = ['PUB', 'ISSUE', 'DOC', 'LABEL', 'VALUE']
                 try:
-                    df = pl.read_excel(engine='xlsx2csv', source=file, columns=required_columns)
+                    df = pl.read_excel(engine='xlsx2csv', source=file, columns=required_columns, schema_overrides={'VALUE': pl.Utf8})
                 except:
                     QMessageBox.critical(self, _('Error!'), _('Required columns') + f':\n\n{str(required_columns).strip("][")}', QMessageBox.Abort)
                     return 0
@@ -2469,7 +2469,7 @@ class Window(QMainWindow, Ui_MainWindow):
                 self.format = 'xlsx'
                 required_columns = ['CREATED', 'MODIFIED', 'TAGS', 'COLOR', 'RANGE', 'LANG', 'PUB', 'BK', 'CH', 'VS', 'ISSUE', 'DOC', 'BLOCK', 'HEADING', 'TITLE', 'NOTE']
                 try:
-                    df = pl.read_excel(engine='xlsx2csv', source=file, columns=required_columns)
+                    df = pl.read_excel(engine='xlsx2csv', source=file, columns=required_columns, schema_overrides={'TAGS': pl.Utf8, 'HEADING': pl.Utf8, 'TITLE': pl.Utf8, 'NOTE': pl.Utf8})
                 except:
                     QMessageBox.critical(self, _('Error!'), _('Required columns') + f':\n\n{str(required_columns).strip("][")}', QMessageBox.Abort)
                     return 0
