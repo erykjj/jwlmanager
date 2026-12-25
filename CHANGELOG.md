@@ -10,6 +10,8 @@
 
 - Fixed Excel export column formats
 - Fixed Markdown export
+- Fixed Data Viewer showing correct count after a delete
+- Fixed saving edited independent notes
 
 ### Removed
 
