@@ -8,16 +8,17 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-25 17:45-0500\n"
-"PO-Revision-Date: 2026-12-20 13:49+0000\n"
+"PO-Revision-Date: 2026-12-25 22:55+0000\n"
 "Last-Translator: \"Eryk J.\" <erykjj@users.noreply.hosted.weblate.org>\n"
 "Language: pl\n"
 "Language-Team: pl <LL@li.org>\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && "
-"(n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: JWLManager.py:164 JWLManager.py:553 JWLManager.py:563 JWLManager.py:567
 #: JWLManager.py:889 JWLManager.py:896 JWLManager.py:905 JWLManager.py:913
@@ -318,7 +319,7 @@ msgstr "NIE zapisano!"
 #: JWLManager.py:1189
 #, python-brace-format
 msgid "{} already exists. Do you want to replace it?"
-msgstr ""
+msgstr "{} już istnieje. Czy chcesz go zastąpić?"
 
 #: JWLManager.py:1339 JWLManager.py:2958
 msgid "Saved"
@@ -772,4 +773,3 @@ msgstr "Notatki posortowane"
 #~ msgstr ""
 #~ "Zaleca się zapisanie pliku pod inną nazwą.\n"
 #~ "Czy na pewno chcesz zastąpić oryginał?"
-

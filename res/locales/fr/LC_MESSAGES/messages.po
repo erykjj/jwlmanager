@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: JWLManager v3\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-25 17:45-0500\n"
-"PO-Revision-Date: 2026-12-20 13:49+0000\n"
+"PO-Revision-Date: 2026-12-25 22:55+0000\n"
 "Last-Translator: \"Eryk J.\" <erykjj@users.noreply.hosted.weblate.org>\n"
 "Language: fr\n"
 "Language-Team: fr <LL@li.org>\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: JWLManager.py:164 JWLManager.py:553 JWLManager.py:563 JWLManager.py:567
 #: JWLManager.py:889 JWLManager.py:896 JWLManager.py:905 JWLManager.py:913
@@ -316,7 +317,7 @@ msgstr "PAS sauvé !"
 #: JWLManager.py:1189
 #, python-brace-format
 msgid "{} already exists. Do you want to replace it?"
-msgstr ""
+msgstr "{} existe déjà. Voulez-vous le remplacer ?"
 
 #: JWLManager.py:1339 JWLManager.py:2958
 msgid "Saved"
@@ -888,4 +889,3 @@ msgstr "Notes triées"
 #~ msgstr ""
 #~ "Il est recommandé d'enregistrer sous un autre nom.\n"
 #~ "Êtes-vous absolument sûr de vouloir remplacer l'original ?"
-
