@@ -1183,7 +1183,7 @@ class Window(QMainWindow, Ui_MainWindow):
                 self.statusBar.showMessage(' '+_('NOT saved!'), 4000)
                 return False
             fname = dialog.selectedFiles()[0]
-            if Path(fname).suffix != '.jwlibrary':
+            if Path(fname).suffix.lower() != '.jwlibrary':
                 fname += '.jwlibrary'
                 if os.path.exists(fname):
                     reply = QMessageBox.warning(self, _('Save'), _('{} already exists. Do you want to replace it?').format(Path(fname).name), QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
