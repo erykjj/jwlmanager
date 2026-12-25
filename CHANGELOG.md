@@ -8,10 +8,12 @@
 
 ### Fixed
 
+Thank you, @carloselxabi-jpg, for reporting these:
 - Fixed Excel export column formats
 - Fixed Markdown export
 - Fixed Data Viewer showing correct count after a delete
 - Fixed saving edited independent notes
+- Fixed unescaped HTML in Data Viewer
 
 ### Removed
 
