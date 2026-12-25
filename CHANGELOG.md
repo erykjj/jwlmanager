@@ -8,6 +8,12 @@
 
 ### Fixed
 
+### Removed
+
+____
+## [12.14.0] - 2026-12-25
+### Fixed
+
 Thank you, @carloselxabi-jpg, for reporting these:
 - Fixed Excel export column formats
 - Fixed Markdown export
@@ -15,9 +21,6 @@ Thank you, @carloselxabi-jpg, for reporting these:
 - Fixed saving edited independent notes
 - Fixed unescaped HTML in Data Viewer
 
-### Removed
-
-____
 ## [12.13.0] - 2026-12-20
 ### Changed
 
@@ -1349,6 +1352,7 @@ Thank you, @carloselxabi-jpg, for reporting these:
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
+[12.14.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.14.0-beta
 [12.13.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.13.0-beta
 [12.12.2]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.2
 [12.11.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.1
