@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Fixed cancelling save of existing file
+
 ### Removed
 
 ____
