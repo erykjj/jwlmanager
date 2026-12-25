@@ -1535,7 +1535,12 @@ class Window(QMainWindow, Ui_MainWindow):
 
             def save_file(fname):
                 record_modified = datetime.strptime(item['MODIFIED'][:19], '%Y-%m-%dT%H:%M:%S').timestamp()
-                if os.path.exists(fname) and (os.stat(fname).st_mtime == record_modified):
+                if os.path.exists(fname):
+                    with open(fname, 'rb') as f:
+                        unchanged = (f.read() == txt.replace('\n', os.linesep).encode('utf-8'))
+                    if unchanged:
+                        if os.stat(fname).st_mtime != record_modified:
+                            os.utime(fname, (record_modified, record_modified))
                         return
                 with open(fname, 'w', encoding='utf-8') as f:
                     f.write(txt)
@@ -1720,7 +1725,6 @@ class Window(QMainWindow, Ui_MainWindow):
                         f.write(txt)
                     f.write('\n==={END}===')
             else: # 'md'
-                group = self.combo_grouping.currentText()
                 for item in item_list:
                     iss = ''
                     if item.get('PUB'):
@@ -1749,10 +1753,7 @@ class Window(QMainWindow, Ui_MainWindow):
                     txt += f"created: {item['CREATED'][:19].replace('T', ' ')}\n"
                     txt += f"modified: {item['MODIFIED'][:19].replace('T', ' ')}\n"
                     if pub:
-                        if group == _('Language'):
-                            txt += f'language: "[[{lng}]]"\n'
-                        else:
-                            txt += f'language: "{lng}"\n'
+                        txt += f'language: "[[{lng}]]"\n'
                         txt += f'publication: "' + item['PUB'] + f' {iss}'.strip() + '"\n'
                     if item.get('DOC'):
                         txt += f'document: "[[' + str(item['DOC']) + ']]"\n'
@@ -1762,10 +1763,7 @@ class Window(QMainWindow, Ui_MainWindow):
                         txt += f'heading: "' + yaml_escape(item['HEADING']) + '"\n'
                     if item.get('Link'):
                         txt += f"link: {item['Link']}\n"
-                    if group == _('Color'):
-                        txt += f'color: "[[' + str(item['COLOR']) + ']]"\n'
-                    else:
-                        txt += f'color: "' + str(item['COLOR']) + '"\n'
+                    txt += f'color: "[[' + str(item['COLOR']) + ']]"\n'
                     if item.get('TAGS'):
                         txt += 'tags:\n'
                         for t in item['TAGS'].split(' | '):
