@@ -2841,6 +2841,7 @@ class Window(QMainWindow, Ui_MainWindow):
             self.note_item = self.viewer_items[counter]
             current_item = self.note_item.note_widget
             self.deleted_list.append(self.note_item)
+            self.filtered -= 1
             idx = self.viewer_window.grid_layout.indexOf(current_item)
             for item in current_item.parent().children():
                 index = self.viewer_window.grid_layout.indexOf(item)
