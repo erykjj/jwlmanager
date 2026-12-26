@@ -8,6 +8,7 @@
 
 - Guard against path traversal
 - Improved crash reporting
+- Added 1,000s separator in the Count column
 
 ### Fixed
 
