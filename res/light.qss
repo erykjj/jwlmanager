@@ -7,9 +7,9 @@ QWidget[note='orange'] { background-color: #FFF0E6; }
 QWidget[note='purple'] { background-color: #F1EAFA; }
 
 QWidget[class='meta'] { color: #4f4f4f; }
-QWidget[class='confirm'] { color: #c80b0b; font: bold; }
-QWidget[class='discard'] { color: #3f54aa; font: bold; }
-QWidget[class='download'] { color: #177c26; font: bold; }
+QWidget[class='confirm'] { color: #c80b0b; font-weight: bold; }
+QWidget[class='discard'] { color: #3f54aa; font-weight: bold; }
+QWidget[class='download'] { color: #177c26; font-weight: bold; }
 QWidget[class='info'] { border: 1px solid #ccc; border-radius: 2px; }
 
 QWidget {
