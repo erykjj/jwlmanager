@@ -12,6 +12,15 @@ See [here](res/HELP.md) for an explanation of features and options.
 
 ![preview](res/JWLManager.gif)
 
+
+## Privacy
+
+JWLManager works fully offline; it only uses the network in two cases:
+- **Update check** - opening *About* queries GitHub for the latest release
+- **Crash report** - only if you click *Send crash report* it sends app/OS info, archive file name, device name, schema version and the error details; **nothing from the backup archive is sent**
+
+No data is collected automatically or in the background.
+
 ____
 ## Usage
 
