@@ -35,7 +35,7 @@ from res.ui_extras import AboutBox, CountDelegate, HelpBox, DataViewer, DropList
 
 from PySide6.QtCore import QEvent, QPoint, QSettings, QSize, Qt, QTimer, QTranslator
 from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPixmap
-from PySide6.QtWidgets import QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QMainWindow, QMenu, QMessageBox, QProgressDialog, QPushButton, QSizePolicy, QSpacerItem, QTextEdit, QTreeWidgetItem, QTreeWidgetItemIterator, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QMainWindow, QMenu, QMessageBox, QProgressDialog, QPushButton, QSizePolicy, QSpacerItem, QTextEdit, QTreeWidgetItem, QTreeWidgetItemIterator, QVBoxLayout, QWidget
 
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -195,6 +195,7 @@ class Window(QMainWindow, Ui_MainWindow):
         self.statusBar.setStyleSheet('font-weight: bold;')
         self.treeWidget.setSortingEnabled(True)
         self.treeWidget.setItemDelegateForColumn(1, CountDelegate(self.treeWidget))
+        self.treeWidget.setVerticalScrollMode(QAbstractItemView.ScrollPerItem)
         sortCol = get_setting('JWLManager/sort', 1, cast=int)
         sortDir = Qt.SortOrder(get_setting('JWLManager/direction', 1, cast=int))
         settings.setValue('JWLManager/direction', sortDir.value)
@@ -523,6 +524,60 @@ class Window(QMainWindow, Ui_MainWindow):
         self.treeWidget.collapseAll()
 
 
+    def save_tree_state(self):
+
+        def walk(parent, path):
+            for i in range(parent.childCount()):
+                item = parent.child(i)
+                item_path = path + (item.text(0),)
+                if item.isExpanded():
+                    expanded.add(item_path)
+                walk(item, item_path)
+
+        def get_path(item):
+            path = []
+            while item:
+                path.append(item.text(0))
+                item = item.parent()
+            return tuple(reversed(path))
+
+        expanded = set()
+        walk(self.treeWidget.invisibleRootItem(), ())
+        visible = []
+        height = self.treeWidget.viewport().height()
+        item = self.treeWidget.itemAt(0, 0)
+        while item and self.treeWidget.visualItemRect(item).top() < height:
+            visible.append(get_path(item))
+            item = self.treeWidget.itemBelow(item)
+        return expanded, visible, self.treeWidget.verticalScrollBar().value(), self.treeWidget.horizontalScrollBar().value()
+
+    def restore_tree_state(self, state):
+
+        def walk(parent, path):
+            for i in range(parent.childCount()):
+                item = parent.child(i)
+                item_path = path + (item.text(0),)
+                if item_path in on_screen:
+                    found[item_path] = item
+                walk(item, item_path)
+                if item_path in expanded:
+                    item.setExpanded(True)
+
+        expanded, visible, v_position, h_position = state
+        on_screen = set(visible)
+        found = {}
+        walk(self.treeWidget.invisibleRootItem(), ())
+        scrollbar = self.treeWidget.verticalScrollBar()
+        for row, path in enumerate(visible):
+            if path in found:
+                self.treeWidget.scrollToItem(found[path], QAbstractItemView.PositionAtTop)
+                scrollbar.setValue(scrollbar.value() - row)
+                break
+        else:
+            scrollbar.setValue(v_position)
+        self.treeWidget.horizontalScrollBar().setValue(h_position)
+
+
     def right_clicked(self, item):
         if item.checkState(0) == Qt.Checked:
             item.setCheckState(0, Qt.Unchecked)
@@ -602,7 +657,7 @@ class Window(QMainWindow, Ui_MainWindow):
         self.regroup(new_data)
         self.combo_grouping.blockSignals(False)
 
-    def regroup(self, new_data=False, message=None):
+    def regroup(self, new_data=False, message=None, keep_view=False):
 
         def get_data():
             if cat in self.tree_cache and grp in self.tree_cache[cat]:
@@ -851,7 +906,7 @@ class Window(QMainWindow, Ui_MainWindow):
         def build_tree():
 
             def traverse(df, group_columns, parent_item):
-                grouped = df.group_by(group_columns).agg(pl.col('Id')).to_dict(as_series=False)
+                grouped = df.group_by(group_columns, maintain_order=True).agg(pl.col('Id')).to_dict(as_series=False)
                 group_values = [grouped[col] for col in group_columns]
                 id_lists = grouped['Id']
                 tree = {'count': 0, 'data': defaultdict(list), 'items': {}}
@@ -969,6 +1024,7 @@ class Window(QMainWindow, Ui_MainWindow):
                 app.processEvents()
                 self.tree_cache[cat][grp]['tree'] = tree
 
+        tree_state = self.save_tree_state() if keep_view else None
         if new_data:
             self.tree_cache = {}
         if message:
@@ -1012,7 +1068,9 @@ class Window(QMainWindow, Ui_MainWindow):
             self.statusBar.showMessage('')
         enable_options(True)
         self.selected.setText('**0**')
-        if self.combo_grouping.currentText() == _('Type'):
+        if tree_state:
+            self.restore_tree_state(tree_state)
+        elif self.combo_grouping.currentText() == _('Type'):
             self.treeWidget.expandToDepth(0)
         app.processEvents()
 
@@ -2964,7 +3022,7 @@ class Window(QMainWindow, Ui_MainWindow):
             if len(self.deleted_list) > 0:
                 message = f' {len(self.deleted_list):,} '+_('items deleted')
                 self.statusBar.showMessage(message, 4000)
-                self.regroup(True, message)
+                self.regroup(True, message, keep_view=True)
             self.archive_modified()
 
         def viewer_closed():
@@ -3782,7 +3840,7 @@ class Window(QMainWindow, Ui_MainWindow):
         if result > 0:
             message = f' {result:,} '+_('items deleted')
             self.statusBar.showMessage(message, 4000)
-            self.regroup(True, message)
+            self.regroup(True, message, keep_view=True)
             self.archive_modified()
 
 
