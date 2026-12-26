@@ -2490,7 +2490,7 @@ class Window(QMainWindow, Ui_MainWindow):
 
                 def existing_media():
                     existing_fn = hashes[im_h]
-                    if im_fp != existing_fn and safe_name(existing_fn) == existing_fn:
+                    if im_fp != existing_fn and safe_name(existing_fn) == existing_fn and not os.path.exists(os.path.join(TMP_PATH, im_fp)):
                         con.execute('UPDATE IndependentMedia SET OriginalFileName = ?, FilePath = ? WHERE Hash = ?;', (im_of, im_fp, im_h))
                         con.execute('UPDATE PlaylistItem SET ThumbnailFilePath = ? WHERE ThumbnailFilePath = ?;', (im_fp, existing_fn))
                         os.rename(os.path.join(TMP_PATH, existing_fn), os.path.join(TMP_PATH, im_fp))
@@ -2502,9 +2502,10 @@ class Window(QMainWindow, Ui_MainWindow):
                     tmp = im_fp
                     ext = 0
                     if im_h not in hashes:
+                        stem, suffix = os.path.splitext(tmp)
                         while os.path.isfile(os.path.join(TMP_PATH, im_fp)):
                             ext += 1
-                            im_fp = f'{tmp}_{ext}'
+                            im_fp = f'{stem}_{ext}{suffix}'
                         shutil.copy2(os.path.join(playlist_path, tmp), os.path.join(TMP_PATH, im_fp))
                         hashes[im_h] = im_fp
                     existing_id = con.execute('SELECT IndependentMediaId FROM IndependentMedia WHERE Hash = ?;', (im_h,)).fetchone()
@@ -2627,6 +2628,7 @@ class Window(QMainWindow, Ui_MainWindow):
                         im_imi = existing_media()
                     else:
                         im_imi = add_media(im_imi, im_of, im_fp, im_mt, im_h)
+                    im_fp = hashes[im_h]
                     original_pii = pi_pii
                     pi_pii = add_item()
                     imported[key] = pi_pii
