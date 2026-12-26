@@ -163,7 +163,27 @@ class Window(QMainWindow, Ui_MainWindow):
         self.actionReindex.setVisible(False)
         self.combo_category.setCurrentIndex(get_setting('JWLManager/category', 0, cast=int))
         self.combo_category.view().setMinimumWidth(190)
-        self.combo_grouping.setCurrentText(_('Type'))
+        saved_groupings = get_setting('JWLManager/grouping', [])
+        if isinstance(saved_groupings, str):
+            saved_groupings = saved_groupings.split(',')
+        elif not isinstance(saved_groupings, (list, tuple)):
+            saved_groupings = [saved_groupings]
+        permitted_grouping = {
+            0: {1,2,3,4,5},
+            1: {1,2,3,5},
+            2: {0,1,2,3},
+            3: {0,1,2,3},
+            4: {0,1,3},
+            5: {0} }
+        self.group_memory = {}
+        for cat in range(self.combo_category.count()):
+            try:
+                grouping = int(saved_groupings[cat])
+                if grouping not in permitted_grouping[cat]:
+                    grouping = 1 if cat < 5 else 0
+            except (IndexError, TypeError, ValueError):
+                grouping = 1 if cat < 5 else 0
+            self.group_memory[cat] = grouping
         self.viewer_pos = get_setting('Viewer/position', QPoint(50, 25), cast=QPoint)
         self.viewer_size = get_setting('Viewer/size', QSize(755, 500), cast=QSize)
         self.help_pos = get_setting('Help/position', QPoint(50, 50), cast=QPoint)
@@ -565,17 +585,10 @@ class Window(QMainWindow, Ui_MainWindow):
             app.processEvents()
 
         self.combo_grouping.blockSignals(True)
-        if self.combo_category.currentIndex() not in self.tree_cache:
-            new = True
-        else:
-            new = False
+        self.combo_grouping.setCurrentIndex(self.group_memory.get(self.combo_category.currentIndex(), 1))
         if selection == _('Notes'):
-            if new:
-                self.combo_grouping.setCurrentText(_('Type'))
             disable_options([], False, True, True, True, True, True)
         elif selection == _('Highlights'):
-            if new:
-                self.combo_grouping.setCurrentText(_('Type'))
             disable_options([4,6], False, True, True, False, True, False)
         elif selection == _('Bookmarks'):
             disable_options([4,5,6], False, True, True, False, False, False)
@@ -970,6 +983,7 @@ class Window(QMainWindow, Ui_MainWindow):
         grouping = self.combo_grouping.currentText()
         cat = self.combo_category.currentIndex()
         grp = self.combo_grouping.currentIndex()
+        self.group_memory[cat] = grp
         if grp == 6:
             self.dupes = True
             grouping = _('Title')
@@ -4020,6 +4034,7 @@ class Window(QMainWindow, Ui_MainWindow):
         shutil.rmtree(TMP_PATH, ignore_errors=True)
         settings.setValue('JWLManager/language', self.lang)
         settings.setValue('JWLManager/category', self.combo_category.currentIndex())
+        settings.setValue('JWLManager/grouping', [self.group_memory.get(cat, 1) for cat in range(self.combo_category.count())])
         settings.setValue('JWLManager/title', self.title_format)
         settings.setValue('JWLManager/theme', self.mode)
         settings.setValue('JWLManager/column1', self.treeWidget.columnWidth(0))
