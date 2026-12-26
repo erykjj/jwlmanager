@@ -141,7 +141,9 @@ class Window(QMainWindow, Ui_MainWindow):
             self.current_archive = archive
             if not os.path.exists(self.current_archive):
                 self.current_archive = ''
-            self.working_dir = Path.home()
+            self.working_dir = Path(get_setting('JWLManager/folder', str(Path.home())))
+            if not self.working_dir.is_dir():
+                self.working_dir = Path.home()
             self.lang = lang
             self.latest = None
             for item in self.menuLanguage.actions():
@@ -4024,6 +4026,7 @@ class Window(QMainWindow, Ui_MainWindow):
         settings.setValue('JWLManager/sort', self.treeWidget.sortColumn())
         settings.setValue('JWLManager/direction', self.treeWidget.header().sortIndicatorOrder().value)
         settings.setValue('JWLManager/format', self.format)
+        settings.setValue('JWLManager/folder', str(self.working_dir))
         settings.setValue('Main_Window/position', self.pos())
         settings.setValue('Main_Window/size', self.size())
         settings.setValue('Viewer/position', self.viewer_pos)
