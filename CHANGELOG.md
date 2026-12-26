@@ -6,6 +6,8 @@
 
 ### Changed
 
+Thank you, @carloselxabi-jpg, for the contributions!
+- Considerably **speeded up** tree building
 - Guard against path traversal
 - Improved crash reporting
 - Added 1,000s separator in the Count column
@@ -16,6 +18,7 @@
 
 ### Fixed
 
+Thank you, @carloselxabi-jpg, for reporting these:
 - Fixed playlist import edge cases
 - Fixed edge cases with Excel export
 
