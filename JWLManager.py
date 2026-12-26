@@ -359,15 +359,18 @@ class Window(QMainWindow, Ui_MainWindow):
                 if user_comment:
                     full_text += f"\nUSER COMMENTS:\n{user_comment}"
                 try:
-                    requests.post(
-                        'https://ntfy.sh/reganamlwj',
+                    r = requests.post(
+                        'https://01.dedyn.io:2586/jwlmanager',
                         data=full_text.encode('utf-8'),
                         headers={
+                            'Authorization': 'Bearer tk_8xujwo38bzt6rt18cle4sguuz4ngo',
                             'Title': 'JWLManager Crash Report',
                             'Priority': 'default',
                             'Tags': 'warning'
-                        }
+                        },
+                        timeout=10
                     )
+                    r.raise_for_status()
                 except Exception as e:
                     print("Failed to send crash report. Please file a GitHub issue:", e)
                 subdlg.accept()
@@ -378,7 +381,7 @@ class Window(QMainWindow, Ui_MainWindow):
             subdlg.exec()
 
         tb_lines = format_exception(ex.__class__, ex, ex.__traceback__)
-        tb_text = ''.join(tb_lines)
+        tb_text = ''.join(tb_lines).replace(str(Path.home()), '~')
         if msg:
             tb_text += f'\n{msg}'
         dialog = QDialog(self)
@@ -404,12 +407,17 @@ class Window(QMainWindow, Ui_MainWindow):
             f"  deviceName: {self.manifest['userDataBackup']['deviceName']}",
             f"  schemaVersion: {self.manifest['userDataBackup']['schemaVersion']}"
         ])
-        if not self.latest:
-            url = 'https://api.github.com/repos/erykjj/jwlmanager/releases/latest'
-            headers = { 'X-GitHub-Api-Version': '2022-11-28' }
-            r = requests.get(url, headers=headers, timeout=5)
-            self.latest = json.loads(r.content.decode('utf-8'))['name']
-        crash_info = f'\nSYSTEM INFO:\n{APP} {VERSION} (latest: {self.latest})\n{platform()}\n\nDATABASE:{manifest}\n\nERROR:\n{tb_text}'
+        latest = self.latest
+        if not latest:
+            try:
+                url = 'https://api.github.com/repos/erykjj/jwlmanager/releases/latest'
+                headers = { 'X-GitHub-Api-Version': '2022-11-28' }
+                r = requests.get(url, headers=headers, timeout=5)
+                latest = json.loads(r.content.decode('utf-8'))['name']
+                self.latest = latest
+            except Exception:
+                latest = '?'
+        crash_info = f'\nSYSTEM INFO:\n{APP} {VERSION} (latest: {latest})\n{platform()}\n\nDATABASE:{manifest}\n\nERROR:\n{tb_text}'
         text.setText(crash_info)
         label2 = QLabel()
         label2.setText(_('The app will terminate.'))
