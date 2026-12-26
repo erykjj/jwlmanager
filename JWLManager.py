@@ -31,7 +31,7 @@ BETA = True
 
 
 from res.ui_main_window import Ui_MainWindow
-from res.ui_extras import AboutBox, HelpBox, DataViewer, DropList, MergeDialog, TagDialog, ThemeManager, ViewerItem
+from res.ui_extras import AboutBox, CountDelegate, HelpBox, DataViewer, DropList, MergeDialog, TagDialog, ThemeManager, ViewerItem
 
 from PySide6.QtCore import QEvent, QPoint, QSettings, QSize, Qt, QTimer, QTranslator
 from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPixmap
@@ -172,6 +172,7 @@ class Window(QMainWindow, Ui_MainWindow):
         self.statusBar.addPermanentWidget(self.status_label, 0)
         self.statusBar.setStyleSheet('font-weight: bold;')
         self.treeWidget.setSortingEnabled(True)
+        self.treeWidget.setItemDelegateForColumn(1, CountDelegate(self.treeWidget))
         sortCol = get_setting('JWLManager/sort', 1, cast=int)
         sortDir = Qt.SortOrder(get_setting('JWLManager/direction', 1, cast=int))
         settings.setValue('JWLManager/direction', sortDir.value)

@@ -31,7 +31,7 @@ from os import path
 
 from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtGui import QAction, QActionGroup, QColor, QIcon, QKeySequence, QPainter, QPixmap, QShortcut
-from PySide6.QtWidgets import QDialog, QDialogButtonBox, QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPlainTextEdit, QPushButton, QScrollArea, QSizePolicy, QStackedLayout, QTextEdit, QTreeWidget, QToolBar, QToolButton, QVBoxLayout, QWidget, QWidgetAction
+from PySide6.QtWidgets import QDialog, QDialogButtonBox, QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPlainTextEdit, QPushButton, QScrollArea, QSizePolicy, QStackedLayout, QStyledItemDelegate, QTextEdit, QTreeWidget, QToolBar, QToolButton, QVBoxLayout, QWidget, QWidgetAction
 
 _base_path = path.dirname(__file__)
 
@@ -49,6 +49,14 @@ class CustomTreeWidget(QTreeWidget):
                     self.parent_window.right_clicked(item)
         else:
             super().mousePressEvent(event) 
+
+
+class CountDelegate(QStyledItemDelegate):
+
+    def displayText(self, value, locale):
+        if isinstance(value, int) and not isinstance(value, bool):
+            return f'{value:,}'
+        return super().displayText(value, locale)
 
 
 class AboutBox(QDialog):
