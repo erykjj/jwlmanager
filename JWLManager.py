@@ -1417,6 +1417,7 @@ class Window(QMainWindow, Ui_MainWindow):
             ws = wb.add_worksheet(APP)
             ws.write_row(row=0, col=0, cell_format=bold, data=fields)
             ws.autofilter(first_row=0, last_row=99999, first_col=0, last_col=len(fields)-1)
+            ws.freeze_panes(1, 0)
             for index, item in enumerate(item_list):
                 for col, field_id in enumerate(fields):
                     value = item.get(field_id, '')
