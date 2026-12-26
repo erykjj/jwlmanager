@@ -7,6 +7,7 @@
 ### Changed
 
 - Guard against path traversal
+- Improved crash reporting
 
 ### Fixed
 
