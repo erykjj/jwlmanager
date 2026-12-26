@@ -1408,17 +1408,20 @@ class Window(QMainWindow, Ui_MainWindow):
 
         def create_xlsx(fields, item_list, category=None):
             last_field = fields[-1]
-            wb = Workbook(fname)
+            wb = Workbook(fname, {'strings_to_formulas': False})
             wb.set_properties({'title': category, 'comments': _('Exported from')+f' {current_archive} '+_('by')+f' {APP} ({VERSION})\n'+_('on')+f" {datetime.now().strftime('%Y-%m-%d @ %H:%M:%S')}"})
             bold = wb.add_format({'bold': True})
             ws = wb.add_worksheet(APP)
             ws.write_row(row=0, col=0, cell_format=bold, data=fields)
             ws.autofilter(first_row=0, last_row=99999, first_col=0, last_col=len(fields)-1)
             for index, item in enumerate(item_list):
-                row = map(lambda field_id: item.get(field_id, ''), fields)
-                ws.write_row(row=index+1, col=0, data=row)
-                ws.write_string(row=index+1, col=len(fields)-1, string=item_list[index][last_field].replace('\r', '\n')) # overwrite any that may have been formatted as URLs
-            ws.freeze_panes(1, 0)
+                for col, field_id in enumerate(fields):
+                    value = item.get(field_id, '')
+                    if isinstance(value, str) and value.startswith('{='):
+                        ws.write_string(row=index+1, col=col, string=value)
+                    else:
+                        ws.write(index+1, col, value)
+                ws.write_string(row=index+1, col=len(fields)-1, string=item_list[index][last_field].replace('\r', '\n'))
             ws.set_column(0, 2, 20)
             ws.set_column(3, len(fields)-1, 12)
             try:
