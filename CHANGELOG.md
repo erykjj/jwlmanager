@@ -6,6 +6,8 @@
 
 ### Changed
 
+- Guard against path traversal
+
 ### Fixed
 
 ### Removed
