@@ -1478,12 +1478,12 @@ class Window(QMainWindow, Ui_MainWindow):
                 for item in item_list:
                     iss = ''
                     pub = item['PUB']
-                    fname = f'{self.working_dir}/{pub}/'
+                    fname = f'{self.working_dir}/{safe_name(pub)}/'
                     if item.get('ISSUE'):
                         iss = process_issue(item['ISSUE'])
-                        fname += f'{iss}/'
-                    fname += f"{item['DOC']}/"
-                    fname += item['LABEL'] + '.md'
+                        fname += f'{safe_name(iss)}/'
+                    fname += f"{safe_name(item['DOC'])}/"
+                    fname += safe_name(item['LABEL'] + '.md')
                     Path(fname).parent.mkdir(parents=True, exist_ok=True)
                     txt = f'---\npublication: {pub} {iss}'.strip()
                     txt += f"\ndocument: {item['DOC']}\nlabel: {item['LABEL']}\n---\n{item['VALUE'].strip()}\n"
@@ -1733,10 +1733,10 @@ class Window(QMainWindow, Ui_MainWindow):
                         f.write(txt)
                     f.write('\n==={END}===')
             else: # 'md'
-                for item in item_list:
+                 for item in item_list:
                     iss = ''
                     if item.get('PUB'):
-                        pub = f"{item['PUB']}-{lang_symbol[item['LANG']]}"
+                        pub = safe_name(f"{item['PUB']}-{lang_symbol[item['LANG']]}")
                         lng = lang_name[item['LANG']]
                     else:
                         pub = None
@@ -1744,18 +1744,18 @@ class Window(QMainWindow, Ui_MainWindow):
                     if item['TYPE'] == 0 and not (item.get('BK') or item.get('DOC')):
                         fname += _('* INDEPENDENT *').strip('* ') + '/'
                     elif item.get('BK'):
-                        fname += f"{pub}/{str(item['BK']).zfill(2)}_{bible_book[item['BK']]}/{str(item['CH']).zfill(3)}/"
+                        fname += f"{pub}/{str(item['BK']).zfill(2)}_{bible_book[item['BK']]}/{safe_name(str(item['CH']).zfill(3))}/"
                         if item.get('VS') is not None:
-                            fname += str(item['VS']).zfill(3) + '_'
+                            fname += safe_name(str(item['VS']).zfill(3)) + '_'
                     else:
                         fname += f'{pub}/'
                         if item.get('ISSUE'):
-                            iss = process_issue(item['ISSUE'])
+                            iss = safe_name(process_issue(item['ISSUE']))
                             fname += f'{iss}/'
-                        fname += f"{item['DOC']}/"
+                        fname += f"{safe_name(item['DOC'])}/"
                         if item.get('BLOCK'):
-                            fname += str(item['BLOCK']).zfill(3) + '_'
-                    fname += shorten_title(item['TITLE']) + '_' + item['GUID'][:8] + '.md'
+                            fname += safe_name(str(item['BLOCK']).zfill(3)) + '_'
+                    fname += safe_name(shorten_title(item['TITLE']) + '_' + item['GUID'][:8] + '.md')
                     Path(fname).parent.mkdir(parents=True, exist_ok=True)
                     txt = f'---\ntitle: "' + yaml_escape(item['TITLE']) + '"\n'
                     txt += f"created: {item['CREATED'][:19].replace('T', ' ')}\n"
@@ -1830,6 +1830,8 @@ class Window(QMainWindow, Ui_MainWindow):
                 expcon.executemany('INSERT INTO IndependentMedia VALUES (?, ?, ?, ?, ?);', rows)
                 for f in rows:
                     try:
+                        if safe_name(f[2]) != f[2]:
+                            raise ValueError('unsafe file name')
                         shutil.copy2(TMP_PATH+'/'+f[2], playlist_path+'/'+f[2])
                     except:
                         QMessageBox.warning(self, _('Warning!'), f'Problem with "{f[2]}"\nExport will be incomplete.', QMessageBox.accept())
@@ -2488,7 +2490,7 @@ class Window(QMainWindow, Ui_MainWindow):
 
                 def existing_media():
                     existing_fn = hashes[im_h]
-                    if im_fp != existing_fn:
+                    if im_fp != existing_fn and safe_name(existing_fn) == existing_fn:
                         con.execute('UPDATE IndependentMedia SET OriginalFileName = ?, FilePath = ? WHERE Hash = ?;', (im_of, im_fp, im_h))
                         con.execute('UPDATE PlaylistItem SET ThumbnailFilePath = ? WHERE ThumbnailFilePath = ?;', (im_fp, existing_fn))
                         os.rename(os.path.join(TMP_PATH, existing_fn), os.path.join(TMP_PATH, im_fp))
@@ -2496,6 +2498,7 @@ class Window(QMainWindow, Ui_MainWindow):
                     return con.execute('SELECT IndependentMediaId FROM IndependentMedia WHERE Hash = ?;', (im_h,)).fetchone()[0]
 
                 def add_media(im_imi, im_of, im_fp, im_mt, im_h):
+                    im_fp = safe_name(im_fp)
                     tmp = im_fp
                     ext = 0
                     if im_h not in hashes:
@@ -2517,9 +2520,10 @@ class Window(QMainWindow, Ui_MainWindow):
 
                 def add_thumbnails(original_pii, pi_pii):
                     for row in impcon.execute('SELECT p.DurationTicks, i.IndependentMediaId, i.OriginalFilename, i.FilePath, i.MimeType, i.Hash FROM PlaylistItemIndependentMediaMap p LEFT JOIN IndependentMedia i USING (IndependentMediaId) WHERE p.PlaylistItemId = ?;', (original_pii,)).fetchall():
+                        if not safe_name(row[3]):
+                            continue
                         im_imi = add_media(*row[1:])
                         con.execute('INSERT INTO PlaylistItemIndependentMediaMap (PlaylistItemId, IndependentMediaId, DurationTicks) VALUES (?, ?, ?) ON CONFLICT(PlaylistItemId, IndependentMediaId) DO UPDATE SET DurationTicks = excluded.DurationTicks;', (pi_pii, im_imi, row[0]))
-
                 def add_item():
                     con.execute('INSERT OR IGNORE INTO PlaylistItemAccuracy (Description) VALUES (?);', (pia_d,))
                     pia_piai = con.execute('SELECT PlaylistItemAccuracyId FROM PlaylistItemAccuracy WHERE Description = ?;', (pia_d,)).fetchone()[0]
@@ -2604,8 +2608,11 @@ class Window(QMainWindow, Ui_MainWindow):
                 skipped = set()
                 for row in impcon.execute(sql).fetchall():
                     pi_pii, pi_l, pi_stot, pi_etot, _, pi_ea, _, pilm_li, pilm_mmt, pilm_bdt, l_bn, l_cn, l_di, l_tr, l_itn, l_ks, l_ml, l_tp, l_t, l_sp, l_ed, _, pia_d, _, _, _, _, _, _, t_n, im_imi, im_of, im_fp, im_mt, im_h, _, pim_l, pim_stt, pim_dt, pim_etdt, pimbvm_vi, pimpm_mdi, pimpm_pi, pimpm_miwp = row
+                    im_fp = safe_name(im_fp)
                     playlist = playlist_name if playlist_name else t_n
                     key = (pi_pii, playlist)
+                    if not im_fp:
+                        skipped.add(key)
                     if key in skipped:
                         continue
                     if key in imported:
@@ -3682,20 +3689,22 @@ class Window(QMainWindow, Ui_MainWindow):
                 if f[0] in used_thumbs: # used by other items; skip
                     continue
                 con.execute('DELETE FROM IndependentMedia WHERE FilePath = ?;', f)
-                try:
-                    os.remove(TMP_PATH + '/' + f[0])
-                except:
-                    pass
+                if safe_name(f[0]) == f[0]:
+                    try:
+                        os.remove(TMP_PATH + '/' + f[0])
+                    except:
+                        pass
             rows = con.execute(f'SELECT FilePath FROM IndependentMedia JOIN PlaylistItemIndependentMediaMap USING (IndependentMediaId) WHERE PlaylistItemId NOT IN {items};').fetchall()
             used_files = [x[0] for x in rows]
             for f in con.execute(f'SELECT FilePath FROM IndependentMedia JOIN PlaylistItemIndependentMediaMap USING (IndependentMediaId) WHERE PlaylistItemId IN {items};').fetchall():
                 if f[0] in used_files: # used by other items; skip
                     continue
                 con.execute('DELETE FROM IndependentMedia WHERE FilePath = ?;', f)
-                try:
-                    os.remove(TMP_PATH + '/' + f[0])
-                except:
-                    pass
+                if safe_name(f[0]) == f[0]:
+                    try:
+                        os.remove(TMP_PATH + '/' + f[0])
+                    except:
+                        pass
             delete('PlaylistItemIndependentMediaMap', 'PlaylistItemId')
             delete('PlaylistItemLocationMap', 'PlaylistItemId')
             delete('TagMap', 'PlaylistItemId')
@@ -4108,6 +4117,10 @@ def read_resources(lng):
 
 def sha256hash(file: str) -> str:
     return sha256(open(file, "rb").read()).hexdigest()
+
+def safe_name(name):
+    name = os.path.basename(str(name).replace('\\', '/'))
+    return '' if name in ('', '.', '..') else name
 
 if __name__ == "__main__":
     settings = set_settings_path()
