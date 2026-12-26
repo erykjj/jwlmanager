@@ -10,6 +10,8 @@
 
 ### Fixed
 
+- Fixed playlist import edge cases
+
 ### Removed
 
 ____
