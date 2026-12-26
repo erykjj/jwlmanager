@@ -117,7 +117,10 @@ class Window(QMainWindow, Ui_MainWindow):
             self.menuLanguage.triggered.connect(self.change_language)
             self.combo_grouping.currentTextChanged.connect(lambda: self.regroup(False))
             self.combo_category.currentTextChanged.connect(self.switchboard)
-            self.treeWidget.itemChanged.connect(self.tree_selection)
+            self.selection_timer = QTimer(self)
+            self.selection_timer.setSingleShot(True)
+            self.selection_timer.timeout.connect(self.tree_selection)
+            self.treeWidget.itemChanged.connect(lambda *args: self.selection_timer.start(0))
             self.treeWidget.doubleClicked.connect(self.double_clicked)
             self.button_export.clicked.connect(self.export_menu)
             self.button_import.clicked.connect(self.import_items)
@@ -180,9 +183,9 @@ class Window(QMainWindow, Ui_MainWindow):
             try:
                 grouping = int(saved_groupings[cat])
                 if grouping not in permitted_grouping[cat]:
-                    grouping = 1 if cat < 5 else 0
+                    grouping = 0
             except (IndexError, TypeError, ValueError):
-                grouping = 1 if cat < 5 else 0
+                grouping = 0
             self.group_memory[cat] = grouping
         self.viewer_pos = get_setting('Viewer/position', QPoint(50, 25), cast=QPoint)
         self.viewer_size = get_setting('Viewer/size', QSize(755, 500), cast=QSize)
@@ -579,10 +582,15 @@ class Window(QMainWindow, Ui_MainWindow):
 
 
     def right_clicked(self, item):
-        if item.checkState(0) == Qt.Checked:
-            item.setCheckState(0, Qt.Unchecked)
-        else:
-            item.setCheckState(0, Qt.Checked)
+        self.treeWidget.blockSignals(True)
+        try:
+            if item.checkState(0) == Qt.Checked:
+                item.setCheckState(0, Qt.Unchecked)
+            else:
+                item.setCheckState(0, Qt.Checked)
+        finally:
+            self.treeWidget.blockSignals(False)
+        self.tree_selection()
 
     def double_clicked(self, item):
         if self.treeWidget.isExpanded(item):
@@ -592,12 +600,22 @@ class Window(QMainWindow, Ui_MainWindow):
 
 
     def select_all(self):
-        for item in QTreeWidgetItemIterator(self.treeWidget):
-            item.value().setCheckState(0, Qt.Checked)
+        self.treeWidget.blockSignals(True)
+        try:
+            for item in QTreeWidgetItemIterator(self.treeWidget):
+                item.value().setCheckState(0, Qt.Checked)
+        finally:
+            self.treeWidget.blockSignals(False)
+        self.tree_selection()
 
     def unselect_all(self):
-        for item in QTreeWidgetItemIterator(self.treeWidget):
-            item.value().setCheckState(0, Qt.Unchecked)
+        self.treeWidget.blockSignals(True)
+        try:
+            for item in QTreeWidgetItemIterator(self.treeWidget):
+                item.value().setCheckState(0, Qt.Unchecked)
+        finally:
+            self.treeWidget.blockSignals(False)
+        self.tree_selection()
 
 
     def list_selected(self):
@@ -1054,7 +1072,11 @@ class Window(QMainWindow, Ui_MainWindow):
             self.leaves = {}
             self.treeWidget.clear()
             self.treeWidget.repaint()
-            build_tree()
+            self.treeWidget.blockSignals(True)
+            try:
+                build_tree()
+            finally:
+                self.treeWidget.blockSignals(False)
             con.commit()
             con.close()
         except Exception as ex:
