@@ -10,6 +10,8 @@
 - Improved crash reporting
 - Added 1,000s separator in the Count column
 - Remember last folder
+- Remember grouping for each category
+  - Exception: Notes and Highlights cannot start on `Title` (too slow to build with many items); they default to `Type`
 
 ### Fixed
 
