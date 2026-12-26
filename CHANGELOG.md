@@ -12,6 +12,7 @@
 ### Fixed
 
 - Fixed playlist import edge cases
+- Fixed edge cases with Excel export
 
 ### Removed
 
