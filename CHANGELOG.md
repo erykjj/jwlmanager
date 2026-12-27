@@ -25,6 +25,7 @@ Thank you, @carloselxabi-jpg, for reporting these:
 - Fixed edge cases with Excel export
 - Fixed eport with long titles or unknown languages
 - Fixed checkbox in dark mode
+- Make exception errors more visible
 
 ### Removed
 
