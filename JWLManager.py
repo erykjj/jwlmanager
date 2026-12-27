@@ -2371,12 +2371,12 @@ class Window(QMainWindow, Ui_MainWindow):
             def pre_import():
 
                 def delete_notes(title_char):
-                    results = len(con.execute(f"SELECT NoteId FROM Note WHERE Title GLOB '{title_char}*';").fetchall())
+                    results = len(con.execute('SELECT NoteId FROM Note WHERE substr(Title, 1, 1) = ?;', (title_char,)).fetchall())
                     if results < 1:
                         return
                     answer = QMessageBox.warning(self, _('Warning'), f'{results} '+_('notes starting with')+f' "{title_char}" '+_('WILL BE DELETED before importing.\n\nProceed with deletion? (NO to skip)'), QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes)
                     if answer == QMessageBox.Yes:
-                        con.execute(f"DELETE FROM Note WHERE Title GLOB '{title_char}*';")
+                        con.execute('DELETE FROM Note WHERE substr(Title, 1, 1) = ?;', (title_char,))
 
                 line = import_file.readline()
                 m = regex.search('{NOTES=(.?)}', line)
@@ -2507,10 +2507,12 @@ class Window(QMainWindow, Ui_MainWindow):
                             sql = '(Title = "" OR Title IS NULL) AND TRIM(Content) = ?'
                             attrib = attribs['NOTE'].strip()
                         if attribs['BLOCK'] is not None:
-                            blk = f"BlockIdentifier = {attribs['BLOCK']}"
+                            blk = 'BlockIdentifier = ?'
+                            params = (location_id, attrib, attribs['BLOCK'], block_type)
                         else:
                             blk = 'BlockIdentifier IS NULL'
-                        result = con.execute(f'SELECT NoteId, LastModified, Created FROM Note WHERE LocationId = ? AND {sql} AND {blk} AND BlockType = ?;', (location_id, attrib, block_type)).fetchone()
+                            params = (location_id, attrib, block_type)
+                        result = con.execute(f'SELECT NoteId, LastModified, Created FROM Note WHERE LocationId = ? AND {sql} AND {blk} AND BlockType = ?;', params).fetchone()
                     else:
                         title = (attribs.get('TITLE') or '').strip(' \t\r\n')
                         content = (attribs.get('NOTE') or '').strip(' \t\r\n')
@@ -2536,6 +2538,7 @@ class Window(QMainWindow, Ui_MainWindow):
                     process_tags(note_id, attribs['TAGS'])
 
                 df = df.with_columns([
+                    pl.col('BLOCK').cast(pl.Int64, strict=False),
                     pl.col('ISSUE').fill_null(0),
                     pl.col('COLOR').fill_null(0),
                     pl.col('TAGS').fill_null(''),
