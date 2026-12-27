@@ -6,6 +6,8 @@
 
 ### Changed
 
+- Refined duplicate note search
+
 ### Fixed
 
 ### Removed
