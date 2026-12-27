@@ -845,14 +845,21 @@ class Window(QMainWindow, Ui_MainWindow):
             if self.dupes:
                 dupes = dedent('''WITH duplicate_notes AS (
                     WITH
+                        note_keys AS (
+                            SELECT n.NoteId, n.LocationId, n.BlockIdentifier, n.BlockType, n.Title,
+                                COALESCE((SELECT u.ColorIndex FROM UserMark u WHERE u.UserMarkId = n.UserMarkId), 0) AS Color,
+                                COALESCE((SELECT GROUP_CONCAT(TagId) FROM (SELECT TagId FROM TagMap WHERE NoteId = n.NoteId ORDER BY TagId)), '') AS TagSet
+                            FROM Note n),
                         title_dupes AS (
                             SELECT NoteId FROM (
                                 SELECT NoteId, COUNT( * ) OVER (
                                     PARTITION BY LocationId,
                                         BlockIdentifier,
                                         BlockType,
-                                        Title) AS cnt
-                                    FROM Note
+                                        Title,
+                                        Color,
+                                        TagSet) AS cnt
+                                    FROM note_keys
                                     WHERE Title IS NOT NULL AND
                                         Title != '')
                             WHERE cnt > 1),
@@ -4139,7 +4146,7 @@ class Window(QMainWindow, Ui_MainWindow):
         shutil.rmtree(TMP_PATH, ignore_errors=True)
         settings.setValue('JWLManager/language', self.lang)
         settings.setValue('JWLManager/category', self.combo_category.currentIndex())
-        settings.setValue('JWLManager/grouping', [self.group_memory.get(cat, 050) for cat in range(self.combo_category.count())])
+        settings.setValue('JWLManager/grouping', [self.group_memory.get(cat, 0) for cat in range(self.combo_category.count())])
         settings.setValue('JWLManager/title', self.title_format)
         settings.setValue('JWLManager/theme', self.mode)
         settings.setValue('JWLManager/column1', self.treeWidget.columnWidth(0))
