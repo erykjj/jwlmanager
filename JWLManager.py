@@ -1185,6 +1185,12 @@ class Window(QMainWindow, Ui_MainWindow):
         if current_version >= 16:
             con.close()
             return
+        columns = [row[1] for row in con.execute('PRAGMA table_info(Location);')]
+        if 'Edition' in columns:
+            con.execute('PRAGMA user_version = 16;')
+            con.commit()
+            con.close()
+            return
         try:
             con.executescript("""
                 BEGIN;
