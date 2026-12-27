@@ -1943,7 +1943,7 @@ class Window(QMainWindow, Ui_MainWindow):
                             raise ValueError('unsafe file name')
                         shutil.copy2(TMP_PATH+'/'+f[2], playlist_path+'/'+f[2])
                     except:
-                        QMessageBox.warning(self, _('Warning!'), f'Problem with "{f[2]}"\nExport will be incomplete.', QMessageBox.accept())
+                        QMessageBox.warning(self, _('Warning!'), f'Problem with "{f[2]}"\nExport will be incomplete.', QMessageBox.StandardButton.Ok)
 
                 rows = expcon.execute('SELECT LocationId FROM PlaylistItemLocationMap;').fetchall()
                 lo = '('
