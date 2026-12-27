@@ -23,6 +23,7 @@ Thank you, @carloselxabi-jpg, for the contributions!
 Thank you, @carloselxabi-jpg, for reporting these:
 - Fixed playlist import edge cases
 - Fixed edge cases with Excel export
+- Fixed eport with long titles or unknown languages
 
 ### Removed
 
