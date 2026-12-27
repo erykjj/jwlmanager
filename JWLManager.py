@@ -683,6 +683,13 @@ class Window(QMainWindow, Ui_MainWindow):
                 self.current_data = cached_data
                 return self.current_data
 
+            if grp != 6:
+                for other in list(self.tree_cache.get(cat, {})):
+                    if other != 6:
+                        self.current_data = self.tree_cache[cat][other]['data']
+                        self.tree_cache[cat][grp] = {'data': self.current_data}
+                        return self.current_data
+
             if category == _('Bookmarks'):
                 get_bookmarks()
             elif category == _('Favorites'):
@@ -806,10 +813,14 @@ class Window(QMainWindow, Ui_MainWindow):
 
         def get_highlights():
             lst = []
+            details = {}
             for row in con.execute('SELECT LocationId, l.KeySymbol, l.MepsLanguage, l.IssueTagNumber, b.BlockRangeId, u.UserMarkId, u.ColorIndex, l.BookNumber, l.ChapterNumber FROM UserMark u JOIN Location l USING (LocationId), BlockRange b USING (UserMarkId);').fetchall():
                 lng = lang_name.get(row[2], f'#{row[2]}')
-                code, year = process_code(row[1], row[3])
-                detail1, year, detail2 = process_detail(row[1], row[7], row[8], row[3], year)
+                if row[0] not in details:
+                    code, year = process_code(row[1], row[3])
+                    detail1, year, detail2 = process_detail(row[1], row[7], row[8], row[3], year)
+                    details[row[0]] = (code, year, detail1, detail2)
+                code, year, detail1, detail2 = details[row[0]]
                 col = process_color(row[6] or 0)
                 item = row[4]
                 rec = [item, lng, code, col, year, detail1, detail2]
@@ -2866,6 +2877,7 @@ class Window(QMainWindow, Ui_MainWindow):
             self.clean_up()
             sys.exit()
         if res != 0:
+            self.progress_dialog.close()
             self.statusBar.showMessage(' ' + _('NOT merged!') + ' ' + get_last_result(), 8000)
             return
         if count == 0:
