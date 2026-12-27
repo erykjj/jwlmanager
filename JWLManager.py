@@ -658,7 +658,7 @@ class Window(QMainWindow, Ui_MainWindow):
             app.processEvents()
 
         self.combo_grouping.blockSignals(True)
-        self.combo_grouping.setCurrentIndex(self.group_memory.get(self.combo_category.currentIndex(), 1))
+        self.combo_grouping.setCurrentIndex(self.group_memory.get(self.combo_category.currentIndex(), 0))
         if selection == _('Notes'):
             disable_options([], False, True, True, True, True, True)
         elif selection == _('Highlights'):
@@ -4139,7 +4139,7 @@ class Window(QMainWindow, Ui_MainWindow):
         shutil.rmtree(TMP_PATH, ignore_errors=True)
         settings.setValue('JWLManager/language', self.lang)
         settings.setValue('JWLManager/category', self.combo_category.currentIndex())
-        settings.setValue('JWLManager/grouping', [self.group_memory.get(cat, 1) for cat in range(self.combo_category.count())])
+        settings.setValue('JWLManager/grouping', [self.group_memory.get(cat, 050) for cat in range(self.combo_category.count())])
         settings.setValue('JWLManager/title', self.title_format)
         settings.setValue('JWLManager/theme', self.mode)
         settings.setValue('JWLManager/column1', self.treeWidget.columnWidth(0))
