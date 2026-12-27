@@ -4080,7 +4080,7 @@ class Window(QMainWindow, Ui_MainWindow):
                         UserMarkId IS NOT NULL);
 
                 -- Delete orphaned PlaylistItem and related records
-                DELETE FROM PlaylistItem WHERE PlaylistItemId NOT IN (SELECT PlaylistItemId FROM TagMap);
+                DELETE FROM PlaylistItem WHERE PlaylistItemId NOT IN (SELECT PlaylistItemId FROM TagMap WHERE PlaylistItemId IS NOT NULL);
                 DELETE FROM PlaylistItemMarker WHERE PlaylistItemId NOT IN (SELECT PlaylistItemId FROM PlaylistItem);
                 DELETE FROM PlaylistItemLocationMap WHERE PlaylistItemId NOT IN (SELECT PlaylistItemId FROM PlaylistItem);
                 DELETE FROM PlaylistItemIndependentMediaMap WHERE PlaylistItemId NOT IN (SELECT PlaylistItemId FROM PlaylistItem);
@@ -4091,8 +4091,8 @@ class Window(QMainWindow, Ui_MainWindow):
                 -- Delete unused Location records
                 DELETE FROM Location WHERE
                     LocationId NOT IN (SELECT LocationId FROM UserMark)
-                    AND LocationId NOT IN (SELECT LocationId FROM Note)
-                    AND LocationId NOT IN (SELECT LocationId FROM TagMap)
+                    AND LocationId NOT IN (SELECT LocationId FROM Note WHERE LocationId IS NOT NULL)
+                    AND LocationId NOT IN (SELECT LocationId FROM TagMap WHERE LocationId IS NOT NULL)
                     AND LocationId NOT IN (SELECT LocationId FROM Bookmark)
                     AND LocationId NOT IN (SELECT PublicationLocationId FROM Bookmark)
                     AND LocationId NOT IN (SELECT LocationId FROM InputField)
