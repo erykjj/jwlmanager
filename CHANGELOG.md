@@ -16,6 +16,7 @@ Thank you, @carloselxabi-jpg, for the contributions!
   - Exception: Notes and Highlights cannot start on `Title` (too slow to build with many items); they default to `Type`
 - Keep expanded branches after delete
 - Adjusted button positioning and widths
+- Improved safeguards on import
 
 ### Fixed
 
