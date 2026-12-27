@@ -7,7 +7,7 @@
 ### Changed
 
 Thank you, @carloselxabi-jpg, for the contributions!
-- Considerably **speeded up** tree building
+- Considerably **speeded up** tree building and regrouping
 - Guard against path traversal
 - Improved crash reporting
 - Added 1,000s separator in the Count column
@@ -26,7 +26,8 @@ Thank you, @carloselxabi-jpg, for reporting these:
 - Fixed edge cases with Excel export
 - Fixed eport with long titles or unknown languages
 - Fixed checkbox in dark mode
-- Make exception errors more visible
+- Made exception errors more visible
+- Fixed stuck progress dialog on merge error
 
 ### Removed
 
