@@ -1674,7 +1674,7 @@ class Window(QMainWindow, Ui_MainWindow):
                 if len(t) > 40:
                     m = regex.search(r'^(.{0,18}\w)\W', t)
                     if not m:
-                        return t
+                        return t[:40]
                     left = m.group(1)
                     l = 33 - len(left)
                     m = regex.search(rf'\s(\w.{{0,{l}}})$', t)
@@ -1784,7 +1784,7 @@ class Window(QMainWindow, Ui_MainWindow):
                             else:
                                 vs = '000'
                             item['Reference'] = str(item['BK']).zfill(2) + str(item['CH']).zfill(3) + vs
-                            item['Link'] = f"https://www.jw.org/finder?wtlocale={lang_symbol[item['LANG']]}&pub={item['PUB']}&bible={item['Reference']}"
+                            item['Link'] = f"https://www.jw.org/finder?wtlocale={lang_symbol.get(item['LANG'], item['LANG'])}&pub={item['PUB']}&bible={item['Reference']}"
                             if not item.get('HEADING'):
                                 item['HEADING'] = f"{bible_book[item['BK']]} {item['CH']}"
                             elif item.get('VS') is not None and (':' not in item['HEADING']):
@@ -1793,7 +1793,7 @@ class Window(QMainWindow, Ui_MainWindow):
                             item['VS'] = None
                             if item.get('LANG') is not None and item.get('DOC') is not None:
                                 par = f"&par={item['BLOCK']}" if item.get('BLOCK') else ''
-                                item['Link'] = f"https://www.jw.org/finder?wtlocale={lang_symbol[item['LANG']]}&docid={item['DOC']}{par}"
+                                item['Link'] = f"https://www.jw.org/finder?wtlocale={lang_symbol.get(item['LANG'], item['LANG'])}&docid={item['DOC']}{par}"
                             else:
                                 item['Link'] = None
                     item_list.append(item)
@@ -1845,8 +1845,8 @@ class Window(QMainWindow, Ui_MainWindow):
                  for item in item_list:
                     iss = ''
                     if item.get('PUB'):
-                        pub = safe_name(f"{item['PUB']}-{lang_symbol[item['LANG']]}")
-                        lng = lang_name[item['LANG']]
+                        pub = safe_name(f"{item['PUB']}-{lang_symbol.get(item['LANG'], item['LANG'])}")
+                        lng = lang_name.get(item['LANG'], f"#{item['LANG']}")
                     else:
                         pub = None
                     fname = f'{self.working_dir}/'
