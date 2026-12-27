@@ -6,32 +6,43 @@
 
 ### Changed
 
-Thank you, @carloselxabi-jpg, for the contributions!
+### Fixed
+
+### Removed
+
+____
+## [13.0.0] - 2026-12-27
+Thank you, @carloselxabi-jpg, for your contributions!
+
+### Changed
+
 - Considerably **speeded up** tree building and regrouping
-- Guard against path traversal
-- Improved crash reporting
-- Added 1,000s separator in the Count column
 - Remember last folder
 - Remember grouping for each category
   - Exception: Notes and Highlights cannot start on `Title` (too slow to build with many items); they default to `Type`
 - Keep expanded branches after delete
 - Adjusted button positioning and widths
+- Added 1,000s separator in the Count column
+- Added guard against path traversal
+- Made exception errors more visible
 - Improved safeguards on import
+- Improved crash reporting
 - Improved database trim
 
 ### Fixed
 
-Thank you, @carloselxabi-jpg, for reporting these:
 - Fixed playlist import edge cases
 - Fixed edge cases with Excel export
 - Fixed eport with long titles or unknown languages
 - Fixed checkbox in dark mode
-- Made exception errors more visible
 - Fixed stuck progress dialog on merge error
+- Fixed Excel export column formats
+- Fixed Markdown export
+- Fixed Data Viewer showing correct count after a delete
+- Fixed saving edited independent notes
+- Fixed unescaped HTML in Data Viewer
+- Fixed cancelling save of existing file
 
-### Removed
-
-____
 ## [12.14.1] - 2026-12-25
 ### Fixed
 
@@ -1374,8 +1385,7 @@ Thank you, @carloselxabi-jpg, for reporting these:
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
-[12.14.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.14.1-beta
-[12.13.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.13.0-beta
+[13.0.0]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.0-beta
 [12.12.2]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.2
 [12.11.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.1
 [12.11.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.0
