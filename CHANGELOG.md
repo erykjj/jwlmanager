@@ -4,6 +4,8 @@
 
 ### Added
 
+- Added schema check for opened/merged databases (thank you, @carloselxabi-jpg)
+
 ### Changed
 
 - Refined duplicate note search
