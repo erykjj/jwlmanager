@@ -6,7 +6,7 @@ This is a **multi-platform[^#] and multi-language[^*] application** for viewing 
 
 In addition to the main functions of **viewing, editing, exporting, importing and deleting**, the application can also clean up any residual/unused records from the database. Items from different backups can be **merged** directly or by exporting the desired items (to a MS Excel spreadsheet or a custom text file) and importing them into an existent archive or into a new one. Exporting Notes to markdown is also possible. Notes can be **tagged**, and both Notes and Highlights **colors** can be changed in bulk.
 
-Keep in mind that the more items there are to be sorted into a tree structure, the longer it will take. Also, *do* keep a backup until you're convinced that all is well; in fact, keep monthly backups for at least a year - you never know when you may need them ;-)
+Keep in mind that the more items there are to be sorted into a tree structure, the longer it will take. Also, <mark>*do* keep a backup until you're convinced that all is well;</mark> in fact, keep monthly backups for at least a year - you never know when you may need them ;-)
 
 See [here](res/HELP.md) for an explanation of features and options.
 
