@@ -19,7 +19,6 @@ Thank you, @carloselxabi-jpg, for your contributions!
 - Considerably **speeded up** tree building and regrouping
 - Remember last folder
 - Remember grouping for each category
-  - Exception: Notes and Highlights cannot start on `Title` (too slow to build with many items); they default to `Type`
 - Keep expanded branches after delete
 - Adjusted button positioning and widths
 - Added 1,000s separator in the Count column
