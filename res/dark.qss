@@ -10,23 +10,23 @@ QWidget[class='meta'] { color: #c0c0c0; }
 QWidget[class='confirm'] { color: #c80b0b; font-weight: bold; }
 QWidget[class='discard'] { color: #3f54aa; font-weight: bold; }
 QWidget[class='download'] { color: #177c26; font-weight: bold; }
-QWidget[class='info'] { border: 1px solid #444444; border-radius: 2px; }
+QWidget[class='info'] { border: 1px solid #444; border-radius: 2px; }
 
 QWidget {
     background-color: #2a2a2a;
     alternate-background-color: #3c3c3c;
-    selection-color: #ffffff;
+    selection-color: #fff;
     selection-background-color: #d97917;
-    color: #ffffff;
+    color: #fff;
 }
 
 QComboBox:disabled {
     background-color: #2a2a2a;
-    color: #777777;
+    color: #777;
 }
 
 QLineEdit {
-    border: 1px solid #444444;
+    border: 1px solid #444;
 }
 
 QProgressDialog QProgressBar {
@@ -39,25 +39,25 @@ QProgressDialog QProgressBar::chunk {
 
 QPushButton[class='button']:enabled {
     background-color: #3c3c3c;
-    color: #ffffff;
+    color: #fff;
     border: 1px solid #555;
     border-radius: 2px;
 }
 QPushButton[class='button']:disabled {
     background-color: #2a2a2a;
-    color: #777777;
-    border: 1px solid #444444;
+    color: #777;
+    border: 1px solid #444;
     border-radius: 2px;
 }
 
 QMenu {
-    border: 1px solid #444444;
+    border: 1px solid #444;
     selection-background-color: #d97917;
     background-color: #2a2a2a;
 }
 QMenu:disabled {
     background-color: #2a2a2a;
-    color: #777777;
+    color: #777;
 }
 
 QMenuBar {
@@ -65,20 +65,24 @@ QMenuBar {
 }
 QMenuBar::item {
     background-color: #2a2a2a;
-    color: #ffffff;
+    color: #fff;
 }
 QMenuBar::item:selected {
     background-color: #d97917;
 }
 
 QTreeWidget {
-    border: 1px solid #444444;
+    border: 1px solid #444;
     background-color: #2a2a2a;
     alternate-background-color: #3c3c3c;
     selection-background-color: #d97917;
-    color: #ffffff;
+    color: #fff;
 }
 QHeaderView::section {
     background-color: #3c3c3c;
-    color: #ffffff;
+    color: #fff;
+}
+
+QTreeView::indicator:unchecked {
+    border: 1px solid #777;
 }
