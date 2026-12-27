@@ -1169,6 +1169,7 @@ class Window(QMainWindow, Ui_MainWindow):
             return
         try:
             con.executescript("""
+                BEGIN;
                 ALTER TABLE Location ADD COLUMN Specialty TEXT;
                 ALTER TABLE Location ADD COLUMN Edition TEXT;
                 CREATE TABLE Location_new (
@@ -1215,10 +1216,11 @@ class Window(QMainWindow, Ui_MainWindow):
                 CREATE INDEX IF NOT EXISTS IX_Location_KeySymbol_MepsLanguage_BookNumber_ChapterNumber ON Location(KeySymbol, MepsLanguage, BookNumber, ChapterNumber);
                 CREATE INDEX IF NOT EXISTS IX_Location_MepsLanguage_DocumentId ON Location(MepsLanguage, DocumentId);
                 CREATE UNIQUE INDEX IF NOT EXISTS IX_Location_Media ON Location(KeySymbol, IssueTagNumber, MepsLanguage, DocumentId, Track, Type, COALESCE(Specialty, ''), COALESCE(Edition, ''));
-                PRAGMA user_version = 16;""")
-            con.commit()
+                PRAGMA user_version = 16;
+                COMMIT;""")
         except:
-            pass
+            con.rollback()
+            raise
         finally:
             con.close()
 
@@ -1251,8 +1253,11 @@ class Window(QMainWindow, Ui_MainWindow):
             self.file_loaded()
             self.save_filename = ''
             return True
-        except:
-            return None
+        except Exception as ex:
+            QMessageBox.critical(self, _('Error!'), f'{Path(archive).name}\n\n{ex}', QMessageBox.Abort)
+            self.modified = False
+            self.new_file()
+            return False
 
     def file_loaded(self, archive_loaded=True):
         self.total.setText('**0**')
@@ -1404,7 +1409,12 @@ class Window(QMainWindow, Ui_MainWindow):
             shutil.copy2(db_path, db_backup)
             downgrade_schema()
         else:
-            self.upgrade_schema(f'{TMP_PATH}/{DB_NAME}')
+            try:
+                self.upgrade_schema(f'{TMP_PATH}/{DB_NAME}')
+            except Exception as ex:
+                self.crash_box(ex)
+                self.clean_up()
+                sys.exit()
         update_manifest()
         tmp_archive = f'{self.save_filename}.tmp'
         try:
