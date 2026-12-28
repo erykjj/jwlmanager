@@ -1170,7 +1170,12 @@ class Window(QMainWindow, Ui_MainWindow):
         QMessageBox.warning(self, file, _('This is not a valid JW Library backup archive.'), QMessageBox.Cancel)
         return False
 
-    def schema_problem(self, folder, check):
+    def schema_problem(self, folder):
+
+        def check(con):
+            # iOS archives have the structure of a playlist, and playlists exported before v13.0.1 that of an archive
+            return check_schema(con) or check_playlist(con)
+
         error = _('There is a problem with the database or its manifest.')
         try:
             with open(f'{folder}/manifest.json', 'r') as json_file:
@@ -1288,7 +1293,7 @@ class Window(QMainWindow, Ui_MainWindow):
         try:
             with ZipFile(archive, 'r') as zipped:
                 zipped.extractall(staging)
-            problem = self.schema_problem(staging, check_schema)
+            problem = self.schema_problem(staging)
             if problem:
                 QMessageBox.warning(self, Path(archive).name, problem, QMessageBox.Cancel)
                 return False
@@ -2825,7 +2830,7 @@ class Window(QMainWindow, Ui_MainWindow):
             with ZipFile(file, 'r') as zipped:
                 zipped.extractall(playlist_path)
             db = 'userData.db'
-            problem = self.schema_problem(playlist_path, check_playlist if Path(file).suffix == '.jwlplaylist' else check_schema)
+            problem = self.schema_problem(playlist_path)
             if problem:
                 shutil.rmtree(playlist_path, ignore_errors=True)
                 QMessageBox.warning(self, Path(file).name, problem, QMessageBox.Cancel)
@@ -2919,7 +2924,7 @@ class Window(QMainWindow, Ui_MainWindow):
             lib.setProgressCallback(progress_cb)
             with ZipFile(file, 'r') as zipped:
                 zipped.extractall(f'{TMP_PATH}/merge')
-            problem = self.schema_problem(f'{TMP_PATH}/merge', check_schema)
+            problem = self.schema_problem(f'{TMP_PATH}/merge')
             if problem:
                 self.progress_dialog.close()
                 shutil.rmtree(f'{TMP_PATH}/merge', ignore_errors=True)

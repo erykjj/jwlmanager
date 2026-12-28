@@ -21,6 +21,9 @@ TOKENS = re.compile(r'''
     | (?P<comment>--[^\n]*|/\*.*?\*/)
     | (?P<other>\w+|[<>=!|]{2}|\S)''', re.VERBOSE | re.DOTALL)
 
+# upgrade_schema() writes length(x) > 0 without the extra parentheses JW Library puts around it
+EXTRA_PARENS = re.compile(r'\( (length \( \w+ \) > 0) \)')
+
 
 def _normalize(sql):
     # Ignore what doesn't change the schema: comments, spacing, upper/lower case and quotes around names
@@ -32,13 +35,13 @@ def _normalize(sql):
         if kind.startswith('name') and not value.isidentifier():
             value = f'"{value}"'
         parts.append(value if kind == 'text' else value.lower())
-    return parts
+    return EXTRA_PARENS.sub(r'\1', ' '.join(parts))
 
 def _structure(conn):
-    # Android adds android_metadata by itself, so archives from other devices may not have it
+    # Android adds android_metadata and iOS adds grdb_migrations, so archives from other devices may not have them
     rows = conn.execute("""
         SELECT type, name, sql FROM sqlite_master
-        WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite~_%' ESCAPE '~' AND name != 'android_metadata';""")
+        WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite~_%' ESCAPE '~' AND name NOT IN ('android_metadata', 'grdb_migrations');""")
     return {(kind, name.lower()): _normalize(sql) for kind, name, sql in rows}
 
 def _reference(file):
