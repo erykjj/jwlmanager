@@ -12,7 +12,7 @@ import re, sqlite3
 from pathlib import Path
 
 
-RES_PATH = Path(__file__).resolve().parent / 'res'
+RES_PATH = Path(__file__).resolve().parent
 
 # Text and quoted names go first, so that a '--' inside them isn't taken for a comment
 TOKENS = re.compile(r'''
