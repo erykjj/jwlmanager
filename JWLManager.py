@@ -58,6 +58,7 @@ import argparse, ctypes, gettext, json, puremagic, os, regex, requests, shutil, 
 import polars as pl
 
 from jwlcore import merge_databases, get_core_version, get_last_result, lib, CALLBACKTYPE
+from res.jwlschema import check_schema, check_playlist
 
 
 CORE_VERSION= get_core_version()
@@ -1165,19 +1166,35 @@ class Window(QMainWindow, Ui_MainWindow):
                     with zipped.open('manifest.json') as j:
                         manifest = json.load(j)
                         if manifest.get('userDataBackup'):
-                            schema = manifest['userDataBackup'].get('schemaVersion', 0)
-                            if schema > 11:
-                                return True
-                            QMessageBox.warning(self, file, APP + ' ' + _('cannot handle this old archive format.\nYou can convert it using JW Library.'), QMessageBox.Cancel)
-                            return False
+                            return True
         QMessageBox.warning(self, file, _('This is not a valid JW Library backup archive.'), QMessageBox.Cancel)
         return False
 
-    def merge_file(self):
-        fname = QFileDialog.getOpenFileName(self, _('Open archive'), str(self.working_dir), _('JW Library archives')+' (*.jwlibrary)')
-        if not fname[0]:
-            return False
-        self.merge_items(fname[0])
+    def schema_problem(self, folder, check):
+        error = _('There is a problem with the database or its manifest.')
+        try:
+            with open(f'{folder}/manifest.json', 'r') as json_file:
+                manifest_version = json.load(json_file)['userDataBackup']['schemaVersion']
+            con = sqlite3.connect(f'{folder}/{DB_NAME}')
+            try:
+                db_version = con.execute('PRAGMA user_version;').fetchone()[0]
+                if type(manifest_version) is not int or type(db_version) is not int:
+                    return error
+                if manifest_version < 0 or db_version < 0:
+                    return error
+                if not manifest_version or not db_version: # a 0 is an anomaly (v12.4.0): the structure decides
+                    return None if check(con) else error
+                if manifest_version != db_version:
+                    return error
+                if db_version < 14:
+                    return APP + ' ' + _('cannot handle this old archive format.\nYou can convert it using JW Library.')
+                if db_version < 16: # upgrade_schema() takes care of these
+                    return None
+                return None if check(con) else error
+            finally:
+                con.close()
+        except Exception:
+            return error
 
     def upgrade_schema(self, db_path):
         con = sqlite3.connect(db_path)
@@ -1248,6 +1265,13 @@ class Window(QMainWindow, Ui_MainWindow):
         finally:
             con.close()
 
+
+    def merge_file(self):
+        fname = QFileDialog.getOpenFileName(self, _('Open archive'), str(self.working_dir), _('JW Library archives')+' (*.jwlibrary)')
+        if not fname[0]:
+            return False
+        self.merge_items(fname[0])
+
     def load_file(self, archive=''):
         if self.modified and not self.check_save():
             return False
@@ -1259,29 +1283,42 @@ class Window(QMainWindow, Ui_MainWindow):
         self.working_dir = Path(archive).parent
         if not self.check_validity(archive):
             return False
-        self.current_archive = Path(archive)
-        self.status_label.setText(f'{Path(archive).stem}  ')
-        self.actionSave.setEnabled(False)
-        self.status_label.setStyleSheet('font: normal;')
-        try:
-            for f in glob(f'{TMP_PATH}/*', recursive=True):
-                os.remove(f)
-        except:
-            pass
+        staging = mkdtemp(prefix='JWLStaging_')
+        committed = False
         try:
             with ZipFile(archive, 'r') as zipped:
-                zipped.extractall(TMP_PATH)
-            self.upgrade_schema(f'{TMP_PATH}/{DB_NAME}')
-            with open(f'{TMP_PATH}/manifest.json', 'r') as json_file:
-                self.manifest = json.load(json_file)
+                zipped.extractall(staging)
+            problem = self.schema_problem(staging, check_schema)
+            if problem:
+                QMessageBox.warning(self, Path(archive).name, problem, QMessageBox.Cancel)
+                return False
+            self.upgrade_schema(f'{staging}/{DB_NAME}')
+            with open(f'{staging}/manifest.json', 'r') as json_file:
+                manifest = json.load(json_file)
+            try:
+                for f in glob(f'{TMP_PATH}/*', recursive=True):
+                    os.remove(f)
+            except:
+                pass
+            committed = True
+            for f in os.listdir(staging):
+                shutil.move(f'{staging}/{f}', f'{TMP_PATH}/{f}')
+            self.manifest = manifest
+            self.current_archive = Path(archive)
+            self.status_label.setText(f'{Path(archive).stem}  ')
+            self.actionSave.setEnabled(False)
+            self.status_label.setStyleSheet('font: normal;')
             self.file_loaded()
             self.save_filename = ''
             return True
         except Exception as ex:
             QMessageBox.critical(self, _('Error!'), f'{Path(archive).name}\n\n{ex}', QMessageBox.Abort)
-            self.modified = False
-            self.new_file()
+            if committed:
+                self.modified = False
+                self.new_file()
             return False
+        finally:
+            shutil.rmtree(staging, ignore_errors=True)
 
     def file_loaded(self, archive_loaded=True):
         self.total.setText('**0**')
@@ -2788,6 +2825,11 @@ class Window(QMainWindow, Ui_MainWindow):
             with ZipFile(file, 'r') as zipped:
                 zipped.extractall(playlist_path)
             db = 'userData.db'
+            problem = self.schema_problem(playlist_path, check_playlist if Path(file).suffix == '.jwlplaylist' else check_schema)
+            if problem:
+                shutil.rmtree(playlist_path, ignore_errors=True)
+                QMessageBox.warning(self, Path(file).name, problem, QMessageBox.Cancel)
+                return None
             self.upgrade_schema(f'{playlist_path}/{db}')
             impcon = sqlite3.connect(f'{playlist_path}/{db}')
             count = update_db(playlist_name)
@@ -2877,6 +2919,13 @@ class Window(QMainWindow, Ui_MainWindow):
             lib.setProgressCallback(progress_cb)
             with ZipFile(file, 'r') as zipped:
                 zipped.extractall(f'{TMP_PATH}/merge')
+            problem = self.schema_problem(f'{TMP_PATH}/merge', check_schema)
+            if problem:
+                self.progress_dialog.close()
+                shutil.rmtree(f'{TMP_PATH}/merge', ignore_errors=True)
+                QMessageBox.warning(self, Path(file).name, problem, QMessageBox.Cancel)
+                self.statusBar.showMessage(' '+_('NOT merged!'), 4000)
+                return
             res = merge_databases(f'{TMP_PATH}', f'{TMP_PATH}/merge', False)
             shutil.rmtree(f'{TMP_PATH}/merge', ignore_errors=True)
         except Exception as ex:
