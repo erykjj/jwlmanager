@@ -4,17 +4,22 @@
 
 ### Added
 
-- Added schema check for opened/merged databases (thank you, @carloselxabi-jpg)
-
 ### Changed
-
-- Refined duplicate note search
 
 ### Fixed
 
 ### Removed
 
 ____
+## [13.0.1] - 2026-12-28
+### Added
+
+- Added schema check for opened/merged databases (thank you, @carloselxabi-jpg)
+
+### Changed
+
+- Refined duplicate note search
+
 ## [13.0.0] - 2026-12-27
 Thank you, @carloselxabi-jpg, for your contributions!
 
@@ -1388,6 +1393,7 @@ Thank you, @carloselxabi-jpg, for reporting these:
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
+[13.0.1]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.1-beta
 [13.0.0]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.0-beta
 [12.12.2]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.2
 [12.11.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.1
