@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Fixed schema validation
+
 ### Removed
 
 ____
