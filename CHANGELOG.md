@@ -6,17 +6,22 @@
 
 ### Changed
 
+### Fixed
+
+### Removed
+
+____
+## [13.0.2] - 2026-12-29
+### Changed
+
 - Updated jwlCore libs to v1.4.0
   - Fixes in bookmark merge
   - Fixes in database trim
 
 ### Fixed
 
-- Fixed schema validation
+- Fixed schema validation (thank you, @carloselxabi-jpg)
 
-### Removed
-
-____
 ## [13.0.1] - 2026-12-28
 ### Added
 
@@ -1399,6 +1404,7 @@ Thank you, @carloselxabi-jpg, for reporting these:
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
+[13.0.2]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.2-beta
 [13.0.1]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.1-beta
 [13.0.0]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.0-beta
 [12.12.2]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.2
