@@ -6,6 +6,10 @@
 
 ### Changed
 
+- Updated jwlCore libs to v1.4.0
+  - Fixes in bookmark merge
+  - Fixes in database trim
+
 ### Fixed
 
 - Fixed schema validation
