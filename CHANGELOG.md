@@ -6,6 +6,8 @@
 
 ### Changed
 
+- Updated blank databases
+
 ### Fixed
 
 ### Removed
