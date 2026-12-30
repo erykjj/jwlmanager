@@ -3787,6 +3787,8 @@ class Window(QMainWindow, Ui_MainWindow):
                         if not ext:
                             ext = file_type.group(2)
                         if ext in ['bmp', 'gif', 'heic', 'jpg', 'jpeg', 'png'] and f not in files:
+                            with Image.open(f) as img:
+                                img.load()
                             files.append((f, file_type.group(1), ext))
                     except:
                         pass
