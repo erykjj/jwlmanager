@@ -1341,8 +1341,7 @@ class Window(QMainWindow, Ui_MainWindow):
     def save_file(self):
         if not self.save_filename:
             return self.save_as_file()
-        self.zip_file()
-        return True
+        return self.zip_file()
 
     def save_as_file(self):
         suggested = self.save_filename if self.save_filename else f"{self.working_dir}/MODIFIED_{datetime.now().strftime('%Y-%m-%d')}.jwlibrary"
@@ -1362,17 +1361,20 @@ class Window(QMainWindow, Ui_MainWindow):
             if Path(fname).suffix.lower() != '.jwlibrary':
                 fname += '.jwlibrary'
                 if os.path.exists(fname):
-                    reply = QMessageBox.warning(self, _('Save'), _('{} already exists. Do you want to replace it?').format(Path(fname).name), QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+                    reply = QMessageBox.warning(self, _('Save'), _('{} already exists.\nDo you want to replace it?').format(Path(fname).name), QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
                     if reply == QMessageBox.No:
                         dialog.selectFile(fname)
                         continue
             break
         self.older_schema = checkbox.isChecked()
+        previous_archive = self.current_archive
         self.save_filename = fname
         self.working_dir = Path(fname).parent
         self.current_archive = self.save_filename
+        if not self.zip_file():
+            self.current_archive = previous_archive
+            return False
         self.status_label.setText(f'{Path(fname).stem}  ')
-        self.zip_file()
         return True
 
     def zip_file(self):
@@ -1496,13 +1498,15 @@ class Window(QMainWindow, Ui_MainWindow):
                 os.remove(tmp_archive)
             except OSError:
                 pass
-            self.crash_box(ex)
-            self.clean_up()
-            sys.exit()
+            QMessageBox.critical(self, _('Error!'), f'{Path(self.save_filename).name}\n\n{ex}', QMessageBox.Abort)
+            self.save_filename = ''
+            self.statusBar.showMessage(' '+_('NOT saved!'), 4000)
+            return False
         finally:
             if self.older_schema:
                 os.replace(db_backup, db_path)
         self.archive_saved()
+        return True
 
 
     def archive_modified(self):
