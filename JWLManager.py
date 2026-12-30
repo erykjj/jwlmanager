@@ -3884,10 +3884,10 @@ class Window(QMainWindow, Ui_MainWindow):
             return con.execute(f'DELETE FROM {table} WHERE {field} IN {items};').rowcount
 
         def delete_playlist_items():
-            rows = con.execute(f'SELECT ThumbnailFilePath FROM PlaylistItem WHERE PlaylistItemId NOT IN {items};').fetchall()
-            used_thumbs = [x[0] for x in rows]
+            rows = con.execute(f'SELECT ThumbnailFilePath FROM PlaylistItem WHERE PlaylistItemId NOT IN {items} UNION SELECT FilePath FROM IndependentMedia JOIN PlaylistItemIndependentMediaMap USING (IndependentMediaId) WHERE PlaylistItemId NOT IN {items};').fetchall()
+            used_files = [x[0] for x in rows]
             for f in con.execute(f'SELECT ThumbnailFilePath FROM PlaylistItem WHERE PlaylistItemId IN {items};').fetchall():
-                if f[0] in used_thumbs: # used by other items; skip
+                if f[0] in used_files:
                     continue
                 con.execute('DELETE FROM IndependentMedia WHERE FilePath = ?;', f)
                 if safe_name(f[0]) == f[0]:
@@ -3895,10 +3895,8 @@ class Window(QMainWindow, Ui_MainWindow):
                         os.remove(TMP_PATH + '/' + f[0])
                     except:
                         pass
-            rows = con.execute(f'SELECT FilePath FROM IndependentMedia JOIN PlaylistItemIndependentMediaMap USING (IndependentMediaId) WHERE PlaylistItemId NOT IN {items};').fetchall()
-            used_files = [x[0] for x in rows]
             for f in con.execute(f'SELECT FilePath FROM IndependentMedia JOIN PlaylistItemIndependentMediaMap USING (IndependentMediaId) WHERE PlaylistItemId IN {items};').fetchall():
-                if f[0] in used_files: # used by other items; skip
+                if f[0] in used_files:
                     continue
                 con.execute('DELETE FROM IndependentMedia WHERE FilePath = ?;', f)
                 if safe_name(f[0]) == f[0]:
@@ -3909,7 +3907,6 @@ class Window(QMainWindow, Ui_MainWindow):
             delete('PlaylistItemIndependentMediaMap', 'PlaylistItemId')
             delete('PlaylistItemLocationMap', 'PlaylistItemId')
             delete('TagMap', 'PlaylistItemId')
-
             con.execute(f'DELETE FROM PlaylistItemMarkerBibleVerseMap WHERE PlaylistItemMarkerId IN ( SELECT PlaylistItemMarkerId FROM PlaylistItemMarker WHERE PlaylistItemId IN {items});').fetchall()
             con.execute(f'DELETE FROM PlaylistItemMarkerParagraphMap WHERE PlaylistItemMarkerId IN ( SELECT PlaylistItemMarkerId FROM PlaylistItemMarker WHERE PlaylistItemId IN {items});').fetchall()
             delete('PlaylistItemMarker', 'PlaylistItemId')
