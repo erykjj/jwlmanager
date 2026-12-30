@@ -3135,6 +3135,8 @@ class Window(QMainWindow, Ui_MainWindow):
                 message = f' {len(self.deleted_list):,} '+_('items deleted')
                 self.statusBar.showMessage(message, 4000)
                 self.regroup(True, message, keep_view=True)
+            elif self.modified_list and category == _('Notes'):
+                self.regroup(True, keep_view=True)
             self.archive_modified()
 
         def viewer_closed():
