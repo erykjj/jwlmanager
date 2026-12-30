@@ -2713,18 +2713,15 @@ class Window(QMainWindow, Ui_MainWindow):
                             continue
                         im_imi = add_media(*row[1:])
                         con.execute('INSERT INTO PlaylistItemIndependentMediaMap (PlaylistItemId, IndependentMediaId, DurationTicks) VALUES (?, ?, ?) ON CONFLICT(PlaylistItemId, IndependentMediaId) DO UPDATE SET DurationTicks = excluded.DurationTicks;', (pi_pii, im_imi, row[0]))
+
                 def add_item():
                     con.execute('INSERT OR IGNORE INTO PlaylistItemAccuracy (Description) VALUES (?);', (pia_d,))
                     pia_piai = con.execute('SELECT PlaylistItemAccuracyId FROM PlaylistItemAccuracy WHERE Description = ?;', (pia_d,)).fetchone()[0]
-                    existing_id = con.execute('SELECT pi.PlaylistItemId FROM PlaylistItem pi JOIN TagMap tm ON pi.PlaylistItemId = tm.PlaylistItemId JOIN Tag t ON tm.TagId = t.TagId WHERE pi.Label = ? AND pi.ThumbnailFilePath = ? AND t.Name = ?;', (pi_l, im_fp, playlist)).fetchone()
-                    if existing_id:
-                        pi_pii = existing_id[0]
+                    if available_ids.get('PlaylistItem'):
+                        pi_pii = available_ids['PlaylistItem'].pop()
+                        con.execute('INSERT INTO PlaylistItem (PlaylistItemId, Label, StartTrimOffsetTicks, EndTrimOffsetTicks, Accuracy, EndAction, ThumbnailFilePath) VALUES (?, ?, ?, ?, ?, ?, ?);', (pi_pii, pi_l, pi_stot, pi_etot, pia_piai, pi_ea, im_fp))
                     else:
-                        if available_ids.get('PlaylistItem'):
-                            pi_pii = available_ids['PlaylistItem'].pop()
-                            con.execute('INSERT INTO PlaylistItem (PlaylistItemId, Label, StartTrimOffsetTicks, EndTrimOffsetTicks, Accuracy, EndAction, ThumbnailFilePath) VALUES (?, ?, ?, ?, ?, ?, ?);', (pi_pii, pi_l, pi_stot, pi_etot, pia_piai, pi_ea, im_fp))
-                        else:
-                            pi_pii = con.execute('INSERT INTO PlaylistItem (Label, StartTrimOffsetTicks, EndTrimOffsetTicks, Accuracy, EndAction, ThumbnailFilePath) VALUES (?, ?, ?, ?, ?, ?);', (pi_l, pi_stot, pi_etot, pia_piai, pi_ea, im_fp)).lastrowid
+                        pi_pii = con.execute('INSERT INTO PlaylistItem (Label, StartTrimOffsetTicks, EndTrimOffsetTicks, Accuracy, EndAction, ThumbnailFilePath) VALUES (?, ?, ?, ?, ?, ?);', (pi_l, pi_stot, pi_etot, pia_piai, pi_ea, im_fp)).lastrowid
                     return pi_pii
 
                 def add_tag():
@@ -2793,6 +2790,7 @@ class Window(QMainWindow, Ui_MainWindow):
                     tags[row[1]] = row[0]
                 sql = 'SELECT * FROM PlaylistItem p LEFT JOIN PlaylistItemLocationMap USING (PlaylistItemId) LEFT JOIN Location USING (LocationId) LEFT JOIN PlaylistItemAccuracy a ON p.Accuracy = a.PlaylistItemAccuracyId LEFT JOIN TagMap USING (PlaylistItemId) LEFT JOIN Tag USING (TagId) JOIN IndependentMedia i ON i.FilePath = p.ThumbnailFilePath LEFT JOIN PlaylistItemMarker USING (PlaylistItemId) LEFT JOIN PlaylistItemMarkerBibleVerseMap USING (PlaylistItemMarkerId) LEFT JOIN PlaylistItemMarkerParagraphMap USING (PlaylistItemMarkerId)'
                 count = 0
+                existing = set(con.execute('SELECT Name, Label, StartTrimOffsetTicks, EndTrimOffsetTicks, Hash FROM PlaylistItem JOIN IndependentMedia ON ThumbnailFilePath = FilePath JOIN TagMap USING (PlaylistItemId) JOIN Tag USING (TagId);').fetchall())
                 imported = {}
                 skipped = set()
                 for row in impcon.execute(sql).fetchall():
@@ -2808,7 +2806,7 @@ class Window(QMainWindow, Ui_MainWindow):
                         pi_pii = imported[key]
                         add_markers()
                         continue
-                    if con.execute('SELECT * FROM PlaylistItem pi LEFT JOIN IndependentMedia im ON (pi.ThumbnailFilePath = im.FilePath) LEFT JOIN TagMap USING (PlaylistItemId) LEFT JOIN Tag USING (TagId) WHERE Name = ? AND Hash = ? AND Tag.Name = ?;', (playlist, im_h, playlist)).fetchone():
+                    if (playlist, pi_l, pi_stot, pi_etot, im_h) in existing:
                         skipped.add(key)
                         continue
                     count += 1
