@@ -6,6 +6,14 @@
 
 ### Changed
 
+### Fixed
+
+### Removed
+
+____
+## [13.0.3] - 2026-12-30
+### Changed
+
 - Updated blank databases
 - Revert on failed saved
 
@@ -13,9 +21,6 @@
 
 - Fix playlist import edge cases
 
-### Removed
-
-____
 ## [13.0.2] - 2026-12-29
 ### Changed
 
@@ -1409,6 +1414,7 @@ Thank you, @carloselxabi-jpg, for reporting these:
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
+[13.0.3]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.3-beta
 [13.0.2]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.2-beta
 [13.0.1]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.1-beta
 [13.0.0]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.0-beta
