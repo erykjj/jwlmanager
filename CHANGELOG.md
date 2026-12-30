@@ -7,6 +7,7 @@
 ### Changed
 
 - Updated blank databases
+- Revert on failed saved
 
 ### Fixed
 
