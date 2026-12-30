@@ -2563,7 +2563,7 @@ class Window(QMainWindow, Ui_MainWindow):
                             tag = tag.strip()
                             if not tag:
                                 continue
-                            existing_id = con.execute('SELECT TagId from Tag WHERE Name = ?;', (tag,)).fetchone()
+                            existing_id = con.execute('SELECT TagId from Tag WHERE Name = ? AND Type = 1;', (tag,)).fetchone()
                             if existing_id:
                                 tag_id = existing_id[0]
                             else:
@@ -3718,7 +3718,7 @@ class Window(QMainWindow, Ui_MainWindow):
             language = int(filtered['Language'].item())
             publication = filtered['Symbol'].item()
             location = add_location(publication, language)
-            result = con.execute(f"SELECT TagMapId FROM TagMap WHERE LocationId = {location} AND TagId = (SELECT TagId FROM Tag WHERE Name = 'Favorite');").fetchone()
+            result = con.execute(f"SELECT TagMapId FROM TagMap WHERE LocationId = {location} AND TagId = (SELECT TagId FROM Tag WHERE Name = 'Favorite' AND Type = 0);").fetchone()
             if result:
                 return False, ' '+_('Favorite for "{}" in {} already exists.').format(pub, lng)
             tag_id, position = tag_positions()
