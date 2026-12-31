@@ -296,7 +296,7 @@ class Window(QMainWindow, Ui_MainWindow):
         elif suffix == '.jwlplaylist':
             self.import_items(file, _('Playlists'))
         elif suffix == '.txt':
-            with open(file, 'r', encoding='utf-8', errors='namereplace') as f:
+            with open(file, 'r', encoding='utf-8', errors='replace') as f:
                 header = f.readline().strip()
             if header == r'{ANNOTATIONS}':
                 self.import_items(file, _('Annotations'))
@@ -2148,8 +2148,12 @@ class Window(QMainWindow, Ui_MainWindow):
                         con.execute('ROLLBACK;')
                         return None
                 schema = {'PUB': pl.Utf8, 'ISSUE': pl.Int64, 'DOC': pl.Int64, 'LABEL': pl.Utf8, 'VALUE': pl.Utf8}
-                df = pl.DataFrame(items, schema=schema, orient='row' )
-                return df
+                try:
+                    return pl.DataFrame(items, schema=schema, orient='row')
+                except Exception as ex:
+                    QMessageBox.critical(self, _('Error!'), _('Annotations')+f'\n\n{ex}', QMessageBox.Abort)
+                    con.execute('ROLLBACK;')
+                    return None
 
             def update_db(df):
 
@@ -2183,10 +2187,10 @@ class Window(QMainWindow, Ui_MainWindow):
 
             if Path(file).suffix == '.txt':
                 self.format = 'txt'
-                with open(file, 'r', encoding='utf-8', errors='namereplace') as import_file:
+                with open(file, 'r', encoding='utf-8') as import_file:
                     if pre_import():
                         df = read_text()
-                        if df.is_empty():
+                        if df is None or df.is_empty():
                             return None
                         count = update_db(df)
                     else:
@@ -2496,8 +2500,12 @@ class Window(QMainWindow, Ui_MainWindow):
                         con.execute('ROLLBACK;')
                         return None
                 schema = {'CREATED': pl.Utf8, 'MODIFIED': pl.Utf8, 'TAGS': pl.Utf8, 'COLOR': pl.Int64, 'RANGE': pl.Utf8, 'LANG': pl.Int64, 'PUB': pl.Utf8, 'BK': pl.Int64, 'CH': pl.Int64, 'VS': pl.Int64, 'ISSUE': pl.Int64, 'DOC': pl.Int64, 'BLOCK': pl.Int64, 'HEADING': pl.Utf8, 'TITLE': pl.Utf8, 'NOTE': pl.Utf8}
-                df = pl.DataFrame(items, schema=schema, orient='row' )
-                return df
+                try:
+                    return pl.DataFrame(items, schema=schema, orient='row')
+                except Exception as ex:
+                    QMessageBox.critical(self, _('Error!'), _('Notes')+f'\n\n{ex}', QMessageBox.Abort)
+                    con.execute('ROLLBACK;')
+                    return None
 
             def update_db(df):
 
@@ -2660,7 +2668,7 @@ class Window(QMainWindow, Ui_MainWindow):
                 with open(file, 'r', encoding='utf-8') as import_file:
                     if pre_import():
                         df = read_text()
-                        if df.is_empty():
+                        if df is None or df.is_empty():
                             return None
                         count = update_db(df)
                     else:
@@ -2885,6 +2893,10 @@ class Window(QMainWindow, Ui_MainWindow):
             con.execute("PRAGMA foreign_keys = 'ON';")
             con.commit()
             con.close()
+        except UnicodeDecodeError:
+            con.close()
+            QMessageBox.warning(self, _('Error'), _('File "{}" not recognized!').format(file), QMessageBox.Cancel)
+            count = None
         except Exception as ex:
             self.crash_box(ex)
             self.clean_up()
