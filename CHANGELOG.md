@@ -8,6 +8,8 @@
 
 ### Fixed
 
+- Fixed applying color change to notes already of that color
+
 ### Removed
 
 - Removed support for images in HEIC format
