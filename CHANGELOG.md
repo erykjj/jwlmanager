@@ -4,6 +4,8 @@
 
 ### Added
 
+- Added write permissions check on save
+
 ### Changed
 
 ### Fixed
