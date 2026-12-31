@@ -9,6 +9,7 @@
 ### Fixed
 
 - Fixed applying color change to notes already of that color
+- Fixed importing a non UTF-8 text file
 
 ### Removed
 
