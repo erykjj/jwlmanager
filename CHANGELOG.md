@@ -10,6 +10,8 @@
 
 ### Removed
 
+- Removed support for images in HEIC format
+
 ____
 ## [13.0.3] - 2026-12-30
 ### Changed
