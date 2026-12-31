@@ -2915,7 +2915,7 @@ class Window(QMainWindow, Ui_MainWindow):
             message = f' {category}: {count:,} '+_('items imported/updated')
             self.statusBar.showMessage(message, 4000)
         if count > 0:
-            self.regroup(True, message)
+            self.regroup(True, message, keep_view=True)
             self.archive_modified()
 
     def merge_items(self, file=''):
@@ -2973,7 +2973,7 @@ class Window(QMainWindow, Ui_MainWindow):
         else:
             message = f' {count:,} '+_('items merged')
         self.statusBar.showMessage(message, 4000)
-        self.regroup(True, message)
+        self.regroup(True, message, keep_view=True)
         self.archive_modified()
 
 
@@ -3564,7 +3564,7 @@ class Window(QMainWindow, Ui_MainWindow):
         message = f' {result:,} '+_('items modified')
         self.statusBar.showMessage(message, 4000)
         if result > 0:
-            self.regroup(True, message)
+            self.regroup(True, message, keep_view=True)
             self.archive_modified()
 
 
@@ -3672,7 +3672,7 @@ class Window(QMainWindow, Ui_MainWindow):
         message = f' {result:,} '+_('items modified')
         self.statusBar.showMessage(message, 4000)
         if result > 0:
-            self.regroup(True, message)
+            self.regroup(True, message, keep_view=True)
             self.archive_modified()
 
 
@@ -3903,7 +3903,7 @@ class Window(QMainWindow, Ui_MainWindow):
             sys.exit()
         if result > 0:
             self.statusBar.showMessage(message, 4000)
-            self.regroup(True, message)
+            self.regroup(True, message, keep_view=True)
             self.archive_modified()
         elif message.strip():
             self.statusBar.showMessage(message, 4000)
@@ -4033,7 +4033,7 @@ class Window(QMainWindow, Ui_MainWindow):
         message = f' {result:,} '+_('items cleaned')
         self.statusBar.showMessage(message, 4000)
         if result > 0:
-            self.regroup(False, message)
+            self.regroup(False, message, keep_view=True)
             self.archive_modified()
 
     def obscure_items(self):
@@ -4108,7 +4108,7 @@ class Window(QMainWindow, Ui_MainWindow):
             sys.exit()
         message = ' '+_('Data masked')
         self.statusBar.showMessage(message, 4000)
-        self.regroup(False, message)
+        self.regroup(False, message, keep_view=True)
         self.archive_modified()
 
     def sort_notes(self):
@@ -4140,7 +4140,7 @@ class Window(QMainWindow, Ui_MainWindow):
             sys.exit()
         message = ' '+_('Notes reordered')
         self.statusBar.showMessage(message, 4000)
-        self.regroup(True, message)
+        self.regroup(True, message, keep_view=True)
         self.archive_modified()
 
 
