@@ -8,6 +8,8 @@
 
 ### Changed
 
+- Keep tree open after most operations
+
 ### Fixed
 
 - Fixed applying color change to notes already of that color
