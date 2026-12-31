@@ -1486,12 +1486,19 @@ class Window(QMainWindow, Ui_MainWindow):
         update_manifest()
         tmp_archive = f'{self.save_filename}.tmp'
         try:
+            if os.path.exists(self.save_filename) and not os.access(self.save_filename, os.W_OK):
+                raise PermissionError(13, 'Permission denied', self.save_filename)
             with ZipFile(tmp_archive, 'w', compression=ZIP_DEFLATED) as newzip:
                 files = os.listdir(TMP_PATH)
                 for f in files:
                     if f == 'userData_backup.db':
                         continue
                     newzip.write(f'{TMP_PATH}/{f}', f)
+            if os.path.exists(self.save_filename):
+                try:
+                    shutil.copymode(self.save_filename, tmp_archive)
+                except OSError:
+                    pass
             os.replace(tmp_archive, self.save_filename)
         except Exception as ex:
             try:
