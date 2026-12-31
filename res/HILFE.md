@@ -51,7 +51,7 @@ Zeigt die ausgewählten Notizen und Anmerkungen in einem **Datenbetrachter** an,
 ######
 ### Hinzufügen
 ######
-Bei **Favoriten**, kann man damit eine Bibel hinzufügen, was in der JW Library selbst nicht möglich ist. Und bei **Playlists** kannst du *Bilder* ('bmp', 'gif', 'heic', 'jpg', 'png') zu einer Playlist hinzufügen oder eine neue Playlist anlegen.
+Bei **Favoriten**, kann man damit eine Bibel hinzufügen, was in der JW Library selbst nicht möglich ist. Und bei **Playlists** kannst du *Bilder* ('bmp', 'gif', 'jpg', 'png') zu einer Playlist hinzufügen oder eine neue Playlist anlegen.
 #####
 ###### 
 ### Löschen

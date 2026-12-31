@@ -26,7 +26,7 @@
 """
 
 APP = 'JWLManager'
-VERSION = 'v13.0.3'
+VERSION = 'v13.0.4'
 BETA = True
 
 
@@ -3790,7 +3790,7 @@ class Window(QMainWindow, Ui_MainWindow):
                         ext = Path(f).suffix.lstrip('.').lower()
                         if not ext:
                             ext = file_type.group(2)
-                        if ext in ['bmp', 'gif', 'heic', 'jpg', 'jpeg', 'png'] and f not in files:
+                        if ext in ['bmp', 'gif', 'jpg', 'jpeg', 'png'] and f not in files:
                             with Image.open(f) as img:
                                 img.load()
                             files.append((f, file_type.group(1), ext))
@@ -3802,7 +3802,7 @@ class Window(QMainWindow, Ui_MainWindow):
 
                 def strip_suffix(name):
                     suffix = Path(name).suffix
-                    if suffix.lower() in ('.bmp', '.gif', '.heic', '.jpg', '.jpeg', '.png'):
+                    if suffix.lower() in ('.bmp', '.gif', '.jpg', '.jpeg', '.png'):
                         return name[:-len(suffix)]
                     return name
 
