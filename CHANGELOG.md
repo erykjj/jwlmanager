@@ -4,82 +4,61 @@
 
 ### Added
 
+### Changed
+
+### Fixed
+
+### Removed
+
+____
+## [13.0.4] - 2026-12-31
+Thank you, @carloselxabi-jpg, for your contributions!
+
+### Added
+
+- Added schema check for opened/merged databases
 - Added write permissions check on save
 
 ### Changed
 
-- Keep tree open after most operations
-
-### Fixed
-
-- Fixed applying color change to notes already of that color
-- Fixed importing a non UTF-8 text file
-
-### Removed
-
-- Removed support for images in HEIC format
-
-____
-## [13.0.3] - 2026-12-30
-### Changed
-
-- Updated blank databases
-- Revert on failed saved
-
-### Fixed
-
-- Fix playlist import edge cases
-
-## [13.0.2] - 2026-12-29
-### Changed
-
+- Considerably **speeded up** tree building and regrouping
 - Updated jwlCore libs to v1.4.0
   - Fixes in bookmark merge
   - Fixes in database trim
-
-### Fixed
-
-- Fixed schema validation (thank you, @carloselxabi-jpg)
-
-## [13.0.1] - 2026-12-28
-### Added
-
-- Added schema check for opened/merged databases (thank you, @carloselxabi-jpg)
-
-### Changed
-
-- Refined duplicate note search
-
-## [13.0.0] - 2026-12-27
-Thank you, @carloselxabi-jpg, for your contributions!
-
-### Changed
-
-- Considerably **speeded up** tree building and regrouping
 - Remember last folder
 - Remember grouping for each category
-- Keep expanded branches after delete
+- Keep expanded branches after most operations
 - Adjusted button positioning and widths
-- Added 1,000s separator in the Count column
-- Added guard against path traversal
+- 1,000s separator in the Count column
+- Guard against path traversal
 - Made exception errors more visible
 - Improved safeguards on import
 - Improved crash reporting
 - Improved database trim
+- Updated blank databases
+- Revert on failed saved
+- Refined duplicate note search
 
 ### Fixed
 
-- Fixed playlist import edge cases
-- Fixed edge cases with Excel export
-- Fixed eport with long titles or unknown languages
+- Fixed various export edge-cases:
+  - Fixed edge cases with Excel export
+  - Fixed Markdown export
+  - Fixed eport with long titles or unknown languages
+- Fixed various import edge-cases:
+  - Fixed playlist import edge cases
+  - Fixed importing a non UTF-8 text file
 - Fixed checkbox in dark mode
 - Fixed stuck progress dialog on merge error
-- Fixed Excel export column formats
-- Fixed Markdown export
 - Fixed Data Viewer showing correct count after a delete
-- Fixed saving edited independent notes
 - Fixed unescaped HTML in Data Viewer
+- Fixed saving edited independent notes
 - Fixed cancelling save of existing file
+- Fixed applying color change to notes already of that color
+
+### Removed
+
+- Removed support for images in HEIC format
 
 ## [12.14.1] - 2026-12-25
 ### Fixed
@@ -1423,10 +1402,7 @@ Thank you, @carloselxabi-jpg, for reporting these:
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
-[13.0.3]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.3-beta
-[13.0.2]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.2-beta
-[13.0.1]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.1-beta
-[13.0.0]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.0-beta
+[13.0.4]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.4-beta
 [12.12.2]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.2
 [12.11.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.1
 [12.11.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.0
