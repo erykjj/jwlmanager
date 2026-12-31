@@ -3505,19 +3505,22 @@ class Window(QMainWindow, Ui_MainWindow):
     def set_color(self, color):
 
         def colorize(cat):
+            changed = 0
             if cat == _('Highlights'):
                 sql = f'SELECT UserMarkId FROM BlockRange WHERE BlockRangeId IN {items};'
             else:
-                for row in con.execute(f'SELECT NoteId, LocationId FROM Note WHERE LocationId IS NOT NULL AND UserMarkId IS NULL AND NoteId IN {items};').fetchall():
-                    unique_id = uuid.uuid1()
-                    usermark_id = con.execute(f"INSERT INTO UserMark (ColorIndex, LocationId, StyleIndex, UserMarkGuid, Version) VALUES (?, ?, 0, '{unique_id}', 1);", (color, row[1])).lastrowid
-                    con.execute('UPDATE Note SET UserMarkId = ? WHERE NoteId = ?;', (usermark_id, row[0]))
+                if color != 0: # a note without a color is the same as grey (0)
+                    for row in con.execute(f'SELECT NoteId, LocationId FROM Note WHERE LocationId IS NOT NULL AND UserMarkId IS NULL AND NoteId IN {items};').fetchall():
+                        unique_id = uuid.uuid1()
+                        usermark_id = con.execute(f"INSERT INTO UserMark (ColorIndex, LocationId, StyleIndex, UserMarkGuid, Version) VALUES (?, ?, 0, '{unique_id}', 1);", (color, row[1])).lastrowid
+                        con.execute('UPDATE Note SET UserMarkId = ? WHERE NoteId = ?;', (usermark_id, row[0]))
+                        changed += 1
                 sql = f'SELECT UserMarkId FROM Note WHERE UserMarkId IS NOT NULL AND NoteId IN {items};'
             rows = con.execute(sql).fetchall()
             ids = [x[0] for x in rows]
             lst = str(ids).replace('[', '(').replace(']', ')')
-            con.execute(f'UPDATE UserMark SET ColorIndex = ? WHERE UserMarkId IN {lst};', (color,))
-            return len(ids)
+            changed += con.execute(f'UPDATE UserMark SET ColorIndex = ? WHERE UserMarkId IN {lst} AND COALESCE(ColorIndex, -1) != ?;', (color, color)).rowcount
+            return changed
 
         category = self.combo_category.currentText()
         if category == _('Highlights') and color == 0:
