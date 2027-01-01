@@ -1109,7 +1109,7 @@ class Window(QMainWindow, Ui_MainWindow):
             self.statusBar.showMessage('')
         enable_options(True)
         self.selected.setText('**0**')
-        if tree_state:
+        if tree_state and tree_state[1]:
             self.restore_tree_state(tree_state)
         elif self.combo_grouping.currentText() == _('Type'):
             self.treeWidget.expandToDepth(0)
