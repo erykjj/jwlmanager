@@ -4,7 +4,7 @@
   JWLManager:   Multi-platform GUI for managing JW Library files:
                 view, delete, edit, merge (via export/import), etc.
 
-  MIT License:  Copyright (c) 2026 Eryk J.
+  MIT License:  Copyright (c) 2027 Eryk J.
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal
@@ -26,7 +26,7 @@
 """
 
 APP = 'JWLManager'
-VERSION = 'v13.0.4'
+VERSION = 'v13.0.5'
 BETA = True
 
 
