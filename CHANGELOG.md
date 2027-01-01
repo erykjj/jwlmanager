@@ -11,7 +11,7 @@
 ### Removed
 
 ____
-## [13.0.4] - 2026-12-31
+## [13.0.5] - 2027-01-01
 Thank you, @carloselxabi-jpg, for your contributions!
 
 ### Added
@@ -36,7 +36,7 @@ Thank you, @carloselxabi-jpg, for your contributions!
 - Improved crash reporting
 - Improved database trim
 - Updated blank databases
-- Revert on failed saved
+- Revert on failed save
 - Refined duplicate note search
 
 ### Fixed
@@ -44,7 +44,7 @@ Thank you, @carloselxabi-jpg, for your contributions!
 - Fixed various export edge-cases:
   - Fixed edge cases with Excel export
   - Fixed Markdown export
-  - Fixed eport with long titles or unknown languages
+  - Fixed export with long titles or unknown languages
 - Fixed various import edge-cases:
   - Fixed playlist import edge cases
   - Fixed importing a non UTF-8 text file
