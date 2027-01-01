@@ -6,9 +6,13 @@
 
 ### Changed
 
+- Moved all schema upgrade/downgrade to sub-module
+
 ### Fixed
 
 ### Removed
+
+- Dropped support for older schema v14
 
 ____
 ## [13.0.5] - 2027-01-01
