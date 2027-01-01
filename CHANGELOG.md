@@ -7,6 +7,7 @@
 ### Changed
 
 - Moved all schema upgrade/downgrade to sub-module
+- Updated blank databases
 
 ### Fixed
 
