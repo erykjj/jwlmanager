@@ -48,6 +48,7 @@ Thank you, @carloselxabi-jpg, for your contributions!
 - Fixed various import edge-cases:
   - Fixed playlist import edge cases
   - Fixed importing a non UTF-8 text file
+  - Fixed importing from defective custom files
 - Fixed checkbox in dark mode
 - Fixed stuck progress dialog on merge error
 - Fixed Data Viewer showing correct count after a delete
