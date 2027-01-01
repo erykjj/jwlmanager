@@ -27,7 +27,7 @@
 
 APP = 'JWLManager'
 VERSION = 'v13.0.5'
-BETA = True
+BETA = False
 
 
 from res.ui_main_window import Ui_MainWindow
@@ -65,7 +65,6 @@ CORE_VERSION= get_core_version()
 PROJECT_PATH = Path(__file__).resolve().parent
 TMP_PATH = mkdtemp(prefix='JWLManager_')
 DB_NAME = 'userData.db'
-CALLBACKTYPE = ctypes.CFUNCTYPE(None, ctypes.c_int)
 
 
 def get_setting(key, default, cast=None):
@@ -361,7 +360,7 @@ class Window(QMainWindow, Ui_MainWindow):
                 else:
                     text = f'<div style="text-align:center;"><small>'+_('Latest version')+'</small></div>'
             except:
-                text = f'<div style="text-align:center;"><small><i>'+_('Error while checking for updates!')+'</u></small></div>'
+                text = f'<div style="text-align:center;"><small><i>'+_('Error while checking for updates!')+'</i></small></div>'
             self.about_window.update_label.setText(text)
         self.about_window.exec()
 
@@ -3759,7 +3758,6 @@ class Window(QMainWindow, Ui_MainWindow):
             def add_dialog():
 
                 def select_files():
-                    nonlocal files
                     dialog = QFileDialog(self, _('Select images'), f'{self.working_dir}/', _('Select images')+' (*)')
                     dialog.setFileMode(QFileDialog.ExistingFiles)
                     dialog.exec()
