@@ -2675,7 +2675,10 @@ class Window(QMainWindow, Ui_MainWindow):
                 with open(file, 'r', encoding='utf-8') as import_file:
                     if pre_import():
                         df = read_text()
-                        if df is None or df.is_empty():
+                        if df is None:
+                            return None
+                        if df.is_empty():
+                            con.execute('ROLLBACK;')
                             return None
                         count = update_db(df)
                     else:
