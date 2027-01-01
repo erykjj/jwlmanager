@@ -1,5 +1,9 @@
 [![Static Badge](https://img.shields.io/badge/mirror-orange?style=plastic&logo=gitlab&logoColor=orange&color=black)](https://gitlab.com/erykj/jwlmanager) [![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/erykjj/jwlmanager/total?style=plastic)](https://github.com/erykjj/jwlmanager/releases/latest) [![CodeQL scan](https://img.shields.io/github/actions/workflow/status/erykjj/jwlmanager/github-code-scanning%2Fcodeql?style=plastic)](https://github.com/erykjj/jwlmanager/actions?query=workflow%3ACodeQL) [![Static Badge](https://img.shields.io/badge/releases-orange?style=plastic&logo=rss&logoColor=orange&color=black)](https://github.com/erykjj/jwlmanager/releases.atom)
 
+# <mark>PLEASE BE EXTRA CAREFUL WORKING WITH BACKUPS MADE BY THE NEW JW LIBRARY UPGRADE.</mark>
+
+A major JWLManager upgrade is coming soon that should be able to handle these.
+
 # JWLManager
 
 This is a **multi-platform[^#] and multi-language[^*] application** for viewing and performing various operations on the *user* data (Annotations, Bookmarks, Favorites, Highlights, Notes and Playlists) stored in a *.jwlibrary* backup archive (created from within the **JW Library** app[^1]: Personal Study → Backup and Restore → Create a backup). A modified *.jwlibrary* archive can then be restored within the app.
