@@ -6,17 +6,12 @@
 
 ### Changed
 
-- Moved all schema upgrade/downgrade to sub-module
-- Updated blank databases
-
 ### Fixed
 
 ### Removed
 
-- Dropped support for older schema v14
-
 ____
-## [13.0.5] - 2027-01-01
+## [13.0.6] - 2027-01-01
 Thank you, @carloselxabi-jpg, for your contributions!
 
 ### Added
@@ -30,6 +25,8 @@ Thank you, @carloselxabi-jpg, for your contributions!
 - Updated jwlCore libs to v1.4.0
   - Fixes in bookmark merge
   - Fixes in database trim
+- Moved all schema upgrade/downgrade to sub-module
+- Updated blank databases
 - Remember last folder
 - Remember grouping for each category
 - Keep expanded branches after most operations
@@ -40,7 +37,6 @@ Thank you, @carloselxabi-jpg, for your contributions!
 - Improved safeguards on import
 - Improved crash reporting
 - Improved database trim
-- Updated blank databases
 - Revert on failed save
 - Refined duplicate note search
 
@@ -65,6 +61,7 @@ Thank you, @carloselxabi-jpg, for your contributions!
 ### Removed
 
 - Removed support for images in HEIC format
+- Dropped support for older schema v14
 
 ## [12.14.1] - 2026-12-25
 ### Fixed
@@ -1408,7 +1405,7 @@ Thank you, @carloselxabi-jpg, for reporting these:
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
-[13.0.4]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.4-beta
+[13.0.6]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.6-beta
 [12.12.2]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.2
 [12.11.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.1
 [12.11.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.0
