@@ -26,7 +26,7 @@
 """
 
 APP = 'JWLManager'
-VERSION = 'v13.0.5'
+VERSION = 'v13.0.6'
 BETA = True
 
 
