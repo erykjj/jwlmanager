@@ -58,7 +58,7 @@ import argparse, ctypes, gettext, json, puremagic, os, regex, requests, shutil, 
 import polars as pl
 
 from jwlcore import merge_databases, get_core_version, get_last_result, lib, CALLBACKTYPE
-from res.jwlschema import check_schema, check_playlist
+from res import jwlschema
 
 
 CORE_VERSION= get_core_version()
@@ -68,7 +68,6 @@ DB_NAME = 'userData.db'
 
 
 def get_setting(key, default, cast=None):
-    # Transition JWLManager.conf from PySide 6.9 to PySide 6.12's restricted deserialization
     try:
         val = settings.value(key, default)
     except RuntimeError:
@@ -1154,6 +1153,9 @@ class Window(QMainWindow, Ui_MainWindow):
                 'schemaVersion': 16 } }
         with open(f'{TMP_PATH}/manifest.json', 'w') as json_file:
             json.dump(self.manifest, json_file, indent=None, separators=(',', ':'))
+        jwlschema.upgrade(TMP_PATH)
+        with open(f'{TMP_PATH}/manifest.json', 'r') as json_file:
+            self.manifest = json.load(json_file)
         self.file_loaded(False)
         return True
 
@@ -1170,104 +1172,13 @@ class Window(QMainWindow, Ui_MainWindow):
         return False
 
     def schema_problem(self, folder):
-
-        def check(con):
-            # iOS archives have the structure of a playlist, and playlists exported before v13.0.1 that of an archive
-            return check_schema(con) or check_playlist(con)
-
-        error = _('There is a problem with the database or its manifest.')
         try:
-            with open(f'{folder}/manifest.json', 'r') as json_file:
-                manifest_version = json.load(json_file)['userDataBackup']['schemaVersion']
-            con = sqlite3.connect(f'{folder}/{DB_NAME}')
-            try:
-                db_version = con.execute('PRAGMA user_version;').fetchone()[0]
-                if type(manifest_version) is not int or type(db_version) is not int:
-                    return error
-                if manifest_version < 0 or db_version < 0:
-                    return error
-                if not manifest_version or not db_version: # a 0 is an anomaly (v12.4.0): the structure decides
-                    return None if check(con) else error
-                if manifest_version != db_version:
-                    return error
-                if db_version < 14:
-                    return APP + ' ' + _('cannot handle this old archive format.\nYou can convert it using JW Library.')
-                if db_version < 16: # upgrade_schema() takes care of these
-                    return None
-                return None if check(con) else error
-            finally:
-                con.close()
-        except Exception:
-            return error
-
-    def upgrade_schema(self, db_path):
-        con = sqlite3.connect(db_path)
-        current_version = con.execute('PRAGMA user_version;').fetchone()[0]
-        if current_version >= 16:
-            con.close()
-            return
-        columns = [row[1] for row in con.execute('PRAGMA table_info(Location);')]
-        if 'Edition' in columns:
-            con.execute('PRAGMA user_version = 16;')
-            con.commit()
-            con.close()
-            return
-        try:
-            con.executescript("""
-                BEGIN;
-                ALTER TABLE Location ADD COLUMN Specialty TEXT;
-                ALTER TABLE Location ADD COLUMN Edition TEXT;
-                CREATE TABLE Location_new (
-                    LocationId     INTEGER NOT NULL PRIMARY KEY,
-                    BookNumber     INTEGER,
-                    ChapterNumber  INTEGER,
-                    DocumentId     INTEGER,
-                    Track          INTEGER,
-                    IssueTagNumber INTEGER NOT NULL DEFAULT 0,
-                    KeySymbol      TEXT,
-                    MepsLanguage   INTEGER,
-                    Type           INTEGER NOT NULL,
-                    Title          TEXT,
-                    Specialty      TEXT,
-                    Edition        TEXT,
-                    UNIQUE (BookNumber, ChapterNumber, KeySymbol, MepsLanguage, Type),
-                    CHECK ((Type = 0 AND
-                        ((DocumentId IS NOT NULL AND DocumentId != 0) OR
-                        (Track IS NOT NULL AND
-                        ((KeySymbol IS NOT NULL AND length(KeySymbol) > 0) OR
-                        (DocumentId IS NOT NULL AND DocumentId != 0))) OR
-                        (BookNumber IS NOT NULL AND BookNumber != 0 AND
-                        KeySymbol IS NOT NULL AND length(KeySymbol) > 0 AND
-                        (ChapterNumber IS NULL OR ChapterNumber = 0)) OR
-                        (ChapterNumber IS NOT NULL AND ChapterNumber != 0 AND
-                        BookNumber IS NOT NULL AND BookNumber != 0 AND
-                        KeySymbol IS NOT NULL AND length(KeySymbol) > 0))) OR
-                        Type != 0),
-                    CHECK ((Type = 1 AND
-                        (BookNumber IS NULL OR BookNumber = 0) AND
-                        (ChapterNumber IS NULL OR ChapterNumber = 0) AND
-                        (DocumentId IS NULL OR DocumentId = 0) AND
-                        KeySymbol IS NOT NULL AND length(KeySymbol) > 0 AND
-                        Track IS NULL) OR
-                        Type != 1),
-                    CHECK ((Type IN (2, 3) AND
-                        (BookNumber IS NULL OR BookNumber = 0) AND
-                        (ChapterNumber IS NULL OR ChapterNumber = 0)) OR
-                        Type NOT IN (2, 3)));
-                INSERT INTO Location_new SELECT LocationId, BookNumber, ChapterNumber, DocumentId, Track, IssueTagNumber, KeySymbol, MepsLanguage, Type, Title, NULL, NULL
-                FROM Location;
-                DROP TABLE Location;
-                ALTER TABLE Location_new RENAME TO Location;
-                CREATE INDEX IF NOT EXISTS IX_Location_KeySymbol_MepsLanguage_BookNumber_ChapterNumber ON Location(KeySymbol, MepsLanguage, BookNumber, ChapterNumber);
-                CREATE INDEX IF NOT EXISTS IX_Location_MepsLanguage_DocumentId ON Location(MepsLanguage, DocumentId);
-                CREATE UNIQUE INDEX IF NOT EXISTS IX_Location_Media ON Location(KeySymbol, IssueTagNumber, MepsLanguage, DocumentId, Track, Type, COALESCE(Specialty, ''), COALESCE(Edition, ''));
-                PRAGMA user_version = 16;
-                COMMIT;""")
-        except:
-            con.rollback()
-            raise
-        finally:
-            con.close()
+            jwlschema.validate(folder)
+        except jwlschema.OldSchemaError:
+            return APP + ' ' + _('cannot handle this old archive format.\nYou can convert it using JW Library.')
+        except jwlschema.SchemaError:
+            return _('There is a problem with the database or its manifest.')
+        return None
 
 
     def merge_file(self):
@@ -1296,7 +1207,7 @@ class Window(QMainWindow, Ui_MainWindow):
             if problem:
                 QMessageBox.warning(self, Path(archive).name, problem, QMessageBox.Cancel)
                 return False
-            self.upgrade_schema(f'{staging}/{DB_NAME}')
+            jwlschema.upgrade(staging)
             with open(f'{staging}/manifest.json', 'r') as json_file:
                 manifest = json.load(json_file)
             try:
@@ -1348,7 +1259,7 @@ class Window(QMainWindow, Ui_MainWindow):
         dialog.setOption(QFileDialog.DontUseNativeDialog, True)
         dialog.setAcceptMode(QFileDialog.AcceptSave)
         dialog.setDefaultSuffix('jwlibrary')
-        checkbox = QCheckBox('Schema v14')
+        checkbox = QCheckBox('Schema v16.1')
         checkbox.setChecked(False)
         checkbox.setStyleSheet('QCheckBox::indicator {border: 1px solid #d97917; background-color: transparent;} QCheckBox::indicator:checked {background-color: #d97917;}')
         dialog.layout().addWidget(checkbox)
@@ -1388,111 +1299,29 @@ class Window(QMainWindow, Ui_MainWindow):
             m['userDataBackup']['databaseName'] = DB_NAME
             con = sqlite3.connect(f'{TMP_PATH}/{DB_NAME}')
             con.execute('UPDATE LastModified SET LastModified = ?;', (m['userDataBackup']['lastModifiedDate'],))
-            schema_version = con.execute('PRAGMA user_version;').fetchone()[0]
             con.commit()
             con.close()
-            m['userDataBackup']['schemaVersion'] = schema_version
-            m['userDataBackup']['hash'] = sha256hash(f'{TMP_PATH}/{DB_NAME}')
             with open(f'{TMP_PATH}/manifest.json', 'w') as json_file:
                 json.dump(m, json_file, indent=None, separators=(',', ':'))
 
-        def downgrade_schema():
-            con = sqlite3.connect(f'{TMP_PATH}/{DB_NAME}')
-            groups = {}
-            for row in con.execute("SELECT LocationId, KeySymbol, IssueTagNumber, MepsLanguage, DocumentId, Track, Type FROM Location WHERE BookNumber IS NULL AND ChapterNumber IS NULL").fetchall():
-                key = f"{row[1]}|{row[2]}|{row[3]}|{row[4]}|{row[5]}|{row[6]}"
-                if key not in groups:
-                    groups[key] = []
-                groups[key].append(row[0])
-            try:
-                for key, ids in groups.items():
-                    if len(ids) > 1:
-                        keep_id = ids[0]
-                        for old_id in ids[1:]:
-                            con.execute("UPDATE Bookmark SET LocationId = ? WHERE LocationId = ?", (keep_id, old_id))
-                            con.execute("UPDATE Bookmark SET PublicationLocationId = ? WHERE PublicationLocationId = ?", (keep_id, old_id))
-                            con.execute("UPDATE Note SET LocationId = ? WHERE LocationId = ?", (keep_id, old_id))
-                            con.execute("UPDATE UserMark SET LocationId = ? WHERE LocationId = ?", (keep_id, old_id))
-                            con.execute("UPDATE InputField SET LocationId = ? WHERE LocationId = ?", (keep_id, old_id))
-                            con.execute("UPDATE TagMap SET LocationId = ? WHERE LocationId = ?", (keep_id, old_id))
-                            con.execute("UPDATE PlaylistItemLocationMap SET LocationId = ? WHERE LocationId = ?", (keep_id, old_id))
-                            con.execute("DELETE FROM Location WHERE LocationId = ?", (old_id,))
-                con.executescript("""
-                    CREATE TABLE Location_new (
-                        LocationId     INTEGER NOT NULL PRIMARY KEY,
-                        BookNumber     INTEGER,
-                        ChapterNumber  INTEGER,
-                        DocumentId     INTEGER,
-                        Track          INTEGER,
-                        IssueTagNumber INTEGER NOT NULL DEFAULT 0,
-                        KeySymbol      TEXT,
-                        MepsLanguage   INTEGER,
-                        Type           INTEGER NOT NULL,
-                        Title          TEXT,
-                        UNIQUE (BookNumber, ChapterNumber, KeySymbol, MepsLanguage, Type),
-                        UNIQUE (KeySymbol, IssueTagNumber, MepsLanguage, DocumentId, Track, Type),
-                        CHECK ((Type = 0 AND
-                            ((DocumentId IS NOT NULL AND DocumentId != 0) OR
-                            (Track IS NOT NULL AND
-                            ((KeySymbol IS NOT NULL AND length(KeySymbol) > 0) OR
-                                (DocumentId IS NOT NULL AND DocumentId != 0))) OR
-                            (BookNumber IS NOT NULL AND BookNumber != 0 AND
-                            KeySymbol IS NOT NULL AND length(KeySymbol) > 0 AND
-                            (ChapterNumber IS NULL OR ChapterNumber = 0)) OR
-                            (ChapterNumber IS NOT NULL AND ChapterNumber != 0 AND
-                            BookNumber IS NOT NULL AND BookNumber != 0 AND
-                            KeySymbol IS NOT NULL AND length(KeySymbol) > 0))) OR
-                            Type != 0),
-                        CHECK ((Type = 1 AND
-                            (BookNumber IS NULL OR BookNumber = 0) AND
-                            (ChapterNumber IS NULL OR ChapterNumber = 0) AND
-                            (DocumentId IS NULL OR DocumentId = 0) AND
-                            KeySymbol IS NOT NULL AND length(KeySymbol) > 0 AND
-                            Track IS NULL) OR
-                            Type != 1),
-                        CHECK ((Type IN (2, 3) AND
-                            (BookNumber IS NULL OR BookNumber = 0) AND
-                            (ChapterNumber IS NULL OR ChapterNumber = 0)) OR
-                            Type NOT IN (2, 3)));
-                    INSERT INTO Location_new SELECT
-                        LocationId, BookNumber, ChapterNumber, DocumentId, Track,
-                        IssueTagNumber, KeySymbol, MepsLanguage, Type, Title
-                    FROM Location;
-                    DROP TABLE Location;
-                    ALTER TABLE Location_new RENAME TO Location;
-                    PRAGMA user_version = 14;""")
-                con.commit()
-            except Exception as ex:
-                self.crash_box(ex)
-                self.clean_up()
-                sys.exit()
-            finally:
-                con.close()
-
         self.trim_db()
-        if self.older_schema:
-            db_path = f'{TMP_PATH}/{DB_NAME}'
-            db_backup = f'{TMP_PATH}/userData_backup.db'
-            shutil.copy2(db_path, db_backup)
-            downgrade_schema()
-        else:
-            try:
-                self.upgrade_schema(f'{TMP_PATH}/{DB_NAME}')
-            except Exception as ex:
-                self.crash_box(ex)
-                self.clean_up()
-                sys.exit()
         update_manifest()
+        export_path = mkdtemp(prefix='JWLExport_')
+        try:
+            jwlschema.export(TMP_PATH, export_path, '16.1' if self.older_schema else '16.2')
+        except Exception as ex:
+            shutil.rmtree(export_path, ignore_errors=True)
+            self.crash_box(ex)
+            self.clean_up()
+            sys.exit()
         tmp_archive = f'{self.save_filename}.tmp'
         try:
             if os.path.exists(self.save_filename) and not os.access(self.save_filename, os.W_OK):
                 raise PermissionError(13, 'Permission denied', self.save_filename)
             with ZipFile(tmp_archive, 'w', compression=ZIP_DEFLATED) as newzip:
-                files = os.listdir(TMP_PATH)
-                for f in files:
-                    if f == 'userData_backup.db':
-                        continue
-                    newzip.write(f'{TMP_PATH}/{f}', f)
+                for path in sorted(Path(export_path).rglob('*')):
+                    if path.is_file():
+                        newzip.write(path, path.relative_to(export_path).as_posix())
             if os.path.exists(self.save_filename):
                 try:
                     shutil.copymode(self.save_filename, tmp_archive)
@@ -1509,8 +1338,7 @@ class Window(QMainWindow, Ui_MainWindow):
             self.statusBar.showMessage(' '+_('NOT saved!'), 4000)
             return False
         finally:
-            if self.older_schema:
-                os.replace(db_backup, db_path)
+            shutil.rmtree(export_path, ignore_errors=True)
         self.archive_saved()
         return True
 
@@ -2854,7 +2682,7 @@ class Window(QMainWindow, Ui_MainWindow):
                 shutil.rmtree(playlist_path, ignore_errors=True)
                 QMessageBox.warning(self, Path(file).name, problem, QMessageBox.Cancel)
                 return None
-            self.upgrade_schema(f'{playlist_path}/{db}')
+            jwlschema.upgrade(playlist_path)
             impcon = sqlite3.connect(f'{playlist_path}/{db}')
             count = update_db(playlist_name)
             impcon.close()
@@ -2954,6 +2782,8 @@ class Window(QMainWindow, Ui_MainWindow):
                 QMessageBox.warning(self, Path(file).name, problem, QMessageBox.Cancel)
                 self.statusBar.showMessage(' '+_('NOT merged!'), 4000)
                 return
+            jwlschema.upgrade(f'{TMP_PATH}/merge')
+            jwlschema.align(TMP_PATH, f'{TMP_PATH}/merge')
             res = merge_databases(f'{TMP_PATH}', f'{TMP_PATH}/merge', False)
             shutil.rmtree(f'{TMP_PATH}/merge', ignore_errors=True)
         except Exception as ex:
