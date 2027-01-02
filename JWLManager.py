@@ -52,9 +52,9 @@ from textwrap import dedent
 from time import time
 from traceback import format_exception
 from xlsxwriter import Workbook
-from zipfile import is_zipfile, ZipFile, ZIP_DEFLATED
+from zipfile import BadZipFile, is_zipfile, ZipFile, ZIP_DEFLATED
 
-import argparse, ctypes, gettext, json, puremagic, os, regex, requests, shutil, sqlite3, sys, uuid
+import argparse, ctypes, gettext, json, puremagic, os, regex, requests, shutil, sqlite3, sys, uuid, zlib
 import polars as pl
 
 from jwlcore import merge_databases, get_core_version, get_last_result, lib, CALLBACKTYPE
@@ -2734,6 +2734,10 @@ class Window(QMainWindow, Ui_MainWindow):
             con.close()
             QMessageBox.warning(self, _('Error'), _('File "{}" not recognized!').format(file), QMessageBox.Cancel)
             count = None
+        except (BadZipFile, EOFError, zlib.error) as ex:
+            con.close()
+            QMessageBox.critical(self, _('Error!'), f'{Path(file).name}\n\n{ex}', QMessageBox.Abort)
+            count = None
         except Exception as ex:
             self.crash_box(ex)
             self.clean_up()
@@ -2786,6 +2790,12 @@ class Window(QMainWindow, Ui_MainWindow):
             jwlschema.align(TMP_PATH, f'{TMP_PATH}/merge')
             res = merge_databases(f'{TMP_PATH}', f'{TMP_PATH}/merge', False)
             shutil.rmtree(f'{TMP_PATH}/merge', ignore_errors=True)
+        except (BadZipFile, EOFError, zlib.error)as ex:
+            self.progress_dialog.close()
+            shutil.rmtree(f'{TMP_PATH}/merge', ignore_errors=True)
+            QMessageBox.critical(self, _('Error!'), f'{Path(file).name}\n\n{ex}', QMessageBox.Abort)
+            self.statusBar.showMessage(' '+_('NOT merged!'), 4000)
+            return
         except Exception as ex:
             res = ''
             try:
