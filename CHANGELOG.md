@@ -11,7 +11,7 @@
 ### Removed
 
 ____
-## [13.0.6] - 2027-01-01
+## [13.0.7] - 2027-01-02
 Thank you, @carloselxabi-jpg, for your contributions!
 
 ### Added
@@ -1406,7 +1406,7 @@ Thank you, @carloselxabi-jpg, for reporting these:
 
 ____
 [Unreleased]: https://github.com/erykjj/jwlmanager
-[13.0.6]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.6-beta
+[13.0.7]:https://github.com/erykjj/jwlmanager/releases/tag/v13.0.7-beta
 [12.12.2]:https://github.com/erykjj/jwlmanager/releases/tag/v12.12.2
 [12.11.1]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.1
 [12.11.0]:https://github.com/erykjj/jwlmanager/releases/tag/v12.11.0
