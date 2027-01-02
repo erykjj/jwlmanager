@@ -88,7 +88,11 @@ class OldSchemaError(SchemaError):
 def validate(folder):
     try:
         with open(f'{folder}/manifest.json', 'rb') as json_file:
-            manifest_version = json.load(json_file)['userDataBackup']['schemaVersion']
+            manifest = json.load(json_file)
+        manifest_version = manifest['version']
+        if manifest_version not in (1, 2):
+            raise SchemaError('unknown manifest version')
+        schema_version = manifest['userDataBackup']['schemaVersion']
         if not os.path.isfile(f'{folder}/{DB_NAME}'):
             raise SchemaError('no database')
         conn = sqlite3.connect(f'{folder}/{DB_NAME}')
@@ -103,15 +107,15 @@ def validate(folder):
         raise
     except Exception as ex: # damaged, or not a database
         raise SchemaError(str(ex)) from ex
-    if type(manifest_version) is not int or manifest_version < 0 or db_version < 0:
+    if type(schema_version) is not int or type(db_version) is not int:
         raise SchemaError('invalid version')
-    if manifest_version and db_version: # a 0 is an anomaly (v12.4.0): the structure decides
-        if manifest_version != db_version:
+    if schema_version < 0 or db_version < 0 or max(schema_version, db_version) > 16:
+        raise SchemaError('invalid version')
+    if schema_version and db_version:
+        if schema_version != db_version:
             raise SchemaError('the manifest and the database have different versions')
         if db_version < 16:
             raise OldSchemaError(f'v{db_version}')
-    if max(manifest_version, db_version) > 16:
-        raise SchemaError('unknown version')
     for version, reference in STRUCTURES:
         if structure == reference and bool(migrations) == (version == '16.2'):
             break
