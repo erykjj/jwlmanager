@@ -33,6 +33,7 @@ Thank you, @carloselxabi-jpg, for your contributions!
 - Adjusted button positioning and widths
 - 1,000s separator in the Count column
 - Guard against path traversal
+- Guard against damaged archives
 - Made exception errors more visible
 - Improved safeguards on import
 - Improved crash reporting
