@@ -2620,7 +2620,7 @@ class Window(QMainWindow, Ui_MainWindow):
                             else:
                                 l_li = con.execute('INSERT INTO Location (BookNumber, ChapterNumber, KeySymbol, MepsLanguage, Type, Title, Specialty, Edition) VALUES (?, ?, ?, ?, ?, ?, ?, ?);', (l_bn, l_cn, l_ks, l_ml, l_tp, l_t, l_sp, l_ed)).lastrowid
                     else:
-                        existing_id = con.execute('SELECT LocationId FROM Location WHERE Track = ? AND IssueTagNumber = ? AND KeySymbol = ? AND MepsLanguage = ? AND Type = ?;', (l_tr, l_itn, l_ks, l_ml, l_tp)).fetchone()
+                        existing_id = con.execute('SELECT LocationId FROM Location WHERE DocumentId IS ? AND Track IS ? AND IssueTagNumber = ? AND KeySymbol IS ? AND MepsLanguage IS ? AND Type = ?;', (l_di, l_tr, l_itn, l_ks, l_ml, l_tp)).fetchone()
                         if existing_id:
                             l_li = existing_id[0]
                         else:
