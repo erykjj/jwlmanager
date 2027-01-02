@@ -1494,7 +1494,8 @@ class Window(QMainWindow, Ui_MainWindow):
                     f.write(export_header('{ANNOTATIONS}'))
                     for item in item_list:
                         iss = '{ISSUE='+str(item['ISSUE'])+'}' if item['ISSUE'] else ''
-                        txt = '\n==={PUB='+item['PUB']+'}'+iss+'{DOC='+str(item['DOC'])+'}{LABEL='+item['LABEL']+'}===\n'+item['VALUE'].strip()
+                        pub = '{PUB='+item['PUB']+'}' if item['PUB'] else ''
+                        txt = '\n==='+pub+iss+'{DOC='+str(item['DOC'])+'}{LABEL='+item['LABEL']+'}===\n'+item['VALUE'].strip()
                         f.write(txt)
                     f.write('\n==={END}===')
             else: # 'md'
@@ -1749,7 +1750,8 @@ class Window(QMainWindow, Ui_MainWindow):
                         elif item.get('DOC'):
                             doc = '{DOC='+str(item['DOC'])+'}' if item['DOC'] else ''
                             iss = '{ISSUE='+str(item['ISSUE'])+'}' if item['ISSUE'] else ''
-                            txt += '{LANG='+lng+'}{PUB='+item['PUB']+'}'+iss+doc+blk+hdg+'{COLOR='+col+'}'
+                            pub = '{PUB='+item['PUB']+'}' if item['PUB'] else ''
+                            txt += '{LANG='+lng+'}'+pub+iss+doc+blk+hdg+'{COLOR='+col+'}'
                             if item.get('RANGE'):
                                 txt += '{RANGE='+rng+'}'
                         txt += '===\n'+item['TITLE']+'\n'+item['NOTE']
@@ -1992,7 +1994,7 @@ class Window(QMainWindow, Ui_MainWindow):
             def update_db(df):
 
                 def add_location(attribs):
-                    existing_id = con.execute('SELECT LocationId FROM Location WHERE DocumentId = ? AND IssueTagNumber = ? AND KeySymbol = ? AND MepsLanguage IS NULL AND Type = 0;', (attribs['DOC'], attribs['ISSUE'], attribs['PUB'])).fetchone()
+                    existing_id = con.execute('SELECT LocationId FROM Location WHERE DocumentId = ? AND IssueTagNumber = ? AND KeySymbol IS ? AND MepsLanguage IS NULL AND Type = 0;', (attribs['DOC'], attribs['ISSUE'], attribs['PUB'])).fetchone()
                     if existing_id:
                         location_id = existing_id[0]
                     else:
@@ -2359,7 +2361,7 @@ class Window(QMainWindow, Ui_MainWindow):
                     return location_id
 
                 def add_publication_location(attribs):
-                    existing_id = con.execute('SELECT LocationId from Location WHERE KeySymbol = ? AND MepsLanguage = ? AND IssueTagNumber = ? AND DocumentId = ? AND Type = 0;', (attribs['PUB'], attribs['LANG'], attribs['ISSUE'], attribs['DOC'])).fetchone()
+                    existing_id = con.execute('SELECT LocationId from Location WHERE KeySymbol IS ? AND MepsLanguage = ? AND IssueTagNumber = ? AND DocumentId = ? AND Type = 0;', (attribs['PUB'], attribs['LANG'], attribs['ISSUE'], attribs['DOC'])).fetchone()
                     if existing_id:
                         location_id = existing_id[0]
                     else:
